@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-espresso: #3B2017;
+  --color-cream: #FFFDF9;
+  --color-warmcream: #FFF6E8;
+  --color-zitos-orange: #F26522;
+  --color-zitos-pink: #E94E89;
+  --color-zitos-gold: #E5A93C;
+  --color-zitos-mint: #2AA89B;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background-color: #FFFDF9;
+  color: #3B2017;
+}
+
+.font-display {
+  font-family: "Fredoka", system-ui, sans-serif;
+}
