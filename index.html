@@ -1,18 +1,1652 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ZITOS — Sistema de Gestión & Punto de Venta (Demo)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#FFFDF9] text-[#3B2017] antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zitos | Pastelería & Repostería Fina</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4A2E18">
+  <meta name="description" content="Pastelería y Dulcería Zitos - Exquisitez artesanal, repostería fina y pasteles personalizados.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js para finanzas y métricas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Supabase CDN Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              crema: '#FAF7F2',
+              dorado: '#C89D56',
+              doradoOscuro: '#A67C33',
+              chocolate: '#382215',
+              chocolateLight: '#593B26',
+              rosaSuave: '#F7EDE8',
+              rosaFino: '#EAD7CF',
+              borde: '#E8DFD5'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #382215;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(232, 223, 213, 0.7);
+    }
+    .badge-gold {
+      background: linear-gradient(135deg, #C89D56 0%, #A67C33 100%);
+      color: white;
+    }
+    /* Estilos de scrollbar fina */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1B89D;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-dorado selection:text-white">
+
+  <!-- ================= BARRA DE CONTROL GLOBAL (DEMO SWITCHER) ================= -->
+  <header class="bg-brand-chocolate text-white text-xs py-2 px-4 shadow-md sticky top-0 z-50 flex flex-wrap items-center justify-between gap-3 border-b border-brand-dorado/30">
+    <div class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="font-semibold tracking-wider uppercase text-brand-dorado">Zitos Sistema Integral</span>
+      <span class="hidden sm:inline text-white/50">|</span>
+      <span class="hidden sm:inline text-white/70">Demostración interactiva para reunión con cliente</span>
+    </div>
+
+    <!-- Switcher de Modos -->
+    <div class="flex items-center bg-black/40 p-1 rounded-full border border-white/10">
+      <button id="btn-mode-store" onclick="switchView('store')" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 bg-brand-dorado text-white shadow">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span>Tienda Pública (Clientes)</span>
+      </button>
+      <button id="btn-mode-admin" onclick="switchView('admin')" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 text-white/70 hover:text-white">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span>Panel Administrador (Dueños)</span>
+        <span class="bg-amber-400/20 text-amber-300 text-[10px] px-1.5 py-0.2 rounded-full border border-amber-400/40 font-bold">PWA</span>
+      </button>
+    </div>
+
+    <div class="hidden md:flex items-center gap-2">
+      <span class="text-white/60 text-[11px]">Sincronización en tiempo real</span>
+      <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-mono border border-emerald-500/30">ACTIVA</span>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- ======================== VISTA 1: TIENDA PÚBLICA ======================== -->
+  <!-- ========================================================================= -->
+  <main id="view-store" class="flex-1 flex flex-col">
+    
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-rosaSuave text-brand-chocolate text-xs py-1.5 px-4 text-center font-medium border-b border-brand-borde flex items-center justify-center gap-2">
+      <span>✨ Pedidos especiales y tortas personalizadas con 48h de anticipación</span>
+      <span class="text-brand-dorado">|</span>
+      <span>🛵 Delivery a domicilio disponible</span>
+    </div>
+
+    <!-- Navbar Tienda -->
+    <nav class="bg-white/95 backdrop-blur-md sticky top-9 z-40 border-b border-brand-borde transition-all shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        
+        <!-- Logo Fino Provisional -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="filterCategory('todos')">
+          <img src="./logo-muffin.jpg" alt="Logo Zitos" class="w-12 h-12 rounded-full object-cover shadow border border-brand-dorado/40">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-serif text-2xl font-bold tracking-wide text-brand-chocolate">ZITOS</span>
+              <span class="text-[10px] uppercase font-bold tracking-widest text-brand-doradoOscuro bg-brand-dorado/15 px-1.5 py-0.5 rounded">Gourmet</span>
+            </div>
+            <p class="text-[11px] text-brand-chocolateLight tracking-widest uppercase font-medium">Pastelería & Repostería Fina</p>
+          </div>
+        </div>
+
+        <!-- Enlaces Rápidos de Categorías -->
+        <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-brand-chocolate">
+          <button onclick="filterCategory('todos')" class="hover:text-brand-dorado transition-colors py-1 border-b-2 border-brand-dorado font-semibold" data-cat="todos">Todo el Catálogo</button>
+          <button onclick="filterCategory('Pasteles')" class="hover:text-brand-dorado transition-colors py-1 text-gray-600" data-cat="Pasteles">Pasteles y Tortas</button>
+          <button onclick="filterCategory('Dulces')" class="hover:text-brand-dorado transition-colors py-1 text-gray-600" data-cat="Dulces">Dulces & Tartaletas</button>
+          <button onclick="filterCategory('Bocaditos')" class="hover:text-brand-dorado transition-colors py-1 text-gray-600" data-cat="Bocaditos">Bocaditos & Mesa Dulce</button>
+          <button onclick="filterCategory('Personalizados')" class="hover:text-brand-dorado transition-colors py-1 text-gray-600" data-cat="Personalizados">Personalizados</button>
+        </div>
+
+        <!-- Acciones del Usuario: Buscar y Carrito -->
+        <div class="flex items-center gap-3">
+          <!-- Buscador Input Rápido -->
+          <div class="relative hidden sm:block">
+            <input type="text" id="store-search-input" oninput="searchProducts(this.value)" placeholder="Buscar pastel, postre..." class="w-48 lg:w-60 pl-8 pr-3 py-1.5 text-xs rounded-full bg-brand-crema border border-brand-borde focus:outline-none focus:border-brand-dorado focus:ring-1 focus:ring-brand-dorado transition-all">
+            <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+
+          <!-- Botón de Carrito con Contador -->
+          <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-full bg-brand-crema hover:bg-brand-rosaSuave border border-brand-borde transition-all duration-200 text-brand-chocolate flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-dorado text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section Elegante -->
+    <section class="relative bg-gradient-to-b from-brand-crema via-brand-rosaSuave/40 to-brand-crema py-12 md:py-16 border-b border-brand-borde overflow-hidden">
+      <!-- Decoración de fondo -->
+      <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-brand-dorado/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 top-0 w-80 h-80 rounded-full bg-brand-rosaFino/30 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-dorado/30 text-xs font-semibold text-brand-doradoOscuro shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-dorado"></span>
+              Tradición Artesanal & Elegancia Contemporánea
+            </div>
+            
+            <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-brand-chocolate leading-tight">
+              Dulzura que enamora, <br class="hidden sm:inline">
+              <span class="italic font-normal text-brand-doradoOscuro">momentos que perduran.</span>
+            </h1>
+            
+            <p class="text-sm sm:text-base text-brand-chocolateLight max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+              En <strong>Zitos</strong> transformamos ingredientes de la más alta pureza en obras de arte de la repostería. Desde pasteles de autor hasta bocaditos gourmet para tus celebraciones más memorables.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#catalogo" class="px-6 py-3 rounded-full bg-brand-chocolate text-white text-sm font-semibold hover:bg-brand-chocolateLight transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 flex items-center gap-2">
+                <span>Explorar Catálogo</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <button onclick="openCustomOrderModal()" class="px-6 py-3 rounded-full bg-white border border-brand-dorado text-brand-doradoOscuro text-sm font-semibold hover:bg-brand-rosaSuave transition shadow-sm">
+                🎂 Cotizar Pastel Personalizado
+              </button>
+            </div>
+
+            <!-- Badges de confianza -->
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-brand-borde/70 max-w-lg mx-auto lg:mx-0 text-left">
+              <div>
+                <p class="font-bold text-xs text-brand-chocolate">100% Mantequilla</p>
+                <p class="text-[11px] text-gray-500">Sin grasas hidrogenadas</p>
+              </div>
+              <div>
+                <p class="font-bold text-xs text-brand-chocolate">Chocolate Belga</p>
+                <p class="text-[11px] text-gray-500">Cacao puro seleccionado</p>
+              </div>
+              <div>
+                <p class="font-bold text-xs text-brand-chocolate">Diseños de Autor</p>
+                <p class="text-[11px] text-gray-500">Hecho a tu medida</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imagen Destacada Hero -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md">
+              <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-square relative group">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=900&auto=format&fit=crop" alt="Pastel de Chocolate Zitos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 text-white p-3 rounded-2xl bg-black/40 backdrop-blur-md border border-white/20">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Pastel Estrella de la Casa</p>
+                      <p class="font-serif text-lg font-bold">Marquise de Chocolate & Frutos Rojos</p>
+                    </div>
+                    <span class="text-base font-bold text-white bg-brand-dorado px-2.5 py-1 rounded-full shadow">$36.00</span>
+                  </div>
+                </div>
+              </div>
+              <!-- Tarjeta flotante de clientes felices -->
+              <div class="absolute -bottom-4 -left-4 bg-white p-3 rounded-2xl shadow-xl border border-brand-borde flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-brand-dorado font-bold">⭐</div>
+                <div>
+                  <p class="text-xs font-bold text-brand-chocolate">4.9 / 5.0 en Opiniones</p>
+                  <p class="text-[10px] text-gray-500">+1,200 clientes felices</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section id="catalogo" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1">
+      
+      <!-- Cabecera de Catálogo -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 pb-4 border-b border-brand-borde">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-doradoOscuro">Selección Exclusiva</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-chocolate">Nuestras Delicias de Temporada</h2>
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">Elaboradas diariamente con ingredientes frescos y técnicas de alta repostería.</p>
+        </div>
+
+        <!-- Filtros de Categoría tipo Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+          <button onclick="filterCategory('todos')" class="category-pill active px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-chocolate text-white transition shadow-sm" data-category="todos">Todos</button>
+          <button onclick="filterCategory('Pasteles')" class="category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition" data-category="Pasteles">Pasteles</button>
+          <button onclick="filterCategory('Dulces')" class="category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition" data-category="Dulces">Dulces & Tartas</button>
+          <button onclick="filterCategory('Bocaditos')" class="category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition" data-category="Bocaditos">Bocaditos</button>
+          <button onclick="filterCategory('Personalizados')" class="category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition" data-category="Personalizados">Personalizados</button>
+        </div>
+      </div>
+
+      <!-- Grid de Productos Dinámico -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Renderizado vía Javascript -->
+      </div>
+
+      <!-- Estado vacío si la búsqueda no arroja resultados -->
+      <div id="empty-search-state" class="hidden text-center py-16 space-y-3">
+        <div class="w-16 h-16 mx-auto rounded-full bg-brand-rosaSuave flex items-center justify-center text-brand-dorado">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <p class="font-serif text-lg font-bold text-brand-chocolate">No encontramos productos con esa descripción</p>
+        <p class="text-xs text-gray-500">Prueba con otra palabra o restablece las categorías.</p>
+        <button onclick="resetFilters()" class="text-xs font-semibold text-brand-doradoOscuro underline">Ver todos los productos</button>
+      </div>
+
+    </section>
+
+    <!-- Banner de Pedidos Especiales / Eventos -->
+    <section class="bg-brand-chocolate text-white py-12 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="text-xs uppercase font-bold tracking-widest text-brand-dorado">¿Tienes una boda, cumpleaños o evento corporativo?</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold">Diseñamos la mesa dulce y el pastel de tus sueños</h3>
+          <p class="text-xs sm:text-sm text-gray-300 max-w-xl">Coordinamos degustaciones privadas, personalización de paleta de colores y entrega puntual en el lugar de tu evento.</p>
+        </div>
+        <button onclick="openCustomOrderModal()" class="px-6 py-3 rounded-full bg-brand-dorado hover:bg-brand-doradoOscuro text-white text-sm font-semibold transition shadow-lg shrink-0 flex items-center gap-2">
+          <span>Hablar con un Diseñador Pastelero</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Tienda -->
+    <footer class="bg-white border-t border-brand-borde py-8 text-center text-xs text-brand-chocolateLight">
+      <div class="max-w-7xl mx-auto px-4 space-y-3">
+        <div class="flex items-center justify-center gap-2">
+          <span class="font-serif font-bold text-base text-brand-chocolate">ZITOS</span>
+          <span class="text-brand-dorado">•</span>
+          <span>Pastelería & Dulcería Artesanal</span>
+        </div>
+        <p class="text-gray-500">Horario de atención: Lunes a Sábado de 8:00 AM a 8:00 PM | Domingos de 9:00 AM a 4:00 PM</p>
+        <p class="text-[11px] text-gray-400">© 2026 Pastelería y Dulcería Zitos. Todos los derechos reservados. Desarrollado con tecnología PWA para web, tablet y móvil.</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- ================= VISTA 2: PANEL ADMINISTRATIVO (PWA) ================== -->
+  <!-- ========================================================================= -->
+  <main id="view-admin" class="hidden flex-1 flex flex-col bg-gray-50">
+    
+    <!-- Topbar Admin -->
+    <header class="bg-white border-b border-gray-200 sticky top-9 z-40 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="./logo-muffin.jpg" alt="Logo Zitos" class="w-10 h-10 rounded-xl object-cover shadow-sm border border-brand-dorado/40">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-serif text-lg font-bold text-gray-900">Zitos Backoffice</h2>
+            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full">En Línea</span>
+          </div>
+          <p class="text-[11px] text-gray-500">Gestión de Finanzas, Inventario & Pedidos para Propietarios</p>
+        </div>
+      </div>
+
+      <!-- Barra de herramientas Admin -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Selector de Vista Previa de Dispositivo -->
+        <div class="hidden sm:flex items-center bg-gray-100 p-1 rounded-lg border border-gray-200 text-xs text-gray-600">
+          <span class="px-2 text-[10px] font-semibold text-gray-400 uppercase">Simular:</span>
+          <button onclick="setAdminDevicePreview('pc')" id="preview-pc" class="px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs">🖥️ PC</button>
+          <button onclick="setAdminDevicePreview('tablet')" id="preview-tablet" class="px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600">📱 Tablet</button>
+          <button onclick="setAdminDevicePreview('mobile')" id="preview-mobile" class="px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600">📲 Celular</button>
+        </div>
+
+        <!-- Botón Instalar App (PWA) -->
+        <button onclick="promptPWAInstall()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-dorado hover:bg-brand-doradoOscuro text-white text-xs font-semibold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>Instalar en Dispositivo</span>
+        </button>
+
+        <!-- Botón Nuevo Producto Rápido -->
+        <button onclick="openProductModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-semibold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span class="hidden sm:inline">Nuevo Producto</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pestañas de Navegación del Admin -->
+    <div class="bg-white border-b border-gray-200 px-4 sm:px-6">
+      <div class="flex space-x-6 text-xs sm:text-sm font-semibold">
+        <button onclick="switchAdminTab('finanzas')" id="tab-btn-finanzas" class="py-3 border-b-2 border-brand-dorado text-brand-chocolate flex items-center gap-2">
+          <span>📊 Finanzas & Rendimiento</span>
+        </button>
+        <button onclick="switchAdminTab('inventario')" id="tab-btn-inventario" class="py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2">
+          <span>📦 Inventario & Precios</span>
+          <span id="admin-inventory-count" class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button onclick="switchAdminTab('pedidos')" id="tab-btn-pedidos" class="py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2">
+          <span>🛎️ Pedidos de Clientes</span>
+          <span id="admin-orders-badge" class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full text-[10px]">3 activos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenedor con marco responsivo simulado (PC/Tablet/Móvil) -->
+    <div id="admin-device-container" class="w-full mx-auto p-4 sm:p-6 transition-all duration-300">
+      
+      <!-- ================= SECCIÓN 1: FINANZAS & RESUMEN ================= -->
+      <section id="admin-sec-finanzas" class="space-y-6">
+        
+        <!-- Tarjetas KPIs Principales -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-xs text-gray-500 font-medium">Ventas de Hoy</p>
+              <h3 id="stat-sales-today" class="text-2xl font-bold text-gray-900 mt-1">$482.50</h3>
+              <p class="text-[11px] text-emerald-600 font-medium flex items-center gap-1 mt-1">
+                <span>↑ 14.8%</span>
+                <span class="text-gray-400">vs ayer</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+              💵
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-xs text-gray-500 font-medium">Ingresos del Mes</p>
+              <h3 class="text-2xl font-bold text-gray-900 mt-1">$12,450.00</h3>
+              <p class="text-[11px] text-emerald-600 font-medium flex items-center gap-1 mt-1">
+                <span>↑ 22.3%</span>
+                <span class="text-gray-400">meta alcanzada</span>
+              </p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+              📈
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-xs text-gray-500 font-medium">Margen Promedio</p>
+              <h3 class="text-2xl font-bold text-brand-doradoOscuro mt-1">64.5%</h3>
+              <p class="text-[11px] text-gray-500 font-medium mt-1">Excelente rentabilidad</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+              🍰
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+            <div>
+              <p class="text-xs text-gray-500 font-medium">Pedidos Activos</p>
+              <h3 id="stat-active-orders" class="text-2xl font-bold text-gray-900 mt-1">3</h3>
+              <p class="text-[11px] text-amber-600 font-medium mt-1">2 en horno, 1 por retirar</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+              🕒
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Gráfico de Ventas Semanal & Distribución por Categoría -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Gráfico de Líneas: Ingresos Diarios -->
+          <div class="lg:col-span-8 bg-white p-5 rounded-xl border border-gray-200 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-sm text-gray-900">Rendimiento Semanal de Ventas</h4>
+                <p class="text-xs text-gray-500">Comportamiento de ingresos de lunes a domingo</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 bg-gray-100 text-gray-700 rounded-lg">Semana Actual</span>
+            </div>
+            <div class="h-64">
+              <canvas id="salesChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Resumen de Costos y Rentabilidad -->
+          <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-gray-200 shadow-xs space-y-4">
+            <h4 class="font-bold text-sm text-gray-900">Estructura Financiera</h4>
+            <p class="text-xs text-gray-500">Desglose de ingresos vs insumos de repostería</p>
+
+            <div class="space-y-3 pt-2 text-xs">
+              <div>
+                <div class="flex justify-between font-medium mb-1">
+                  <span>Materia Prima (Harina, Cacao, Frutas)</span>
+                  <span class="font-bold text-gray-900">26%</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2">
+                  <div class="bg-rose-500 h-2 rounded-full" style="width: 26%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-medium mb-1">
+                  <span>Empaques de Lujo & Cintas</span>
+                  <span class="font-bold text-gray-900">9%</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2">
+                  <div class="bg-amber-500 h-2 rounded-full" style="width: 9%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-medium mb-1">
+                  <span>Mano de Obra & Operación</span>
+                  <span class="font-bold text-gray-900">18%</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2">
+                  <div class="bg-blue-500 h-2 rounded-full" style="width: 18%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between font-medium mb-1">
+                  <span class="font-bold text-emerald-700">Utilidad Neta Estimada</span>
+                  <span class="font-bold text-emerald-700">47%</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2">
+                  <div class="bg-emerald-500 h-2 rounded-full" style="width: 47%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini Tip para la reunión con el cliente -->
+            <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 text-[11px] text-amber-800 space-y-1">
+              <p class="font-bold">💡 Para los dueños de Zitos:</p>
+              <p>Este módulo les permite saber exactamente cuánto ganan en cada pastel calculando automáticamente el costo de insumos y el precio de venta.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= SECCIÓN 2: INVENTARIO & GESTIÓN DE PRECIOS ================= -->
+      <section id="admin-sec-inventario" class="hidden space-y-4">
+        
+        <!-- Acciones de barra superior de inventario -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
+          <div class="flex items-center gap-2 flex-1 max-w-md">
+            <div class="relative w-full">
+              <input type="text" id="admin-search-input" oninput="renderAdminInventoryTable()" placeholder="Buscar producto por nombre o categoría..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:ring-1 focus:ring-brand-dorado">
+              <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="openProductModal()" class="px-4 py-2 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              <span>Agregar Nuevo Pastel / Dulce</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabla de Inventario -->
+        <div class="bg-white rounded-xl border border-gray-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold uppercase tracking-wider text-[10px]">
+                <tr>
+                  <th class="py-3 px-4">Producto</th>
+                  <th class="py-3 px-4">Categoría</th>
+                  <th class="py-3 px-4">Costo Insumo</th>
+                  <th class="py-3 px-4">Precio Venta (Cambio rápido)</th>
+                  <th class="py-3 px-4">Margen %</th>
+                  <th class="py-3 px-4 text-center">Stock Disponible</th>
+                  <th class="py-3 px-4 text-center">Estado</th>
+                  <th class="py-3 px-4 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inventory-tbody" class="divide-y divide-gray-100">
+                <!-- Se llena dinámicamente con JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================= SECCIÓN 3: PEDIDOS DE CLIENTES ================= -->
+      <section id="admin-sec-pedidos" class="hidden space-y-4">
+        
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-gray-900">Control de Pedidos & Despachos</h3>
+            <p class="text-xs text-gray-500">Monitoreo en tiempo real de pedidos para cocina y mostrador</p>
+          </div>
+          <button onclick="simulateCustomerOrder()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+            <span>+ Simular Nuevo Pedido de Cliente</span>
+          </button>
+        </div>
+
+        <!-- Tablero de Pedidos Kanban / Lista -->
+        <div id="admin-orders-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Columna 1: Nuevos / Por Hornear -->
+          <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200/80 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-amber-200">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                1. Nuevos & En Horno
+              </span>
+              <span id="col-count-nuevos" class="text-xs bg-amber-200/80 text-amber-900 font-bold px-2 py-0.5 rounded-full">2</span>
+            </div>
+            <div id="orders-col-new" class="space-y-3"></div>
+          </div>
+
+          <!-- Columna 2: En Decoración / Empaque -->
+          <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-200/80 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-blue-200">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-900 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                2. Decoración & Listo
+              </span>
+              <span id="col-count-proceso" class="text-xs bg-blue-200/80 text-blue-900 font-bold px-2 py-0.5 rounded-full">1</span>
+            </div>
+            <div id="orders-col-process" class="space-y-3"></div>
+          </div>
+
+          <!-- Columna 3: Entregados / Despachados -->
+          <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200/80 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-emerald-200">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                3. Entregados / Finalizados
+              </span>
+              <span id="col-count-entregados" class="text-xs bg-emerald-200/80 text-emerald-900 font-bold px-2 py-0.5 rounded-full">5</span>
+            </div>
+            <div id="orders-col-done" class="space-y-3"></div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- ======================= MODAL: CARRITO DE COMPRAS ======================= -->
+  <!-- ========================================================================= -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 bg-black/50 z-50 transition-opacity duration-300" onclick="toggleCartDrawer(false)"></div>
+  <aside id="cart-drawer" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white z-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
+    <div class="p-4 border-b border-brand-borde flex items-center justify-between bg-brand-crema">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-brand-chocolate" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <h3 class="font-serif text-lg font-bold text-brand-chocolate">Tu Bolsa Dulce Zitos</h3>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-1 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Lista de Items en Carrito -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-4 divide-y divide-gray-100">
+      <!-- Inyectado vía JS -->
+    </div>
+
+    <!-- Resumen y Checkout -->
+    <div class="p-4 border-t border-brand-borde bg-brand-crema/60 space-y-3">
+      <div class="space-y-1.5 text-xs">
+        <div class="flex justify-between text-gray-500">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="flex justify-between text-gray-500">
+          <span>Empaque de regalo & cinta</span>
+          <span class="text-emerald-600 font-semibold">GRATIS</span>
+        </div>
+        <div class="flex justify-between font-serif text-base font-bold text-brand-chocolate pt-2 border-t border-brand-borde">
+          <span>Total Estimado</span>
+          <span id="cart-total" class="text-brand-doradoOscuro">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Notas o Dedicatoria -->
+      <div>
+        <label class="block text-[11px] font-semibold text-brand-chocolate mb-1">Dedicatoria o instrucciones especiales:</label>
+        <input type="text" id="cart-notes" placeholder="Ej: Escribir 'Feliz Cumpleaños Mamá', velitas doradas..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-brand-borde focus:outline-none focus:border-brand-dorado bg-white">
+      </div>
+
+      <!-- Botones de Acción -->
+      <button onclick="checkoutWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md transition">
+        <span>📲 Enviar Pedido por WhatsApp</span>
+      </button>
+      <button onclick="checkoutDirectSystem()" class="w-full py-2.5 rounded-xl bg-brand-chocolate hover:bg-brand-chocolateLight text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-md transition">
+        <span>✅ Registrar Pedido en Sistema Zitos</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- ================= MODAL: AGREGAR / EDITAR PRODUCTO ====================== -->
+  <!-- ========================================================================= -->
+  <div id="product-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
+      <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+        <h3 id="product-modal-title" class="font-serif text-lg font-bold text-gray-900">Agregar Nuevo Producto</h3>
+        <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+      </div>
+
+      <form id="product-form" onsubmit="handleProductSubmit(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="prod-id">
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Nombre del Pastel o Dulce:</label>
+          <input type="text" id="prod-name" required placeholder="Ej: Tarta Selva Negra Gourmet" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-1 focus:ring-brand-dorado">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Categoría:</label>
+            <select id="prod-category" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-1 focus:ring-brand-dorado bg-white">
+              <option value="Pasteles">Pasteles y Tortas</option>
+              <option value="Dulces">Dulces & Tartaletas</option>
+              <option value="Bocaditos">Bocaditos & Mesa Dulce</option>
+              <option value="Personalizados">Personalizados</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Etiqueta Destacada:</label>
+            <input type="text" id="prod-badge" placeholder="Ej: Favorito, Edición Limitada" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Costo Insumos ($):</label>
+            <input type="number" id="prod-cost" step="0.5" required placeholder="12.00" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Precio Venta ($):</label>
+            <input type="number" id="prod-price" step="0.5" required placeholder="28.00" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Stock Inicial:</label>
+            <input type="number" id="prod-stock" required placeholder="10" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Descripción Gourmet:</label>
+          <textarea id="prod-desc" rows="2" placeholder="Bizcocho húmedo con relleno de crema chantilly de vainilla de Madagascar..." class="w-full px-3 py-2 rounded-lg border border-gray-300"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">URL de Imagen (Unsplash o archivo local):</label>
+          <input type="url" id="prod-image" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-lg border border-gray-300">
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white font-semibold">Guardar en Inventario</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- ================ MODAL: COTIZACIÓN PEDIDO PERSONALIZADO ================= -->
+  <!-- ========================================================================= -->
+  <div id="custom-order-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
+      <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-brand-chocolate">Cotizar Pastel de Autor Zitos</h3>
+          <p class="text-xs text-gray-500">Cuéntanos el estilo de tu celebración</p>
+        </div>
+        <button onclick="closeCustomOrderModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Motivo del Evento:</label>
+          <select id="custom-event" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+            <option>Cumpleaños / Aniversario</option>
+            <option>Boda / Matrimonio</option>
+            <option>Bautizo / Primera Comunión</option>
+            <option>Evento Corporativo</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Número de Personas / Porciones:</label>
+            <input type="number" id="custom-portions" value="25" min="10" max="300" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Fecha del Evento:</label>
+            <input type="date" id="custom-date" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Sabor de Bizcocho & Relleno preferido:</label>
+          <input type="text" id="custom-flavor" placeholder="Ej: Red velvet con queso crema y frutos del bosque" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Temática o Paleta de Colores:</label>
+          <textarea id="custom-notes" rows="2" placeholder="Tonos pastel dorado y blanco, flores naturales, diseño minimalista..." class="w-full px-3 py-2 rounded-lg border border-gray-300"></textarea>
+        </div>
+
+        <div class="p-3 bg-brand-crema rounded-xl border border-brand-borde flex items-center justify-between">
+          <div>
+            <p class="font-bold text-brand-chocolate">Estimación Preliminar:</p>
+            <p class="text-[11px] text-gray-500">Sujeto a confirmación del decorador</p>
+          </div>
+          <span class="font-serif font-bold text-lg text-brand-doradoOscuro">$55 - $85</span>
+        </div>
+
+        <button onclick="sendCustomOrderToWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold flex items-center justify-center gap-2 shadow-md">
+          <span>📲 Enviar Solicitud a WhatsApp de Zitos</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- ============================== JAVASCRIPT =============================== -->
+  <!-- ========================================================================= -->
+  <script>
+    // ================= DATOS INICIALES DE PRODUCTOS =================
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Torta Ópera Parisina',
+        category: 'Pasteles',
+        badge: 'Favorito',
+        cost: 14.00,
+        price: 34.00,
+        stock: 8,
+        desc: 'Capas de bizcocho joconde empapado en almíbar de café, ganache de chocolate 70% y crema de mantequilla de moca.',
+        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=700&auto=format&fit=crop'
+      },
+      {
+        id: 'p2',
+        name: 'Cheesecake Frutos del Bosque',
+        category: 'Pasteles',
+        badge: 'Más Vendido',
+        cost: 12.50,
+        price: 32.00,
+        stock: 12,
+        desc: 'Suave crema de queso horneada lentamente sobre base de galleta crocante con mermelada artesanal de frambuesas y moras.',
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=700&auto=format&fit=crop'
+      },
+      {
+        id: 'p3',
+        name: 'Tartaleta de Limón & Merengue Suizo',
+        category: 'Dulces',
+        badge: 'Gourmet',
+        cost: 3.20,
+        price: 7.50,
+        stock: 18,
+        desc: 'Masa sableé crujiente, curd de limón amarillo cítrico y corona de merengue suizo ligeramente flameado.',
+        image: 'https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=700&auto=format&fit=crop'
+      },
+      {
+        id: 'p4',
+        name: 'Caja Macarons Franceses (12u)',
+        category: 'Dulces',
+        badge: 'Exclusivo',
+        cost: 7.00,
+        price: 18.00,
+        stock: 15,
+        desc: 'Almendra selecta con rellenos de pistacho siciliano, frambuesa, chocolate belga, vainilla y caramelo salado.',
+        image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?q=80&w=700&auto=format&fit=crop'
+      },
+      {
+        id: 'p5',
+        name: 'Red Velvet Royale',
+        category: 'Pasteles',
+        badge: 'Clásico Fino',
+        cost: 15.00,
+        price: 36.00,
+        stock: 6,
+        desc: 'Bizcocho aterciopelado escarlata con cacao noble y relleno de frosting suave de queso mascarpone y vainilla bourbon.',
+        image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?q=80&w=700&auto=format&fit=crop'
+      },
+      {
+        id: 'p6',
+        name: 'Bandeja Mini Éclairs Surtidos (16u)',
+        category: 'Bocaditos',
+        badge: 'Para Fiestas',
+        cost: 9.00,
+        price: 24.00,
+        stock: 10,
+        desc: 'Masa choux artesanal rellena de crema pastelera diplomática con glaseados de chocolate, avellanas y café.',
+        image: 'https://images.unsplash.com/photo-1612203985729-70726954388c?q=80&w=700&auto=format&fit=crop'
+      },
+      {
+        id: 'p7',
+        name: 'Pastel de Bodas & Gala Floral',
+        category: 'Personalizados',
+        badge: 'Edición de Autor',
+        cost: 35.00,
+        price: 85.00,
+        stock: 4,
+        desc: 'Tres alturas con terminación en fondant perlado, flores de azúcar modeladas a mano y detalles con pan de oro comestible.',
+        image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=700&auto=format&fit=crop'
+      },
+      {
+        id: 'p8',
+        name: 'Milhojas de Manjar & Crema Diplomata',
+        category: 'Pasteles',
+        badge: 'Artesanal',
+        cost: 11.00,
+        price: 29.00,
+        stock: 9,
+        desc: 'Hojaldre 100% mantequilla de textura crocante intercalado con dulce de leche casero y crema pastelera suave.',
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=700&auto=format&fit=crop'
+      }
+    ];
+
+    // ================= PEDIDOS INICIALES =================
+    const DEFAULT_ORDERS = [
+      {
+        id: 'ORD-101',
+        customer: 'Mariana Mendoza',
+        phone: '+591 71234567',
+        items: ['Torta Ópera Parisina', 'Caja Macarons (12u)'],
+        total: 52.00,
+        status: 'new', // new | process | done
+        date: 'Hoy, 10:30 AM',
+        notes: 'Dedicatoria: "Felicidades en tu grado Sofi"'
+      },
+      {
+        id: 'ORD-102',
+        customer: 'Carlos Valenzuela',
+        phone: '+591 76543210',
+        items: ['Red Velvet Royale'],
+        total: 36.00,
+        status: 'new',
+        date: 'Hoy, 11:15 AM',
+        notes: 'Decoración con velita dorada'
+      },
+      {
+        id: 'ORD-103',
+        customer: 'Lucía Fernández',
+        phone: '+591 78901234',
+        items: ['Bandeja Mini Éclairs (16u)', 'Tartaleta Limón x2'],
+        total: 39.00,
+        status: 'process',
+        date: 'Hoy, 09:00 AM',
+        notes: 'Recoge en tienda a las 3:00 PM'
+      },
+      {
+        id: 'ORD-099',
+        customer: 'Roberto Guillén',
+        phone: '+591 70011223',
+        items: ['Cheesecake Frutos del Bosque'],
+        total: 32.00,
+        status: 'done',
+        date: 'Ayer, 4:00 PM',
+        notes: 'Entregado a domicilio'
+      }
+    ];
+
+    // ================= ESTADO GLOBAL =================
+    let products = JSON.parse(localStorage.getItem('zitos_products')) || DEFAULT_PRODUCTS;
+    let orders = JSON.parse(localStorage.getItem('zitos_orders')) || DEFAULT_ORDERS;
+    let cart = JSON.parse(localStorage.getItem('zitos_cart')) || [];
+    let currentCategory = 'todos';
+    let currentSearch = '';
+
+    function saveState() {
+      localStorage.setItem('zitos_products', JSON.stringify(products));
+      localStorage.setItem('zitos_orders', JSON.stringify(orders));
+      localStorage.setItem('zitos_cart', JSON.stringify(cart));
+    }
+
+    // ================= CAMBIO DE MODO (TIENDA VS ADMIN) =================
+    function switchView(view) {
+      const storeView = document.getElementById('view-store');
+      const adminView = document.getElementById('view-admin');
+      const btnStore = document.getElementById('btn-mode-store');
+      const btnAdmin = document.getElementById('btn-mode-admin');
+
+      if (view === 'store') {
+        storeView.classList.remove('hidden');
+        adminView.classList.add('hidden');
+        
+        btnStore.className = "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 bg-brand-dorado text-white shadow";
+        btnAdmin.className = "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 text-white/70 hover:text-white";
+        renderStoreProducts();
+      } else {
+        storeView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+
+        btnAdmin.className = "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 bg-brand-dorado text-white shadow";
+        btnStore.className = "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all duration-200 text-white/70 hover:text-white";
+        
+        renderAdminDashboard();
+        renderAdminInventoryTable();
+        renderAdminOrders();
+      }
+    }
+
+    // ================= SUB-PESTAÑAS DEL PANEL ADMIN =================
+    function switchAdminTab(tab) {
+      const secFinanzas = document.getElementById('admin-sec-finanzas');
+      const secInventario = document.getElementById('admin-sec-inventario');
+      const secPedidos = document.getElementById('admin-sec-pedidos');
+
+      const btnFinanzas = document.getElementById('tab-btn-finanzas');
+      const btnInventario = document.getElementById('tab-btn-inventario');
+      const btnPedidos = document.getElementById('tab-btn-pedidos');
+
+      [secFinanzas, secInventario, secPedidos].forEach(el => el.classList.add('hidden'));
+      [btnFinanzas, btnInventario, btnPedidos].forEach(btn => {
+        btn.classList.remove('border-brand-dorado', 'text-brand-chocolate');
+        btn.classList.add('border-transparent', 'text-gray-500');
+      });
+
+      if (tab === 'finanzas') {
+        secFinanzas.classList.remove('hidden');
+        btnFinanzas.classList.add('border-brand-dorado', 'text-brand-chocolate');
+        btnFinanzas.classList.remove('border-transparent', 'text-gray-500');
+        renderChart();
+      } else if (tab === 'inventario') {
+        secInventario.classList.remove('hidden');
+        btnInventario.classList.add('border-brand-dorado', 'text-brand-chocolate');
+        btnInventario.classList.remove('border-transparent', 'text-gray-500');
+        renderAdminInventoryTable();
+      } else if (tab === 'pedidos') {
+        secPedidos.classList.remove('hidden');
+        btnPedidos.classList.add('border-brand-dorado', 'text-brand-chocolate');
+        btnPedidos.classList.remove('border-transparent', 'text-gray-500');
+        renderAdminOrders();
+      }
+    }
+
+    // ================= RENDERIZADO TIENDA PÚBLICA =================
+    function renderStoreProducts() {
+      const container = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-search-state');
+
+      let filtered = products.filter(p => {
+        const matchesCategory = currentCategory === 'todos' || p.category === currentCategory;
+        const matchesSearch = p.name.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                              p.desc.toLowerCase().includes(currentSearch.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.innerHTML = filtered.map(p => {
+        const isOutOfStock = p.stock <= 0;
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden border border-brand-borde shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group">
+            <!-- Imagen con Badge -->
+            <div class="relative aspect-4/3 overflow-hidden bg-brand-crema">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              ${p.badge ? `<span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full badge-gold shadow">${p.badge}</span>` : ''}
+              ${isOutOfStock ? `<span class="absolute inset-0 bg-black/60 flex items-center justify-center text-white font-bold text-xs uppercase tracking-wider backdrop-blur-xs">Agotado Temporalmente</span>` : ''}
+              
+              <!-- Stock pill discreto -->
+              <span class="absolute bottom-2 right-2 bg-white/90 backdrop-blur-sm text-[10px] font-semibold text-gray-700 px-2 py-0.5 rounded-full border border-gray-200">
+                ${isOutOfStock ? '0 u. disponible' : `${p.stock} u. disponibles`}
+              </span>
+            </div>
+
+            <!-- Contenido -->
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-brand-doradoOscuro tracking-wider">${p.category}</span>
+                <h3 class="font-serif text-base font-bold text-brand-chocolate mt-0.5 group-hover:text-brand-doradoOscuro transition-colors">${p.name}</h3>
+                <p class="text-xs text-gray-500 mt-1 line-clamp-2 leading-relaxed">${p.desc}</p>
+              </div>
+
+              <!-- Precio y Acción -->
+              <div class="pt-2 border-t border-brand-borde/60 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] text-gray-400 block font-medium">Precio</span>
+                  <span class="font-serif text-lg font-bold text-brand-chocolate">$${p.price.toFixed(2)}</span>
+                </div>
+
+                <button onclick="addToCart('${p.id}')" ${isOutOfStock ? 'disabled' : ''} class="${isOutOfStock ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-brand-chocolate hover:bg-brand-chocolateLight text-white shadow-sm hover:shadow'} px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                  <span>Agregar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.category-pill').forEach(btn => {
+        if (btn.dataset.category === category) {
+          btn.className = "category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-chocolate text-white transition shadow-sm";
+        } else {
+          btn.className = "category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition";
+        }
+      });
+      renderStoreProducts();
+    }
+
+    function searchProducts(query) {
+      currentSearch = query;
+      renderStoreProducts();
+    }
+
+    function resetFilters() {
+      currentCategory = 'todos';
+      currentSearch = '';
+      const input = document.getElementById('store-search-input');
+      if (input) input.value = '';
+      filterCategory('todos');
+    }
+
+    // ================= CARRITO DE COMPRAS =================
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-drawer-overlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        renderCart();
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod || prod.stock <= 0) return;
+
+      const item = cart.find(c => c.id === productId);
+      if (item) {
+        if (item.qty < prod.stock) {
+          item.qty++;
+        } else {
+          alert('Has alcanzado el stock disponible de este producto.');
+          return;
+        }
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, image: prod.image, qty: 1 });
+      }
+
+      saveState();
+      updateCartBadge();
+      toggleCartDrawer(true);
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(c => c.id === productId);
+      const prod = products.find(p => p.id === productId);
+      if (!item) return;
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== productId);
+      } else if (prod && item.qty > prod.stock) {
+        alert('Stock máximo disponible alcanzado');
+        item.qty = prod.stock;
+      }
+
+      saveState();
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalCount;
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const totalEl = document.getElementById('cart-total');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <span class="text-4xl">🧁</span>
+            <p class="font-serif text-base font-bold text-brand-chocolate">Tu bolsa está vacía</p>
+            <p class="text-xs text-gray-500">Agrega tus postres y pasteles favoritos para realizar un pedido.</p>
+          </div>
+        `;
+        subtotalEl.textContent = '$0.00';
+        totalEl.textContent = '$0.00';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cart.map(item => {
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+        return `
+          <div class="flex items-center gap-3 py-3">
+            <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover border border-brand-borde">
+            <div class="flex-1">
+              <h4 class="font-bold text-xs text-brand-chocolate">${item.name}</h4>
+              <p class="text-[11px] text-brand-doradoOscuro font-semibold">$${item.price.toFixed(2)} c/u</p>
+              
+              <!-- Controles de cantidad -->
+              <div class="flex items-center gap-2 mt-1">
+                <button onclick="updateCartQty('${item.id}', -1)" class="w-5 h-5 rounded bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center justify-center font-bold text-xs">-</button>
+                <span class="text-xs font-semibold px-1">${item.qty}</span>
+                <button onclick="updateCartQty('${item.id}', 1)" class="w-5 h-5 rounded bg-gray-100 text-gray-700 hover:bg-gray-200 flex items-center justify-center font-bold text-xs">+</button>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="font-bold text-xs text-brand-chocolate">$${itemTotal.toFixed(2)}</span>
+              <button onclick="updateCartQty('${item.id}', -999)" class="block text-[10px] text-rose-500 hover:underline mt-1">Eliminar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      totalEl.textContent = `$${subtotal.toFixed(2)}`;
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert('Agrega productos al carrito primero.');
+      const notes = document.getElementById('cart-notes').value.trim();
+      const total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+
+      let text = `🍰 *NUEVO PEDIDO - PASTELERÍA Y DULCERÍA ZITOS* 🍰%0A%0A`;
+      text += `*Detalle de Productos:*%0A`;
+      cart.forEach(i => {
+        text += `• ${i.qty}x ${i.name} ($${(i.price * i.qty).toFixed(2)})%0A`;
+      });
+      text += `%0A*TOTAL ESTIMADO:* $${total.toFixed(2)}%0A`;
+      if (notes) text += `*Dedicatoria / Notas:* ${encodeURIComponent(notes)}%0A`;
+      text += `%0A_Enviado desde el sistema online de Zitos_`;
+
+      // Simulación de número de WhatsApp del negocio
+      window.open(`https://wa.me/59170000000?text=${text}`, '_blank');
+      
+      // Auto-registrar en sistema
+      checkoutDirectSystem(false);
+    }
+
+    function checkoutDirectSystem(showAlert = true) {
+      if (cart.length === 0) return;
+      const notes = document.getElementById('cart-notes').value.trim();
+      const total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      
+      const newOrder = {
+        id: `ORD-${Math.floor(100 + Math.random() * 900)}`,
+        customer: 'Cliente Web Zitos',
+        phone: '+591 70000000',
+        items: cart.map(c => `${c.qty}x ${c.name}`),
+        total: total,
+        status: 'new',
+        date: 'Reciente',
+        notes: notes || 'Pedido realizado desde la tienda online'
+      };
+
+      // Disminuir stock en inventario
+      cart.forEach(ci => {
+        const p = products.find(prod => prod.id === ci.id);
+        if (p) p.stock = Math.max(0, p.stock - ci.qty);
+      });
+
+      orders.unshift(newOrder);
+      cart = [];
+      saveState();
+      updateCartBadge();
+      toggleCartDrawer(false);
+
+      if (showAlert) {
+        alert(`¡Pedido ${newOrder.id} registrado con éxito en el sistema de Zitos! Los dueños ya pueden verlo en el panel administrador.`);
+      }
+      renderStoreProducts();
+    }
+
+    // ================= MODAL COTIZACIÓN PERSONALIZADA =================
+    function openCustomOrderModal() {
+      document.getElementById('custom-order-modal').classList.remove('hidden');
+    }
+    function closeCustomOrderModal() {
+      document.getElementById('custom-order-modal').classList.add('hidden');
+    }
+    function sendCustomOrderToWhatsApp() {
+      const event = document.getElementById('custom-event').value;
+      const portions = document.getElementById('custom-portions').value;
+      const date = document.getElementById('custom-date').value;
+      const flavor = document.getElementById('custom-flavor').value;
+      const notes = document.getElementById('custom-notes').value;
+
+      let msg = `🎂 *COTIZACIÓN DE PASTEL DE AUTOR - ZITOS* 🎂%0A%0A`;
+      msg += `• *Tipo de Evento:* ${event}%0A`;
+      msg += `• *Porciones / Invitados:* ${portions} personas%0A`;
+      msg += `• *Fecha Prevista:* ${date || 'A coordinar'}%0A`;
+      msg += `• *Sabor & Relleno:* ${flavor || 'Recomendación del chef'}%0A`;
+      msg += `• *Estilo / Temática:* ${notes || 'Personalizado'}%0A%0A`;
+      msg += `_Solicitud enviada para coordinar degustación y presupuesto final._`;
+
+      window.open(`https://wa.me/59170000000?text=${encodeURIComponent(msg)}`, '_blank');
+      closeCustomOrderModal();
+    }
+
+    // ================= ADMIN DASHBOARD & GRÁFICO =================
+    let chartInstance = null;
+    function renderAdminDashboard() {
+      const todaySales = orders.reduce((sum, o) => sum + o.total, 0);
+      document.getElementById('stat-sales-today').textContent = `$${todaySales.toFixed(2)}`;
+      
+      const activeOrders = orders.filter(o => o.status !== 'done').length;
+      document.getElementById('stat-active-orders').textContent = activeOrders;
+      document.getElementById('admin-orders-badge').textContent = `${activeOrders} activos`;
+      document.getElementById('admin-inventory-count').textContent = products.length;
+
+      renderChart();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('salesChart');
+      if (!ctx) return;
+
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+          datasets: [
+            {
+              label: 'Ventas Reales ($)',
+              data: [380, 420, 510, 460, 780, 1150, 920],
+              borderColor: '#C89D56',
+              backgroundColor: 'rgba(200, 157, 86, 0.1)',
+              tension: 0.4,
+              fill: true,
+              borderWidth: 3,
+              pointBackgroundColor: '#382215'
+            },
+            {
+              label: 'Costo Insumos ($)',
+              data: [130, 150, 180, 160, 270, 400, 320],
+              borderColor: '#94A3B8',
+              borderDash: [5, 5],
+              tension: 0.4,
+              fill: false,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            y: { grid: { color: '#F1F5F9' }, ticks: { callback: v => `$${v}` } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ================= ADMIN: TABLA DE INVENTARIO =================
+    function renderAdminInventoryTable() {
+      const tbody = document.getElementById('admin-inventory-tbody');
+      const searchVal = document.getElementById('admin-search-input')?.value.toLowerCase() || '';
+
+      const filtered = products.filter(p => 
+        p.name.toLowerCase().includes(searchVal) || p.category.toLowerCase().includes(searchVal)
+      );
+
+      tbody.innerHTML = filtered.map(p => {
+        const margin = (((p.price - p.cost) / p.price) * 100).toFixed(1);
+        const isOutOfStock = p.stock <= 0;
+
+        return `
+          <tr class="hover:bg-gray-50/80 transition-colors">
+            <td class="py-3 px-4 flex items-center gap-2.5">
+              <img src="${p.image}" alt="${p.name}" class="w-9 h-9 rounded-lg object-cover border border-gray-200">
+              <div>
+                <p class="font-bold text-gray-900">${p.name}</p>
+                <p class="text-[10px] text-gray-400">${p.desc.substring(0, 38)}...</p>
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-crema text-brand-chocolateLight border border-brand-borde">${p.category}</span>
+            </td>
+            <td class="py-3 px-4 font-mono text-gray-600">$${p.cost.toFixed(2)}</td>
+            <td class="py-3 px-4">
+              <!-- Edición Rápida de Precio -->
+              <div class="flex items-center gap-1">
+                <span class="text-gray-400 font-mono">$</span>
+                <input type="number" step="0.5" value="${p.price.toFixed(2)}" onchange="quickUpdatePrice('${p.id}', this.value)" class="w-16 px-1.5 py-0.5 rounded border border-gray-200 text-xs font-bold text-gray-900 focus:border-brand-dorado focus:ring-1 focus:ring-brand-dorado">
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="font-semibold text-emerald-700">${margin}%</span>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <div class="inline-flex items-center gap-1.5 bg-gray-100 px-2 py-0.5 rounded-lg">
+                <button onclick="quickUpdateStock('${p.id}', -1)" class="w-4 h-4 rounded bg-white text-gray-700 hover:bg-gray-200 text-[10px] font-bold">-</button>
+                <span class="font-bold font-mono px-1 ${isOutOfStock ? 'text-rose-600' : 'text-gray-800'}">${p.stock}</span>
+                <button onclick="quickUpdateStock('${p.id}', 1)" class="w-4 h-4 rounded bg-white text-gray-700 hover:bg-gray-200 text-[10px] font-bold">+</button>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-center">
+              ${isOutOfStock ? 
+                `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Agotado</span>` : 
+                `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Disponible</span>`
+              }
+            </td>
+            <td class="py-3 px-4 text-right space-x-1">
+              <button onclick="editProduct('${p.id}')" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-[10px] font-semibold">Editar</button>
+              <button onclick="deleteProduct('${p.id}')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-semibold">Borrar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function quickUpdatePrice(id, newPrice) {
+      const val = parseFloat(newPrice);
+      if (isNaN(val) || val <= 0) return alert('Ingresa un precio válido');
+      const p = products.find(prod => prod.id === id);
+      if (p) {
+        p.price = val;
+        saveState();
+        renderAdminInventoryTable();
+        // Feedback visual
+      }
+    }
+
+    function quickUpdateStock(id, delta) {
+      const p = products.find(prod => prod.id === id);
+      if (p) {
+        p.stock = Math.max(0, p.stock + delta);
+        saveState();
+        renderAdminInventoryTable();
+      }
+    }
+
+    function deleteProduct(id) {
+      if (confirm('¿Seguro que deseas eliminar este producto del inventario?')) {
+        products = products.filter(p => p.id !== id);
+        saveState();
+        renderAdminInventoryTable();
+      }
+    }
+
+    // ================= MODAL AGREGAR / EDITAR PRODUCTO =================
+    function openProductModal(prodId = null) {
+      const modal = document.getElementById('product-modal');
+      const title = document.getElementById('product-modal-title');
+      modal.classList.remove('hidden');
+
+      if (prodId) {
+        title.textContent = 'Editar Producto Zitos';
+        const p = products.find(prod => prod.id === prodId);
+        document.getElementById('prod-id').value = p.id;
+        document.getElementById('prod-name').value = p.name;
+        document.getElementById('prod-category').value = p.category;
+        document.getElementById('prod-badge').value = p.badge || '';
+        document.getElementById('prod-cost').value = p.cost;
+        document.getElementById('prod-price').value = p.price;
+        document.getElementById('prod-stock').value = p.stock;
+        document.getElementById('prod-desc').value = p.desc;
+        document.getElementById('prod-image').value = p.image;
+      } else {
+        title.textContent = 'Agregar Nuevo Producto';
+        document.getElementById('product-form').reset();
+        document.getElementById('prod-id').value = '';
+        document.getElementById('prod-image').value = 'https://images.unsplash.com/photo-1557308536-ee471ef2c390?q=80&w=700&auto=format&fit=crop';
+      }
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function handleProductSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('prod-id').value;
+      const name = document.getElementById('prod-name').value;
+      const category = document.getElementById('prod-category').value;
+      const badge = document.getElementById('prod-badge').value;
+      const cost = parseFloat(document.getElementById('prod-cost').value);
+      const price = parseFloat(document.getElementById('prod-price').value);
+      const stock = parseInt(document.getElementById('prod-stock').value);
+      const desc = document.getElementById('prod-desc').value;
+      const image = document.getElementById('prod-image').value || 'https://images.unsplash.com/photo-1557308536-ee471ef2c390?q=80&w=700&auto=format&fit=crop';
+
+      if (id) {
+        // Editar existente
+        const p = products.find(prod => prod.id === id);
+        if (p) {
+          Object.assign(p, { name, category, badge, cost, price, stock, desc, image });
+        }
+      } else {
+        // Crear nuevo
+        const newProd = {
+          id: `p-${Date.now()}`,
+          name, category, badge, cost, price, stock, desc, image
+        };
+        products.unshift(newProd);
+      }
+
+      saveState();
+      closeProductModal();
+      renderAdminInventoryTable();
+    }
+
+    function editProduct(id) {
+      openProductModal(id);
+    }
+
+    // ================= ADMIN: KANBAN DE PEDIDOS =================
+    function renderAdminOrders() {
+      const colNew = document.getElementById('orders-col-new');
+      const colProcess = document.getElementById('orders-col-process');
+      const colDone = document.getElementById('orders-col-done');
+
+      const countNew = orders.filter(o => o.status === 'new').length;
+      const countProcess = orders.filter(o => o.status === 'process').length;
+      const countDone = orders.filter(o => o.status === 'done').length;
+
+      document.getElementById('col-count-nuevos').textContent = countNew;
+      document.getElementById('col-count-proceso').textContent = countProcess;
+      document.getElementById('col-count-entregados').textContent = countDone;
+
+      const renderCard = (o) => `
+        <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-xs space-y-2 hover:shadow-md transition">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] font-bold text-gray-500">${o.id}</span>
+            <span class="text-[10px] text-gray-400">${o.date}</span>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-xs text-gray-900">${o.customer}</h4>
+            <p class="text-[11px] text-emerald-700 font-semibold">${o.phone}</p>
+          </div>
+
+          <div class="p-2 bg-gray-50 rounded-lg text-[11px] space-y-1">
+            <p class="font-semibold text-gray-700">Artículos:</p>
+            <ul class="list-disc list-inside text-gray-600">
+              ${o.items.map(it => `<li>${it}</li>`).join('')}
+            </ul>
+            ${o.notes ? `<p class="text-[10px] text-amber-800 italic mt-1 bg-amber-50 p-1 rounded">Nota: ${o.notes}</p>` : ''}
+          </div>
+
+          <div class="flex items-center justify-between pt-1 border-t border-gray-100">
+            <span class="font-serif font-bold text-sm text-brand-chocolate">$${o.total.toFixed(2)}</span>
+            
+            <div class="flex gap-1">
+              ${o.status === 'new' ? `
+                <button onclick="changeOrderStatus('${o.id}', 'process')" class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[10px] font-semibold">A Hornear / Decorar ➔</button>
+              ` : ''}
+              ${o.status === 'process' ? `
+                <button onclick="changeOrderStatus('${o.id}', 'done')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[10px] font-semibold">Marcar Entregado ✓</button>
+              ` : ''}
+              ${o.status === 'done' ? `
+                <span class="text-[10px] text-emerald-600 font-bold">Completado ✓</span>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+
+      colNew.innerHTML = orders.filter(o => o.status === 'new').map(renderCard).join('') || '<p class="text-xs text-gray-400 italic text-center py-4">No hay pedidos pendientes</p>';
+      colProcess.innerHTML = orders.filter(o => o.status === 'process').map(renderCard).join('') || '<p class="text-xs text-gray-400 italic text-center py-4">No hay pedidos en preparación</p>';
+      colDone.innerHTML = orders.filter(o => o.status === 'done').map(renderCard).join('') || '<p class="text-xs text-gray-400 italic text-center py-4">No hay pedidos entregados aún</p>';
+    }
+
+    function changeOrderStatus(orderId, nextStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = nextStatus;
+        saveState();
+        renderAdminOrders();
+        renderAdminDashboard();
+      }
+    }
+
+    function simulateCustomerOrder() {
+      const sampleNames = ['Andrea Beltrán', 'Guillermo Paz', 'Valeria Suárez', 'Ignacio Morales'];
+      const sampleItems = [
+        ['Torta Ópera Parisina', 'Tartaleta Limón x2'],
+        ['Caja Macarons (12u)', 'Red Velvet Royale'],
+        ['Bandeja Mini Éclairs (16u)'],
+        ['Cheesecake Frutos del Bosque']
+      ];
+      const randomIndex = Math.floor(Math.random() * sampleNames.length);
+
+      const fakeOrder = {
+        id: `ORD-${Math.floor(200 + Math.random() * 800)}`,
+        customer: sampleNames[randomIndex],
+        phone: '+591 7' + Math.floor(1000000 + Math.random() * 9000000),
+        items: sampleItems[randomIndex],
+        total: Math.floor(30 + Math.random() * 50),
+        status: 'new',
+        date: 'Hace un momento',
+        notes: 'Pedido express para reunión familiar'
+      };
+
+      orders.unshift(fakeOrder);
+      saveState();
+      renderAdminOrders();
+      renderAdminDashboard();
+      alert(`¡Se ha generado un nuevo pedido de demostración (${fakeOrder.id}) de ${fakeOrder.customer}!`);
+    }
+
+    // ================= SIMULACIÓN DE DISPOSITIVOS (PC / TABLET / CELULAR) =================
+    function setAdminDevicePreview(device) {
+      const container = document.getElementById('admin-device-container');
+      const btnPc = document.getElementById('preview-pc');
+      const btnTab = document.getElementById('preview-tablet');
+      const btnMob = document.getElementById('preview-mobile');
+
+      [btnPc, btnTab, btnMob].forEach(b => {
+        b.className = "px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600";
+      });
+
+      if (device === 'pc') {
+        container.style.maxWidth = '100%';
+        container.style.border = 'none';
+        container.style.boxShadow = 'none';
+        btnPc.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
+      } else if (device === 'tablet') {
+        container.style.maxWidth = '768px';
+        container.style.border = '8px solid #382215';
+        container.style.borderRadius = '24px';
+        container.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.25)';
+        btnTab.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
+      } else if (device === 'mobile') {
+        container.style.maxWidth = '390px';
+        container.style.border = '10px solid #382215';
+        container.style.borderRadius = '32px';
+        container.style.boxShadow = '0 25px 50px -12px rgba(0, 0, 0, 0.25)';
+        btnMob.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
+      }
+    }
+
+    // ================= PWA INSTALLATION HELPER =================
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function promptPWAInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            console.log('App instalada por el usuario');
+          }
+          deferredPrompt = null;
+        });
+      } else {
+        alert('Para instalar en tu PC, Tablet o Celular:\n1. En Chrome/Edge: Presiona el ícono de instalar en la barra de direcciones o "Agregar a la pantalla de inicio".\n2. En iPhone/iPad: Presiona "Compartir" y selecciona "Agregar al inicio".');
+      }
+    }
+
+    // ================= INICIALIZACIÓN =================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStoreProducts();
+      updateCartBadge();
+
+      // Registro de Service Worker para PWA
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(err => {
+          console.log('SW registration error:', err);
+        });
+      }
+    });
+  </script>
+
+</body>
 </html>
