@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zitos Admin | Acceso & Panel de Gestión</title>
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#121214">
+  <meta name="theme-color" content="#1F140E">
   <meta name="description" content="Acceso y panel de administración exclusivo para dueños de Pastelería y Dulcería Zitos.">
 
   <!-- Google Fonts -->
@@ -23,16 +23,19 @@
       theme: {
         extend: {
           colors: {
-            brand: {
-              crema: '#FAF7F2',
-              dorado: '#C89D56',
-              doradoOscuro: '#A67C33',
-              doradoClaro: '#E6C687',
-              chocolate: '#382215',
-              chocolateLight: '#593B26',
-              rosaSuave: '#F7EDE8',
-              rosaFino: '#EAD7CF',
-              borde: '#E8DFD5'
+            zitos: {
+              // Paleta exacta del logo Zitos:
+              rosa: '#FF5C93',          // Rosa intenso glaseado del logo
+              rosaClaro: '#FFA3BF',     // Rosa pastel suave
+              rosaFondo: '#FFF0F5',     // Fondo sutil de fresa
+              dorado: '#E5A93C',        // Dorado bizcocho/ponquecito horneado
+              doradoOscuro: '#C88E28',  // Dorado caramelo
+              doradoClaro: '#FDE4A6',   // Crema dorada
+              chocolate: '#1F140E',     // Chocolate oscuro base del logo
+              chocolateMedio: '#332016',// Chocolate medio para tarjetas
+              chocolateBorde: '#4A2F21',// Borde chocolate
+              crema: '#FAF5EE',         // Crema vainilla suave
+              cremaClara: '#FFFDF9'     // Blanco crema
             }
           },
           fontFamily: {
@@ -49,114 +52,143 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       margin: 0;
       padding: 0;
-      background-color: #0d0d0f;
+      background-color: #150D09;
     }
     .font-serif {
       font-family: 'Playfair Display', serif;
     }
     .brand-logo-img {
-      width: 44px !important;
-      height: 44px !important;
-      min-width: 44px !important;
-      max-width: 44px !important;
+      width: 46px !important;
+      height: 46px !important;
+      min-width: 46px !important;
+      max-width: 46px !important;
       object-fit: cover !important;
     }
-    .nav-btn.active {
-      background-color: #382215 !important;
-      color: #ffffff !important;
-      box-shadow: 0 2px 8px rgba(56, 34, 21, 0.2);
+    
+    /* Efectos del Login con Paleta Zitos */
+    .zitos-glass-card {
+      background: rgba(31, 20, 14, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 92, 147, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 92, 147, 0.1);
     }
-    /* Estilos Login Oscuro de Alta Gama */
-    .login-glass-card {
-      background: rgba(18, 18, 22, 0.82);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .zitos-login-input {
+      background: rgba(45, 29, 21, 0.95);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+      color: #FFFDF9;
+      transition: all 0.25s ease;
     }
-    .login-input {
-      background: rgba(28, 28, 33, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      transition: all 0.2s ease;
-    }
-    .login-input:focus {
-      border-color: #C89D56;
-      box-shadow: 0 0 0 2px rgba(200, 157, 86, 0.2);
+    .zitos-login-input:focus {
+      border-color: #FF5C93;
+      box-shadow: 0 0 0 3px rgba(255, 92, 147, 0.25);
       outline: none;
     }
-    .btn-gold-action {
-      background: linear-gradient(135deg, #E6C687 0%, #C89D56 50%, #A67C33 100%);
-      color: #1a120b;
+    .btn-zitos-gradient {
+      background: linear-gradient(135deg, #FF5C93 0%, #FF75A0 40%, #E5A93C 100%);
+      color: #1F140E;
       font-weight: 800;
       letter-spacing: 0.05em;
       transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255, 92, 147, 0.35);
     }
-    .btn-gold-action:hover {
-      filter: brightness(1.1);
-      box-shadow: 0 4px 20px rgba(200, 157, 86, 0.4);
+    .btn-zitos-gradient:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 26px rgba(255, 92, 147, 0.55), 0 0 15px rgba(229, 169, 60, 0.4);
       transform: translateY(-1px);
+    }
+
+    /* Píldoras de navegación activa */
+    .nav-btn.active {
+      background: linear-gradient(135deg, #FF5C93 0%, #E5A93C 100%) !important;
+      color: #1F140E !important;
+      font-weight: 800 !important;
+      box-shadow: 0 3px 12px rgba(255, 92, 147, 0.4);
     }
   </style>
 </head>
 <body class="min-h-screen antialiased text-gray-100">
 
   <!-- ========================================================= -->
-  <!-- VISTA 1: PANTALLA DE LOGIN OSCURA (ESTILO PANDA BARBER)    -->
+  <!-- VISTA 1: PANTALLA DE LOGIN CON LA PALETA DEL LOGO         -->
   <!-- ========================================================= -->
-  <section id="login-view" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#0a0a0c]">
+  <section id="login-view" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-[#150D09]">
     
-    <!-- Imagen de fondo de pastelería con filtro oscuro -->
+    <!-- Imagen de fondo de pastelería con filtro y tintes del logo (Rosa y Chocolate) -->
     <div class="absolute inset-0 z-0">
       <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1920&auto=format&fit=crop" 
            alt="Pastelería Zitos Ambiente" 
-           class="w-full h-full object-cover object-center filter brightness-40 contrast-110 scale-105">
-      <!-- Degradado superpuesto para lograr el look Panda -->
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0c] via-[#0a0a0ce6] to-[#0a0a0cb3]"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0c] via-transparent to-[#0a0a0cb3]"></div>
+           class="w-full h-full object-cover object-center filter brightness-35 contrast-115 scale-105">
+      
+      <!-- Degradados superpuestos con los tonos chocolate y resplandores rosas/dorados -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#150D09] via-[#1F140Efa] to-[#150D09cc]"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#150D09] via-transparent to-[#150D09d9]"></div>
+      
+      <!-- Resplandores ambientales inspirados en el glaseado rosa y ponqué dorado -->
+      <div class="absolute top-10 left-1/4 w-96 h-96 rounded-full bg-[#FF5C93]/12 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 right-1/4 w-96 h-96 rounded-full bg-[#E5A93C]/12 blur-3xl pointer-events-none"></div>
     </div>
 
     <!-- Contenido Superior: Hero + Card de Login -->
     <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 flex flex-col justify-center">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         
-        <!-- Columna Izquierda: Branding & Mensaje Principal -->
+        <!-- Columna Izquierda: Branding Zitos & Mensaje con Tipografía y Colores del Logo -->
         <div class="lg:col-span-7 space-y-6">
           
-          <!-- Logo Zitos -->
-          <div class="flex items-center gap-3">
-            <img src="/logo-muffin.jpg" alt="Logo Zitos" width="56" height="56" 
-                 style="width: 56px; height: 56px; min-width: 56px; max-width: 56px; object-fit: cover; border-radius: 9999px;" 
-                 class="shadow-lg border-2 border-brand-dorado/60">
+          <!-- Logo Oficial Zitos con borde rosa y resplandor -->
+          <div class="flex items-center gap-3.5">
+            <div class="relative">
+              <img src="/logo-muffin.jpg" alt="Logo Zitos" width="60" height="60" 
+                   style="width: 60px; height: 60px; min-width: 60px; max-width: 60px; object-fit: cover; border-radius: 9999px;" 
+                   class="shadow-xl border-2 border-zitos-rosa ring-4 ring-zitos-dorado/30">
+              <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-zitos-rosa border-2 border-[#150D09]"></span>
+            </div>
             <div>
               <div class="flex items-center gap-2">
-                <span class="font-serif text-2xl font-black tracking-widest text-white leading-none">ZITOS</span>
-                <span class="text-[9px] uppercase font-bold tracking-widest text-amber-300 bg-amber-500/20 border border-amber-500/30 px-2 py-0.5 rounded">Gourmet</span>
+                <span class="font-serif text-3xl font-black tracking-widest text-[#FFFDF9] leading-none drop-shadow">ZITOS</span>
+                <span class="text-[9px] uppercase font-extrabold tracking-widest text-zitos-dorado bg-zitos-dorado/15 border border-zitos-dorado/35 px-2 py-0.5 rounded-full">
+                  Gourmet
+                </span>
               </div>
-              <p class="text-[11px] text-gray-400 tracking-wider uppercase font-semibold mt-0.5">Pastelería & Repostería Fina</p>
+              <p class="text-[11px] text-zitos-rosaClaro tracking-wider uppercase font-semibold mt-1">Pastelería & Dulcería Artesanal</p>
             </div>
           </div>
 
-          <!-- Título Impactante Tipo Panda Barber -->
-          <div class="space-y-2">
+          <!-- Título con Degradado de Rosa Glaseado a Dorado Bizcocho -->
+          <div class="space-y-3">
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-tight">
               EL CONTROL ABSOLUTO <br>
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500">
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-zitos-rosa via-zitos-rosaClaro to-zitos-dorado">
                 DE TU PASTELERÍA
               </span>
             </h1>
-            <p class="text-sm sm:text-base text-gray-300 max-w-lg leading-relaxed pt-2">
+            <p class="text-sm sm:text-base text-gray-300 max-w-lg leading-relaxed pt-1">
               Optimiza tu tiempo, simplifica tu administración y ofrece una experiencia inolvidable a cada cliente.
             </p>
           </div>
 
+          <!-- Puntos destacados de marca -->
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zitos-chocolateMedio/80 border border-zitos-rosa/20 text-zitos-rosaClaro font-semibold">
+              <span class="w-2 h-2 rounded-full bg-zitos-rosa"></span> Repostería de Autor
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zitos-chocolateMedio/80 border border-zitos-dorado/20 text-zitos-doradoClaro font-semibold">
+              <span class="w-2 h-2 rounded-full bg-zitos-dorado"></span> Control en Tiempo Real
+            </span>
+          </div>
+
         </div>
 
-        <!-- Columna Derecha: Tarjeta Flotante de Inicio de Sesión -->
+        <!-- Columna Derecha: Tarjeta de Acceso con Paleta del Logo -->
         <div class="lg:col-span-5 w-full max-w-md mx-auto lg:ml-auto">
-          <div class="login-glass-card rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+          <div class="zitos-glass-card rounded-3xl p-6 sm:p-8 space-y-6">
             
-            <div class="text-center space-y-1">
-              <h2 class="font-black text-xl sm:text-2xl text-white tracking-wide uppercase">
+            <div class="text-center space-y-1.5">
+              <div class="inline-block px-3 py-1 rounded-full bg-zitos-rosa/15 border border-zitos-rosa/30 text-[10px] font-bold uppercase tracking-widest text-zitos-rosa mb-1">
+                Panel Exclusivo de Dueños
+              </div>
+              <h2 class="font-black text-xl sm:text-2xl text-[#FFFDF9] tracking-wide uppercase">
                 ¡BIENVENIDO A ZITOS!
               </h2>
               <p class="text-xs text-gray-400 font-medium">
@@ -175,8 +207,8 @@
                 <div class="relative">
                   <input type="email" id="login-email" required 
                          placeholder="ingresa tu correo"
-                         class="login-input w-full px-4 py-3 rounded-xl text-sm placeholder-gray-500">
-                  <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                         class="zitos-login-input w-full px-4 py-3 rounded-xl text-sm placeholder-gray-500">
+                  <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-zitos-dorado">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                   </div>
                 </div>
@@ -190,32 +222,32 @@
                 <div class="relative">
                   <input type="password" id="login-password" required 
                          placeholder="Ingresa tu contraseña"
-                         class="login-input w-full px-4 py-3 rounded-xl text-sm placeholder-gray-500 pr-10">
+                         class="zitos-login-input w-full px-4 py-3 rounded-xl text-sm placeholder-gray-500 pr-10">
                   <button type="button" onclick="togglePasswordVisibility()" 
-                          class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-200">
+                          class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zitos-dorado hover:text-zitos-rosa transition">
                     <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                   </button>
                 </div>
               </div>
 
               <!-- Mensaje de Error (oculto por defecto) -->
-              <div id="login-error-msg" class="hidden p-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs font-medium flex items-center gap-2">
-                <svg class="w-4 h-4 shrink-0 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div id="login-error-msg" class="hidden p-3 rounded-xl bg-rose-950/80 border border-zitos-rosa/50 text-rose-200 text-xs font-medium flex items-center gap-2">
+                <svg class="w-4 h-4 shrink-0 text-zitos-rosa" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 <span id="login-error-text">Credenciales incorrectas. Verifica tu correo y contraseña.</span>
               </div>
 
-              <!-- Botón Iniciar Sesión Dorado -->
+              <!-- Botón Iniciar Sesión con el Degradado Oficial Zitos -->
               <button type="submit" id="login-submit-btn" 
-                      class="btn-gold-action w-full py-3.5 px-4 rounded-xl text-xs uppercase shadow-lg flex items-center justify-center gap-2 font-black mt-2">
+                      class="btn-zitos-gradient w-full py-3.5 px-4 rounded-xl text-xs uppercase shadow-lg flex items-center justify-center gap-2 font-black mt-2">
                 <span>INICIAR SESIÓN</span>
-                <span class="text-sm">→</span>
+                <span class="text-sm font-extrabold">→</span>
               </button>
 
             </form>
 
             <div class="pt-2 text-center">
-              <a href="/pedir" class="text-xs text-gray-400 hover:text-amber-300 transition flex items-center justify-center gap-1.5">
-                <span>← Ir a la Tienda de Clientes</span>
+              <a href="/pedir" class="text-xs text-gray-400 hover:text-zitos-rosaClaro transition flex items-center justify-center gap-1.5">
+                <span>← Ir al Catálogo de Clientes</span>
               </a>
             </div>
 
@@ -225,50 +257,50 @@
       </div>
     </div>
 
-    <!-- Barra Inferior de Métricas & Beneficios (Pills exactamente como Panda) -->
-    <div class="relative z-10 w-full border-t border-white/10 bg-black/40 backdrop-blur-md py-4 px-4 sm:px-6 lg:px-8">
+    <!-- Barra Inferior de Métricas con Detalles Rosa & Dorado -->
+    <div class="relative z-10 w-full border-t border-zitos-chocolateBorde bg-[#1F140E]/85 backdrop-blur-md py-4 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
         
         <!-- Pill 1: Finanzas -->
         <div class="flex items-center gap-3 p-2 rounded-xl">
-          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 text-base font-bold shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-zitos-dorado/15 border border-zitos-dorado/30 flex items-center justify-center text-zitos-dorado text-base font-bold shrink-0">
             $
           </div>
           <div>
-            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Finanzas</h4>
+            <h4 class="text-xs font-bold text-[#FFFDF9] uppercase tracking-wider">Finanzas</h4>
             <p class="text-[11px] text-gray-400">Controla tus ingresos en tiempo real</p>
           </div>
         </div>
 
         <!-- Pill 2: Inventario -->
         <div class="flex items-center gap-3 p-2 rounded-xl">
-          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 text-base font-bold shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-zitos-rosa/15 border border-zitos-rosa/30 flex items-center justify-center text-zitos-rosa text-base font-bold shrink-0">
             📦
           </div>
           <div>
-            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Inventario</h4>
+            <h4 class="text-xs font-bold text-[#FFFDF9] uppercase tracking-wider">Inventario</h4>
             <p class="text-[11px] text-gray-400">Monitorea stock y precios al instante</p>
           </div>
         </div>
 
         <!-- Pill 3: Cocina & Pedidos -->
         <div class="flex items-center gap-3 p-2 rounded-xl">
-          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 text-base font-bold shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-zitos-dorado/15 border border-zitos-dorado/30 flex items-center justify-center text-zitos-dorado text-base font-bold shrink-0">
             🛎️
           </div>
           <div>
-            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Pedidos</h4>
+            <h4 class="text-xs font-bold text-[#FFFDF9] uppercase tracking-wider">Pedidos</h4>
             <p class="text-[11px] text-gray-400">Gestión de cocina y entregas</p>
           </div>
         </div>
 
         <!-- Pill 4: Empleados -->
         <div class="flex items-center gap-3 p-2 rounded-xl">
-          <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 text-base font-bold shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-zitos-rosa/15 border border-zitos-rosa/30 flex items-center justify-center text-zitos-rosa text-base font-bold shrink-0">
             👥
           </div>
           <div>
-            <h4 class="text-xs font-bold text-white uppercase tracking-wider">Personal</h4>
+            <h4 class="text-xs font-bold text-[#FFFDF9] uppercase tracking-wider">Personal</h4>
             <p class="text-[11px] text-gray-400">Turnos y control de equipo</p>
           </div>
         </div>
@@ -280,69 +312,69 @@
 
 
   <!-- ========================================================= -->
-  <!-- VISTA 2: PANEL DE ADMINISTRACIÓN (PROTEGIDO POR SESIÓN)    -->
+  <!-- VISTA 2: PANEL DE ADMINISTRACIÓN (PALETA OFICIAL ZITOS)    -->
   <!-- ========================================================= -->
-  <div id="admin-dashboard-view" class="hidden min-h-screen flex flex-col bg-[#F8FAFC] text-gray-800">
+  <div id="admin-dashboard-view" class="hidden min-h-screen flex flex-col bg-[#FAF6F0] text-zitos-chocolate">
     
-    <!-- TOPBAR ADMIN BIEN ORDENADA -->
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 px-4 sm:px-6 py-3 shadow-xs">
+    <!-- TOPBAR ADMIN CON LA PALETA CHOCOLATE, ROSA & DORADO -->
+    <header class="bg-[#1F140E] border-b border-zitos-chocolateBorde sticky top-0 z-40 px-4 sm:px-6 py-3 shadow-md">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
         
         <!-- 1. Logo y Título -->
         <div class="flex items-center gap-3 shrink-0">
-          <img src="/logo-muffin.jpg" alt="Logo Zitos" width="44" height="44" 
-               style="width: 44px; height: 44px; min-width: 44px; max-width: 44px; object-fit: cover; border-radius: 12px;" 
-               class="shadow border border-brand-dorado/40">
+          <img src="/logo-muffin.jpg" alt="Logo Zitos" width="46" height="46" 
+               style="width: 46px; height: 46px; min-width: 46px; max-width: 46px; object-fit: cover; border-radius: 9999px;" 
+               class="shadow border-2 border-zitos-rosa">
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-serif text-lg font-bold text-gray-900 leading-none">Zitos Backoffice</h1>
-              <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <h1 class="font-serif text-lg font-bold text-[#FFFDF9] leading-none">Zitos Backoffice</h1>
+              <span class="text-[10px] bg-zitos-rosa/20 text-zitos-rosaClaro border border-zitos-rosa/40 font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-zitos-rosa animate-pulse"></span>
                 Autenticado
               </span>
             </div>
-            <p class="text-[11px] text-gray-500 font-medium mt-0.5">zitos@administrador.com</p>
+            <p class="text-[11px] text-zitos-doradoClaro font-medium mt-0.5">zitos@administrador.com</p>
           </div>
         </div>
 
-        <!-- 2. BOTONES PRINCIPALES SEPARADOS EN LA PARTE DE ARRIBA -->
-        <nav class="flex items-center flex-wrap gap-1.5 sm:gap-2 bg-gray-100 p-1.5 rounded-2xl border border-gray-200 shadow-inner">
+        <!-- 2. BOTONES PRINCIPALES SEPARADOS CON ESTILO DEL LOGO -->
+        <nav class="flex items-center flex-wrap gap-1.5 sm:gap-2 bg-[#2D1D15] p-1.5 rounded-2xl border border-zitos-chocolateBorde shadow-inner">
           <!-- Botón 1: Finanzas -->
-          <button onclick="switchAdminTab('finanzas')" id="nav-btn-finanzas" class="nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
-            <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <button onclick="switchAdminTab('finanzas')" id="nav-btn-finanzas" class="nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-300 hover:bg-[#3D271D]">
+            <svg class="w-4 h-4 text-zitos-dorado" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             <span>📊 Finanzas</span>
           </button>
 
           <!-- Botón 2: Inventario & Precios -->
-          <button onclick="switchAdminTab('inventario')" id="nav-btn-inventario" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
-            <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <button onclick="switchAdminTab('inventario')" id="nav-btn-inventario" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-300 hover:bg-[#3D271D]">
+            <svg class="w-4 h-4 text-zitos-rosa" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             <span>📦 Inventario & Precios</span>
-            <span id="badge-nav-inventory-count" class="bg-gray-200 text-gray-800 text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1">8</span>
+            <span id="badge-nav-inventory-count" class="bg-zitos-rosa/20 text-zitos-rosaClaro text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1">8</span>
           </button>
 
           <!-- Botón 3: Pedidos de Cocina / Ventas -->
-          <button onclick="switchAdminTab('pedidos')" id="nav-btn-pedidos" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
-            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <button onclick="switchAdminTab('pedidos')" id="nav-btn-pedidos" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-300 hover:bg-[#3D271D]">
+            <svg class="w-4 h-4 text-zitos-dorado" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>🛎️ Pedidos Cocina</span>
-            <span id="badge-nav-orders-count" class="bg-amber-200 text-amber-900 text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1">3</span>
+            <span id="badge-nav-orders-count" class="bg-zitos-dorado/20 text-zitos-dorado text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1">3</span>
           </button>
 
           <!-- Botón 4: Empleados & Turnos -->
-          <button onclick="switchAdminTab('empleados')" id="nav-btn-empleados" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
-            <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <button onclick="switchAdminTab('empleados')" id="nav-btn-empleados" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-300 hover:bg-[#3D271D]">
+            <svg class="w-4 h-4 text-zitos-rosa" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             <span>👥 Empleados & Turnos</span>
           </button>
         </nav>
 
         <!-- 3. Acciones Rápidas (Ir a Tienda Cliente + Cerrar Sesión) -->
         <div class="flex items-center gap-2">
-          <a href="/pedir" target="_blank" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold shadow-xs transition">
+          <a href="/pedir" target="_blank" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zitos-dorado/15 hover:bg-zitos-dorado/25 text-zitos-doradoClaro border border-zitos-dorado/30 text-xs font-semibold shadow-xs transition">
             <span>🛒 Ver Tienda (/pedir)</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <svg class="w-3.5 h-3.5 text-zitos-dorado" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
 
           <!-- Botón Cerrar Sesión -->
-          <button onclick="handleLogout()" title="Cerrar Sesión de Administrador" class="p-2 rounded-xl bg-gray-100 hover:bg-rose-50 text-gray-600 hover:text-rose-600 border border-gray-200 transition">
+          <button onclick="handleLogout()" title="Cerrar Sesión de Administrador" class="p-2 rounded-xl bg-[#2D1D15] hover:bg-rose-950/60 text-gray-300 hover:text-zitos-rosa border border-zitos-chocolateBorde transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
           </button>
         </div>
@@ -358,47 +390,47 @@
       <!-- ========================================== -->
       <section id="admin-sec-finanzas" class="space-y-6">
         
-        <!-- 4 Tarjetas de Métricas Clave -->
+        <!-- 4 Tarjetas de Métricas Clave con toques Rosa y Dorado -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           
           <!-- Ventas Hoy -->
-          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex items-center justify-between">
+          <div class="bg-white p-5 rounded-2xl border border-zitos-rosa/20 shadow-xs flex items-center justify-between">
             <div>
               <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Ventas de Hoy</p>
-              <h3 id="stat-sales-today" class="text-2xl font-extrabold text-gray-900 mt-1">$482.50</h3>
-              <p class="text-[11px] text-emerald-600 font-medium mt-1">↑ 14.8% vs ayer (18 pedidos)</p>
+              <h3 id="stat-sales-today" class="text-2xl font-extrabold text-zitos-chocolate mt-1">$482.50</h3>
+              <p class="text-[11px] text-zitos-rosa font-bold mt-1">↑ 14.8% vs ayer (18 pedidos)</p>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shadow-xs">💵</div>
+            <div class="w-12 h-12 rounded-2xl bg-zitos-rosa/15 text-zitos-rosa flex items-center justify-center text-2xl shadow-xs border border-zitos-rosa/20">💵</div>
           </div>
 
           <!-- Ingresos del Mes -->
-          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex items-center justify-between">
+          <div class="bg-white p-5 rounded-2xl border border-zitos-dorado/20 shadow-xs flex items-center justify-between">
             <div>
               <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Ingresos del Mes</p>
-              <h3 id="stat-monthly-sales" class="text-2xl font-extrabold text-gray-900 mt-1">$12,450.00</h3>
-              <p class="text-[11px] text-emerald-600 font-medium mt-1">↑ 22.3% meta mensual alcanzada</p>
+              <h3 id="stat-monthly-sales" class="text-2xl font-extrabold text-zitos-chocolate mt-1">$12,450.00</h3>
+              <p class="text-[11px] text-zitos-doradoOscuro font-bold mt-1">↑ 22.3% meta mensual</p>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl shadow-xs">📈</div>
+            <div class="w-12 h-12 rounded-2xl bg-zitos-dorado/15 text-zitos-doradoOscuro flex items-center justify-center text-2xl shadow-xs border border-zitos-dorado/20">📈</div>
           </div>
 
           <!-- Gastos Registrados -->
           <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex items-center justify-between">
             <div>
               <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Gastos Registrados</p>
-              <h3 id="stat-total-expenses" class="text-2xl font-extrabold text-rose-600 mt-1">$4,180.00</h3>
-              <p class="text-[11px] text-gray-500 font-medium mt-1">Insumos, empaques y servicios</p>
+              <h3 id="stat-total-expenses" class="text-2xl font-extrabold text-rose-700 mt-1">$4,180.00</h3>
+              <p class="text-[11px] text-gray-500 font-medium mt-1">Insumos y empaques</p>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl shadow-xs">🧾</div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-2xl shadow-xs border border-rose-100">🧾</div>
           </div>
 
           <!-- Utilidad Neta & Margen -->
-          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex items-center justify-between">
+          <div class="bg-white p-5 rounded-2xl border border-zitos-dorado/25 shadow-xs flex items-center justify-between">
             <div>
               <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Utilidad Neta</p>
               <h3 id="stat-net-profit" class="text-2xl font-extrabold text-emerald-700 mt-1">$8,270.00</h3>
-              <p class="text-[11px] text-brand-doradoOscuro font-semibold mt-1">Margen Promedio: 66.4%</p>
+              <p class="text-[11px] text-zitos-doradoOscuro font-bold mt-1">Margen Promedio: 66.4%</p>
             </div>
-            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-doradoOscuro flex items-center justify-center text-2xl shadow-xs">🍰</div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl shadow-xs border border-emerald-100">🍰</div>
           </div>
 
         </div>
@@ -410,10 +442,10 @@
           <div class="lg:col-span-8 bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <h4 class="font-bold text-sm text-gray-900">Rendimiento Semanal de Ventas vs Costos</h4>
-                <p class="text-xs text-gray-500">Ingresos diarios de lunes a domingo en dólares ($)</p>
+                <h4 class="font-bold text-sm text-zitos-chocolate">Rendimiento Semanal de Ventas vs Costos</h4>
+                <p class="text-xs text-gray-500">Ingresos diarios con la identidad cromática de Zitos</p>
               </div>
-              <span class="text-xs font-semibold px-2.5 py-1 bg-gray-100 text-gray-700 rounded-lg">Semana en Curso</span>
+              <span class="text-xs font-semibold px-2.5 py-1 bg-zitos-crema text-zitos-chocolate rounded-lg border border-zitos-dorado/20">Semana en Curso</span>
             </div>
             <div class="h-64">
               <canvas id="salesChart"></canvas>
@@ -423,35 +455,35 @@
           <!-- Desglose Porcentual -->
           <div class="lg:col-span-4 bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4 flex flex-col justify-between">
             <div>
-              <h4 class="font-bold text-sm text-gray-900">Estructura Financiera Zitos</h4>
+              <h4 class="font-bold text-sm text-zitos-chocolate">Estructura Financiera Zitos</h4>
               <p class="text-xs text-gray-500">Distribución de cada dólar vendido</p>
               
               <div class="space-y-3.5 pt-4 text-xs">
                 <div>
                   <div class="flex justify-between font-medium mb-1">
                     <span>Materia Prima (Harina, Cacao, Mantequilla)</span>
-                    <span class="font-bold text-gray-900">24%</span>
+                    <span class="font-bold text-zitos-chocolate">24%</span>
                   </div>
                   <div class="w-full bg-gray-100 rounded-full h-2">
-                    <div class="bg-rose-500 h-2 rounded-full" style="width: 24%"></div>
+                    <div class="bg-zitos-rosa h-2 rounded-full" style="width: 24%"></div>
                   </div>
                 </div>
                 <div>
                   <div class="flex justify-between font-medium mb-1">
                     <span>Cajas y Empaques Gourmet</span>
-                    <span class="font-bold text-gray-900">8%</span>
+                    <span class="font-bold text-zitos-chocolate">8%</span>
                   </div>
                   <div class="w-full bg-gray-100 rounded-full h-2">
-                    <div class="bg-amber-500 h-2 rounded-full" style="width: 8%"></div>
+                    <div class="bg-zitos-dorado h-2 rounded-full" style="width: 8%"></div>
                   </div>
                 </div>
                 <div>
                   <div class="flex justify-between font-medium mb-1">
                     <span>Nómina y Operación de Horno</span>
-                    <span class="font-bold text-gray-900">16%</span>
+                    <span class="font-bold text-zitos-chocolate">16%</span>
                   </div>
                   <div class="w-full bg-gray-100 rounded-full h-2">
-                    <div class="bg-blue-500 h-2 rounded-full" style="width: 16%"></div>
+                    <div class="bg-zitos-chocolateMedio h-2 rounded-full" style="width: 16%"></div>
                   </div>
                 </div>
                 <div class="pt-2 border-t border-gray-100">
@@ -466,8 +498,8 @@
               </div>
             </div>
 
-            <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-xs">
-              💡 <strong>Tip Financiero:</strong> Los pasteles y cajas surtidas tienen un margen superior al 68%. Son los productos más rentables.
+            <div class="p-3 bg-zitos-rosaFondo rounded-xl border border-zitos-rosa/20 text-zitos-chocolate text-xs">
+              💡 <strong>Tip Financiero:</strong> Los pasteles de autor y cajas de macarons tienen un margen superior al 68%. Son los productos más rentables.
             </div>
           </div>
 
@@ -477,17 +509,17 @@
         <div class="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
             <div>
-              <h4 class="font-bold text-sm text-gray-900">Control de Gastos & Salidas de Caja</h4>
+              <h4 class="font-bold text-sm text-zitos-chocolate">Control de Gastos & Salidas de Caja</h4>
               <p class="text-xs text-gray-500">Registra compras de materia prima, empaques y servicios</p>
             </div>
-            <button onclick="openExpenseModal()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <button onclick="openExpenseModal()" class="px-3.5 py-1.5 rounded-xl bg-zitos-chocolate hover:bg-zitos-chocolateMedio text-white text-xs font-semibold flex items-center gap-1.5 transition">
               <span>+ Registrar Gasto</span>
             </button>
           </div>
 
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-gray-50 text-gray-500 uppercase text-[10px] font-semibold">
+              <thead class="bg-zitos-crema text-zitos-chocolate uppercase text-[10px] font-bold">
                 <tr>
                   <th class="py-2.5 px-3">Fecha</th>
                   <th class="py-2.5 px-3">Concepto / Proveedor</th>
@@ -512,7 +544,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-xs">
           <div class="flex items-center gap-3 flex-1 max-w-lg">
             <div class="relative w-full">
-              <input type="text" id="admin-search-input" oninput="renderAdminInventoryTable()" placeholder="Buscar producto por nombre o categoría..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:ring-1 focus:ring-brand-dorado">
+              <input type="text" id="admin-search-input" oninput="renderAdminInventoryTable()" placeholder="Buscar pastel o dulce por nombre..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:ring-1 focus:ring-zitos-rosa">
               <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
             </div>
             <select id="admin-filter-category" onchange="renderAdminInventoryTable()" class="text-xs px-3 py-2 rounded-xl border border-gray-300 bg-white">
@@ -524,17 +556,17 @@
             </select>
           </div>
 
-          <button onclick="openProductModal()" class="px-4 py-2.5 rounded-xl bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-bold flex items-center gap-2 shadow-xs transition shrink-0">
+          <button onclick="openProductModal()" class="btn-zitos-gradient px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             <span>+ Agregar Nuevo Producto</span>
           </button>
         </div>
 
-        <!-- Tabla de Productos -->
+        <!-- Tabla de Productos con Estilo Zitos -->
         <div class="bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold uppercase text-[10px]">
+              <thead class="bg-zitos-crema border-b border-zitos-chocolateBorde/20 text-zitos-chocolate font-bold uppercase text-[10px]">
                 <tr>
                   <th class="py-3 px-4">Producto</th>
                   <th class="py-3 px-4">Categoría</th>
@@ -560,11 +592,11 @@
         
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-xs">
           <div>
-            <h3 class="font-serif text-lg font-bold text-gray-900">Control de Pedidos & Cocina</h3>
+            <h3 class="font-serif text-lg font-bold text-zitos-chocolate">Control de Pedidos & Cocina</h3>
             <p class="text-xs text-gray-500">Monitoreo del flujo de pedidos recibidos desde la tienda</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="simulateCustomerOrder()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+            <button onclick="simulateCustomerOrder()" class="px-3.5 py-2 rounded-xl bg-zitos-chocolate hover:bg-zitos-chocolateMedio text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
               <span>+ Simular Pedido de Prueba</span>
             </button>
           </div>
@@ -574,25 +606,25 @@
         <div id="admin-orders-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
           
           <!-- Columna 1: Nuevos & En Horno -->
-          <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-amber-200">
+          <div class="bg-amber-50/70 p-4 rounded-2xl border border-zitos-dorado/30 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-zitos-dorado/30">
               <span class="text-xs font-bold uppercase text-amber-900 flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zitos-dorado"></span>
                 1. Nuevos & En Horno
               </span>
-              <span id="col-count-nuevos" class="text-xs bg-amber-200 text-amber-900 font-extrabold px-2 py-0.5 rounded-full">0</span>
+              <span id="col-count-nuevos" class="text-xs bg-zitos-dorado/20 text-zitos-doradoOscuro font-extrabold px-2 py-0.5 rounded-full">0</span>
             </div>
             <div id="orders-col-new" class="space-y-3"></div>
           </div>
 
-          <!-- Columna 2: Decoración & Listo -->
-          <div class="bg-blue-50/70 p-4 rounded-2xl border border-blue-200 space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-blue-200">
-              <span class="text-xs font-bold uppercase text-blue-900 flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+          <!-- Columna 2: Decoración & Listo (Rosa) -->
+          <div class="bg-zitos-rosaFondo p-4 rounded-2xl border border-zitos-rosa/30 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-zitos-rosa/30">
+              <span class="text-xs font-bold uppercase text-rose-900 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-zitos-rosa"></span>
                 2. Decoración & Listo
               </span>
-              <span id="col-count-proceso" class="text-xs bg-blue-200 text-blue-900 font-extrabold px-2 py-0.5 rounded-full">0</span>
+              <span id="col-count-proceso" class="text-xs bg-zitos-rosa/20 text-rose-800 font-extrabold px-2 py-0.5 rounded-full">0</span>
             </div>
             <div id="orders-col-process" class="space-y-3"></div>
           </div>
@@ -620,10 +652,10 @@
         
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-xs">
           <div>
-            <h3 class="font-serif text-lg font-bold text-gray-900">Equipo de Pastelería & Turnos de Trabajo</h3>
-            <p class="text-xs text-gray-500">Gestión de personal de cocina, atención al cliente y despacho</p>
+            <h3 class="font-serif text-lg font-bold text-zitos-chocolate">Equipo de Pastelería & Turnos de Trabajo</h3>
+            <p class="text-xs text-gray-500">Gestión de personal de cocina, decoración, atención y despacho</p>
           </div>
-          <button onclick="openEmployeeModal()" class="px-4 py-2.5 rounded-xl bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-bold flex items-center gap-2 shadow-xs transition">
+          <button onclick="openEmployeeModal()" class="btn-zitos-gradient px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-xs transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             <span>+ Agregar Empleado</span>
           </button>
@@ -631,25 +663,25 @@
 
         <!-- Resumen del Equipo -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg font-bold">4</div>
+          <div class="bg-white p-4 rounded-xl border border-zitos-rosa/20 shadow-xs flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-zitos-rosa/15 text-zitos-rosa flex items-center justify-center text-lg font-bold">4</div>
             <div>
               <p class="text-xs text-gray-500 font-semibold">Total Empleados</p>
-              <p class="text-xs text-gray-800 font-bold">Personal Registrado</p>
+              <p class="text-xs text-zitos-chocolate font-bold">Personal Registrado</p>
             </div>
           </div>
-          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center gap-3">
+          <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-xs flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg font-bold">3</div>
             <div>
               <p class="text-xs text-gray-500 font-semibold">En Turno Ahora</p>
               <p class="text-xs text-emerald-700 font-bold">Producción & Mostrador</p>
             </div>
           </div>
-          <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg font-bold">1</div>
+          <div class="bg-white p-4 rounded-xl border border-zitos-dorado/20 shadow-xs flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-zitos-dorado/15 text-zitos-doradoOscuro flex items-center justify-center text-lg font-bold">1</div>
             <div>
               <p class="text-xs text-gray-500 font-semibold">Turno de Tarde</p>
-              <p class="text-xs text-blue-700 font-bold">1:00 PM a 9:00 PM</p>
+              <p class="text-xs text-zitos-doradoOscuro font-bold">1:00 PM a 9:00 PM</p>
             </div>
           </div>
         </div>
@@ -658,7 +690,7 @@
         <div class="bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold uppercase text-[10px]">
+              <thead class="bg-zitos-crema border-b border-zitos-chocolateBorde/20 text-zitos-chocolate font-bold uppercase text-[10px]">
                 <tr>
                   <th class="py-3 px-4">Empleado / Rol</th>
                   <th class="py-3 px-4">Área</th>
@@ -681,18 +713,18 @@
   <!-- ========================================== -->
   <!-- MODAL: AGREGAR / EDITAR PRODUCTO           -->
   <!-- ========================================== -->
-  <div id="product-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white text-gray-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
+  <div id="product-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-zitos-chocolate rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative border border-zitos-rosa/20">
       <div class="flex justify-between items-center pb-2 border-b border-gray-100">
-        <h3 id="product-modal-title" class="font-serif text-lg font-bold text-gray-900">Agregar Nuevo Producto al Inventario</h3>
-        <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+        <h3 id="product-modal-title" class="font-serif text-lg font-bold text-zitos-chocolate">Agregar Nuevo Producto al Inventario</h3>
+        <button onclick="closeProductModal()" class="text-gray-400 hover:text-zitos-rosa text-xl font-bold">&times;</button>
       </div>
 
       <form id="product-form" onsubmit="handleProductSubmit(event)" class="space-y-3 text-xs">
         <input type="hidden" id="prod-id">
         <div>
           <label class="block font-semibold text-gray-700 mb-1">Nombre del Producto:</label>
-          <input type="text" id="prod-name" required placeholder="Ej: Tarta Selva Negra Gourmet" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-1 focus:ring-brand-dorado">
+          <input type="text" id="prod-name" required placeholder="Ej: Tarta Selva Negra Gourmet" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-1 focus:ring-zitos-rosa">
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -739,7 +771,7 @@
 
         <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
           <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white font-semibold shadow-xs">Guardar en Inventario</button>
+          <button type="submit" class="btn-zitos-gradient px-5 py-2 rounded-lg font-semibold shadow-xs">Guardar en Inventario</button>
         </div>
       </form>
     </div>
@@ -748,10 +780,10 @@
   <!-- ========================================== -->
   <!-- MODAL: REGISTRAR GASTO                     -->
   <!-- ========================================== -->
-  <div id="expense-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white text-gray-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+  <div id="expense-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-zitos-chocolate rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative border border-gray-200">
       <div class="flex justify-between items-center pb-2 border-b border-gray-100">
-        <h3 class="font-serif text-lg font-bold text-gray-900">Registrar Nuevo Gasto</h3>
+        <h3 class="font-serif text-lg font-bold text-zitos-chocolate">Registrar Nuevo Gasto</h3>
         <button onclick="closeExpenseModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
       </div>
 
@@ -778,7 +810,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
           <button type="button" onclick="closeExpenseModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold">Guardar Gasto</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-zitos-chocolate hover:bg-zitos-chocolateMedio text-white font-semibold">Guardar Gasto</button>
         </div>
       </form>
     </div>
@@ -787,11 +819,11 @@
   <!-- ========================================== -->
   <!-- MODAL: REGISTRAR EMPLEADO                  -->
   <!-- ========================================== -->
-  <div id="employee-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white text-gray-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+  <div id="employee-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-zitos-chocolate rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative border border-zitos-rosa/20">
       <div class="flex justify-between items-center pb-2 border-b border-gray-100">
-        <h3 class="font-serif text-lg font-bold text-gray-900">Registrar Nuevo Empleado</h3>
-        <button onclick="closeEmployeeModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+        <h3 class="font-serif text-lg font-bold text-zitos-chocolate">Registrar Nuevo Empleado</h3>
+        <button onclick="closeEmployeeModal()" class="text-gray-400 hover:text-zitos-rosa text-xl font-bold">&times;</button>
       </div>
 
       <form id="employee-form" onsubmit="handleEmployeeSubmit(event)" class="space-y-3 text-xs">
@@ -830,7 +862,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
           <button type="button" onclick="closeEmployeeModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white font-semibold">Guardar Empleado</button>
+          <button type="submit" class="btn-zitos-gradient px-5 py-2 rounded-lg font-semibold">Guardar Empleado</button>
         </div>
       </form>
     </div>
@@ -916,10 +948,10 @@
 
     // Gastos de prueba
     const DEFAULT_EXPENSES = [
-      { id: 'exp-1', date: '27 Nov 2026', desc: 'Saco 25kg Harina Especial & Levadura', category: 'Materia Prima', amount: 48.00 },
-      { id: 'exp-2', date: '26 Nov 2026', desc: '100 Cajas de lujo para pasteles con visor', category: 'Empaques', amount: 65.00 },
-      { id: 'exp-3', date: '25 Nov 2026', desc: 'Mantequilla pura 100% (10 barras)', category: 'Materia Prima', amount: 35.50 },
-      { id: 'exp-4', date: '24 Nov 2026', desc: 'Recarga de Gas Industrial Horno Principal', category: 'Servicios', amount: 25.00 }
+      { id: 'exp-1', date: '28 Nov 2026', desc: 'Saco 25kg Harina Especial & Levadura', category: 'Materia Prima', amount: 48.00 },
+      { id: 'exp-2', date: '27 Nov 2026', desc: '100 Cajas de lujo para pasteles con visor', category: 'Empaques', amount: 65.00 },
+      { id: 'exp-3', date: '26 Nov 2026', desc: 'Mantequilla pura 100% (10 barras)', category: 'Materia Prima', amount: 35.50 },
+      { id: 'exp-4', date: '25 Nov 2026', desc: 'Recarga de Gas Industrial Horno Principal', category: 'Servicios', amount: 25.00 }
     ];
 
     // Empleados de prueba
@@ -961,30 +993,30 @@
       // Desactivar botones
       [btnFinanzas, btnInventario, btnPedidos, btnEmpleados].forEach(btn => {
         btn.classList.remove('active');
-        btn.className = "nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white";
+        btn.className = "nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-300 hover:bg-[#3D271D]";
       });
 
       if (tab === 'finanzas') {
         secFinanzas.classList.remove('hidden');
-        btnFinanzas.className = "nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
+        btnFinanzas.classList.add('active');
         renderChart();
         renderExpensesTable();
       } else if (tab === 'inventario') {
         secInventario.classList.remove('hidden');
-        btnInventario.className = "nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
+        btnInventario.classList.add('active');
         renderAdminInventoryTable();
       } else if (tab === 'pedidos') {
         secPedidos.classList.remove('hidden');
-        btnPedidos.className = "nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
+        btnPedidos.classList.add('active');
         renderAdminOrders();
       } else if (tab === 'empleados') {
         secEmpleados.classList.remove('hidden');
-        btnEmpleados.className = "nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
+        btnEmpleados.classList.add('active');
         renderEmployeesTable();
       }
     }
 
-    // Gráfico de Ventas
+    // Gráfico de Ventas con Colores del Logo Zitos (Rosa y Dorado)
     let chartInstance = null;
     function renderChart() {
       const ctx = document.getElementById('salesChart');
@@ -998,20 +1030,24 @@
             {
               label: 'Ventas ($)',
               data: [380, 420, 510, 460, 780, 1150, 920],
-              borderColor: '#C89D56',
-              backgroundColor: 'rgba(200, 157, 86, 0.12)',
+              borderColor: '#FF5C93', // Rosa Zitos
+              backgroundColor: 'rgba(255, 92, 147, 0.12)',
               tension: 0.35,
               fill: true,
-              borderWidth: 3
+              borderWidth: 3,
+              pointBackgroundColor: '#FF5C93',
+              pointRadius: 4
             },
             {
-              label: 'Costos ($)',
+              label: 'Costos Insumos ($)',
               data: [130, 150, 180, 160, 270, 400, 320],
-              borderColor: '#94A3B8',
+              borderColor: '#E5A93C', // Dorado Zitos
               borderDash: [5, 5],
               tension: 0.35,
               fill: false,
-              borderWidth: 2
+              borderWidth: 2,
+              pointBackgroundColor: '#E5A93C',
+              pointRadius: 3
             }
           ]
         },
@@ -1046,13 +1082,13 @@
       const tbody = document.getElementById('expenses-tbody');
       if (!tbody) return;
       tbody.innerHTML = expenses.map(e => `
-        <tr class="hover:bg-gray-50/80">
+        <tr class="hover:bg-zitos-rosaFondo/50 transition">
           <td class="py-2.5 px-3 text-gray-500 font-medium">${e.date}</td>
-          <td class="py-2.5 px-3 font-semibold text-gray-900">${e.desc}</td>
+          <td class="py-2.5 px-3 font-semibold text-zitos-chocolate">${e.desc}</td>
           <td class="py-2.5 px-3">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-700">${e.category}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zitos-crema text-zitos-chocolate border border-zitos-chocolateBorde/20">${e.category}</span>
           </td>
-          <td class="py-2.5 px-3 font-mono font-bold text-rose-600">-$${e.amount.toFixed(2)}</td>
+          <td class="py-2.5 px-3 font-mono font-bold text-rose-700">-$${e.amount.toFixed(2)}</td>
           <td class="py-2.5 px-3 text-right">
             <button onclick="deleteExpense('${e.id}')" class="text-rose-600 hover:text-rose-800 text-[10px] font-bold">Eliminar</button>
           </td>
@@ -1112,32 +1148,32 @@
         const isOutOfStock = p.stock <= 0;
 
         return `
-          <tr class="hover:bg-gray-50/80 transition">
+          <tr class="hover:bg-zitos-rosaFondo/40 transition">
             <td class="py-3 px-4 flex items-center gap-3">
-              <img src="${p.image}" alt="${p.name}" class="w-10 h-10 rounded-xl object-cover border border-gray-200 shadow-xs">
+              <img src="${p.image}" alt="${p.name}" class="w-10 h-10 rounded-xl object-cover border border-zitos-dorado/30 shadow-xs">
               <div>
-                <p class="font-bold text-gray-900">${p.name}</p>
+                <p class="font-bold text-zitos-chocolate">${p.name}</p>
                 <p class="text-[10px] text-gray-400 line-clamp-1">${p.desc}</p>
               </div>
             </td>
             <td class="py-3 px-4">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-brand-crema text-brand-chocolateLight border border-brand-borde">${p.category}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-zitos-crema text-zitos-chocolate border border-zitos-dorado/30">${p.category}</span>
             </td>
             <td class="py-3 px-4 font-mono font-medium text-gray-600">$${cost.toFixed(2)}</td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-1">
                 <span class="text-gray-400 font-mono text-xs">$</span>
-                <input type="number" step="0.5" value="${p.price.toFixed(2)}" onchange="quickUpdatePrice('${p.id}', this.value)" class="w-16 px-1.5 py-1 rounded-lg border border-gray-300 text-xs font-bold text-gray-900 focus:ring-1 focus:ring-brand-dorado">
+                <input type="number" step="0.5" value="${p.price.toFixed(2)}" onchange="quickUpdatePrice('${p.id}', this.value)" class="w-16 px-1.5 py-1 rounded-lg border border-gray-300 text-xs font-bold text-zitos-chocolate focus:ring-1 focus:ring-zitos-rosa">
               </div>
             </td>
             <td class="py-3 px-4">
-              <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md text-[11px]">${margin}%</span>
+              <span class="font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md text-[11px]">${margin}%</span>
             </td>
             <td class="py-3 px-4 text-center">
-              <div class="inline-flex items-center gap-1.5 bg-gray-100 p-1 rounded-xl border border-gray-200">
-                <button onclick="quickUpdateStock('${p.id}', -1)" class="w-5 h-5 rounded-lg bg-white shadow-xs text-gray-700 font-bold text-xs hover:bg-gray-50">-</button>
-                <span class="font-bold font-mono px-2 ${isOutOfStock ? 'text-rose-600' : 'text-gray-900'}">${p.stock}</span>
-                <button onclick="quickUpdateStock('${p.id}', 1)" class="w-5 h-5 rounded-lg bg-white shadow-xs text-gray-700 font-bold text-xs hover:bg-gray-50">+</button>
+              <div class="inline-flex items-center gap-1.5 bg-zitos-crema p-1 rounded-xl border border-zitos-chocolateBorde/20">
+                <button onclick="quickUpdateStock('${p.id}', -1)" class="w-5 h-5 rounded-lg bg-white shadow-xs text-zitos-chocolate font-bold text-xs hover:bg-gray-50">-</button>
+                <span class="font-bold font-mono px-2 ${isOutOfStock ? 'text-rose-600' : 'text-zitos-chocolate'}">${p.stock}</span>
+                <button onclick="quickUpdateStock('${p.id}', 1)" class="w-5 h-5 rounded-lg bg-white shadow-xs text-zitos-chocolate font-bold text-xs hover:bg-gray-50">+</button>
               </div>
             </td>
             <td class="py-3 px-4 text-center">
@@ -1249,18 +1285,18 @@
             <span class="text-[10px] text-gray-500 font-medium">${o.date}</span>
           </div>
           <div>
-            <h4 class="font-bold text-xs text-gray-900">${o.customer}</h4>
+            <h4 class="font-bold text-xs text-zitos-chocolate">${o.customer}</h4>
             <p class="text-[11px] text-gray-500">${o.phone}</p>
           </div>
-          <div class="bg-gray-50 p-2 rounded-lg text-[11px] text-gray-700 space-y-1">
+          <div class="bg-zitos-crema p-2 rounded-lg text-[11px] text-zitos-chocolate space-y-1">
             ${o.items.map(item => `<div>• ${item}</div>`).join('')}
           </div>
-          ${o.notes ? `<p class="text-[10px] text-amber-800 bg-amber-50 p-1.5 rounded border border-amber-200">📝 ${o.notes}</p>` : ''}
+          ${o.notes ? `<p class="text-[10px] text-amber-900 bg-amber-50 p-1.5 rounded border border-zitos-dorado/30">📝 ${o.notes}</p>` : ''}
           <div class="flex items-center justify-between pt-2 border-t border-gray-100">
-            <span class="font-mono font-bold text-xs text-brand-chocolate">$${o.total.toFixed(2)}</span>
+            <span class="font-mono font-bold text-xs text-zitos-rosa">$${o.total.toFixed(2)}</span>
             <div class="flex gap-1">
               ${o.status === 'new' ? `
-                <button onclick="updateOrderStatus('${o.id}', 'process')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-[10px] font-bold">Decorar →</button>
+                <button onclick="updateOrderStatus('${o.id}', 'process')" class="px-2.5 py-1 rounded-lg bg-zitos-rosa/15 text-zitos-rosa hover:bg-zitos-rosa/25 text-[10px] font-bold">Decorar →</button>
               ` : ''}
               ${o.status === 'process' ? `
                 <button onclick="updateOrderStatus('${o.id}', 'done')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold">Entregar ✓</button>
@@ -1317,20 +1353,20 @@
       if (!tbody) return;
 
       tbody.innerHTML = employees.map(emp => `
-        <tr class="hover:bg-gray-50/80 transition">
+        <tr class="hover:bg-zitos-rosaFondo/40 transition">
           <td class="py-3 px-4">
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-full bg-brand-rosaSuave text-brand-chocolate font-bold flex items-center justify-center text-xs border border-brand-dorado/30">
+              <div class="w-8 h-8 rounded-full bg-zitos-rosa/20 text-zitos-rosa font-bold flex items-center justify-center text-xs border border-zitos-rosa/30">
                 ${emp.name.split(' ').map(n => n[0]).join('')}
               </div>
               <div>
-                <p class="font-bold text-gray-900">${emp.name}</p>
+                <p class="font-bold text-zitos-chocolate">${emp.name}</p>
                 <p class="text-[10px] text-gray-500">${emp.role}</p>
               </div>
             </div>
           </td>
           <td class="py-3 px-4">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-700">${emp.area}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zitos-crema text-zitos-chocolate border border-zitos-chocolateBorde/20">${emp.area}</span>
           </td>
           <td class="py-3 px-4 text-gray-600 font-medium">${emp.shift}</td>
           <td class="py-3 px-4 text-center">
@@ -1345,7 +1381,7 @@
           </td>
           <td class="py-3 px-4 font-mono text-gray-600">${emp.phone}</td>
           <td class="py-3 px-4 text-right space-x-1">
-            <button onclick="toggleEmployeeStatus('${emp.id}')" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-[10px] font-semibold">Cambiar Turno</button>
+            <button onclick="toggleEmployeeStatus('${emp.id}')" class="px-2 py-1 rounded bg-zitos-crema hover:bg-gray-200 text-zitos-chocolate text-[10px] font-semibold">Cambiar Turno</button>
             <button onclick="deleteEmployee('${emp.id}')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-semibold">Eliminar</button>
           </td>
         </tr>
