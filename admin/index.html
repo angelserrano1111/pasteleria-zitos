@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zitos Admin | Panel de Control & Finanzas</title>
+  <title>Zitos Admin | Panel de Control, Finanzas & Inventario</title>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#382215">
   <meta name="description" content="Panel de administración y gestión para los dueños de Pastelería y Dulcería Zitos.">
@@ -11,14 +11,12 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js para finanzas y métricas -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Supabase CDN Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     tailwind.config = {
@@ -50,187 +48,269 @@
       background-color: #F8FAFC;
       color: #1E293B;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
     }
     .font-serif {
       font-family: 'Playfair Display', serif;
+    }
+    .brand-logo-img {
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      max-width: 44px !important;
+      object-fit: cover !important;
+    }
+    .nav-btn.active {
+      background-color: #382215 !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(56, 34, 21, 0.2);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-  <!-- Topbar Admin -->
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-40 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4 shadow-xs">
-    <div class="flex items-center gap-3">
-      <img src="/logo-muffin.jpg" alt="Logo Zitos" class="w-11 h-11 rounded-xl object-cover shadow border border-brand-dorado/40">
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="font-serif text-lg font-bold text-gray-900">Zitos Backoffice</h1>
-          <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            En Línea
-          </span>
-        </div>
-        <p class="text-[11px] text-gray-500">Gestión de Finanzas, Inventario & Pedidos para Propietarios</p>
-      </div>
-    </div>
-
-    <!-- Herramientas y enlaces -->
-    <div class="flex items-center gap-2 sm:gap-3">
+  <!-- TOPBAR ADMIN BIEN ORDENADA -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-40 px-4 sm:px-6 py-3 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       
-      <!-- Enlace a la Tienda de Clientes -->
-      <a href="/pedir" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-dorado text-brand-doradoOscuro hover:bg-brand-rosaSuave text-xs font-semibold transition">
-        <span>🛍️ Ver Tienda Pública (/pedir)</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-      </a>
-
-      <!-- Simulador de Dispositivo -->
-      <div class="hidden md:flex items-center bg-gray-100 p-1 rounded-lg border border-gray-200 text-xs text-gray-600">
-        <span class="px-2 text-[10px] font-semibold text-gray-400 uppercase">Simular:</span>
-        <button onclick="setAdminDevicePreview('pc')" id="preview-pc" class="px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs">🖥️ PC</button>
-        <button onclick="setAdminDevicePreview('tablet')" id="preview-tablet" class="px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600">📱 Tablet</button>
-        <button onclick="setAdminDevicePreview('mobile')" id="preview-mobile" class="px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600">📲 Celular</button>
+      <!-- 1. Logo y Título -->
+      <div class="flex items-center gap-3 shrink-0">
+        <img src="/logo-muffin.jpg" alt="Logo Zitos" width="44" height="44" style="width: 44px; height: 44px; min-width: 44px; max-width: 44px; object-fit: cover; border-radius: 12px;" class="shadow border border-brand-dorado/40">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif text-lg font-bold text-gray-900 leading-none">Zitos Backoffice</h1>
+            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              En Línea
+            </span>
+          </div>
+          <p class="text-[11px] text-gray-500 font-medium mt-0.5">Gestión de Finanzas, Inventario & Ventas</p>
+        </div>
       </div>
 
-      <!-- Botón Nuevo Producto -->
-      <button onclick="openProductModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-semibold shadow-sm transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-        <span>Nuevo Producto</span>
-      </button>
+      <!-- 2. BOTONES PRINCIPALES SEPARADOS EN LA PARTE DE ARRIBA -->
+      <nav class="flex items-center flex-wrap gap-1.5 sm:gap-2 bg-gray-100 p-1.5 rounded-2xl border border-gray-200 shadow-inner">
+        <!-- Botón 1: Finanzas -->
+        <button onclick="switchAdminTab('finanzas')" id="nav-btn-finanzas" class="nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>📊 Finanzas</span>
+        </button>
+
+        <!-- Botón 2: Inventario & Precios -->
+        <button onclick="switchAdminTab('inventario')" id="nav-btn-inventario" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
+          <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span>📦 Inventario & Precios</span>
+          <span id="badge-nav-inventory-count" class="bg-gray-200 text-gray-800 text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1">8</span>
+        </button>
+
+        <!-- Botón 3: Pedidos de Cocina / Ventas -->
+        <button onclick="switchAdminTab('pedidos')" id="nav-btn-pedidos" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
+          <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>🛎️ Pedidos Cocina</span>
+          <span id="badge-nav-orders-count" class="bg-amber-200 text-amber-900 text-[10px] px-1.5 py-0.5 rounded-full font-bold ml-1">3</span>
+        </button>
+
+        <!-- Botón 4: Empleados & Turnos -->
+        <button onclick="switchAdminTab('empleados')" id="nav-btn-empleados" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
+          <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span>👥 Empleados & Turnos</span>
+        </button>
+      </nav>
+
+      <!-- 3. Acciones Rápidas (Ir a Tienda Cliente) -->
+      <div class="flex items-center gap-2">
+        <a href="/pedir" target="_blank" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold shadow-xs transition">
+          <span>🛒 Ver Tienda (/pedir)</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
 
     </div>
   </header>
 
-  <!-- Pestañas de Navegación -->
-  <div class="bg-white border-b border-gray-200 px-4 sm:px-6 sticky top-16 z-30">
-    <div class="flex space-x-6 text-xs sm:text-sm font-semibold">
-      <button onclick="switchAdminTab('finanzas')" id="tab-btn-finanzas" class="py-3 border-b-2 border-brand-dorado text-brand-chocolate flex items-center gap-2">
-        <span>📊 Finanzas & Rendimiento</span>
-      </button>
-      <button onclick="switchAdminTab('inventario')" id="tab-btn-inventario" class="py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2">
-        <span>📦 Inventario & Precios</span>
-        <span id="admin-inventory-count" class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
-      </button>
-      <button onclick="switchAdminTab('pedidos')" id="tab-btn-pedidos" class="py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2">
-        <span>🛎️ Pedidos de Clientes</span>
-        <span id="admin-orders-badge" class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full text-[10px]">0 activos</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Contenedor Responsivo -->
-  <div id="admin-device-container" class="w-full mx-auto p-4 sm:p-6 transition-all duration-300 flex-1">
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="w-full max-w-7xl mx-auto p-4 sm:p-6 flex-1">
     
-    <!-- SECCIÓN 1: FINANZAS -->
+    <!-- ========================================== -->
+    <!-- SECCIÓN 1: FINANZAS & BALANCE              -->
+    <!-- ========================================== -->
     <section id="admin-sec-finanzas" class="space-y-6">
+      
+      <!-- 4 Tarjetas de Métricas Clave -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+        
+        <!-- Ventas Hoy -->
+        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex items-center justify-between">
           <div>
-            <p class="text-xs text-gray-500 font-medium">Ventas de Hoy</p>
-            <h3 id="stat-sales-today" class="text-2xl font-bold text-gray-900 mt-1">$482.50</h3>
-            <p class="text-[11px] text-emerald-600 font-medium mt-1">↑ 14.8% vs ayer</p>
+            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Ventas de Hoy</p>
+            <h3 id="stat-sales-today" class="text-2xl font-extrabold text-gray-900 mt-1">$482.50</h3>
+            <p class="text-[11px] text-emerald-600 font-medium mt-1">↑ 14.8% vs ayer (18 pedidos)</p>
           </div>
-          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">💵</div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl shadow-xs">💵</div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+        <!-- Ingresos del Mes -->
+        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex items-center justify-between">
           <div>
-            <p class="text-xs text-gray-500 font-medium">Ingresos del Mes</p>
-            <h3 class="text-2xl font-bold text-gray-900 mt-1">$12,450.00</h3>
-            <p class="text-[11px] text-emerald-600 font-medium mt-1">↑ 22.3% meta alcanzada</p>
+            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Ingresos del Mes</p>
+            <h3 id="stat-monthly-sales" class="text-2xl font-extrabold text-gray-900 mt-1">$12,450.00</h3>
+            <p class="text-[11px] text-emerald-600 font-medium mt-1">↑ 22.3% meta mensual alcanzada</p>
           </div>
-          <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">📈</div>
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl shadow-xs">📈</div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+        <!-- Gastos Registrados -->
+        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex items-center justify-between">
           <div>
-            <p class="text-xs text-gray-500 font-medium">Margen Promedio</p>
-            <h3 class="text-2xl font-bold text-brand-doradoOscuro mt-1">64.5%</h3>
-            <p class="text-[11px] text-gray-500 font-medium mt-1">Excelente rentabilidad</p>
+            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Gastos Registrados</p>
+            <h3 id="stat-total-expenses" class="text-2xl font-extrabold text-rose-600 mt-1">$4,180.00</h3>
+            <p class="text-[11px] text-gray-500 font-medium mt-1">Insumos, empaques y servicios</p>
           </div>
-          <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">🍰</div>
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl shadow-xs">🧾</div>
         </div>
 
-        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center justify-between">
+        <!-- Utilidad Neta & Margen -->
+        <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs flex items-center justify-between">
           <div>
-            <p class="text-xs text-gray-500 font-medium">Pedidos Activos</p>
-            <h3 id="stat-active-orders" class="text-2xl font-bold text-gray-900 mt-1">3</h3>
-            <p class="text-[11px] text-amber-600 font-medium mt-1">En cocina / despacho</p>
+            <p class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Utilidad Neta</p>
+            <h3 id="stat-net-profit" class="text-2xl font-extrabold text-emerald-700 mt-1">$8,270.00</h3>
+            <p class="text-[11px] text-brand-doradoOscuro font-semibold mt-1">Margen Promedio: 66.4%</p>
           </div>
-          <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">🕒</div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-doradoOscuro flex items-center justify-center text-2xl shadow-xs">🍰</div>
         </div>
+
       </div>
 
+      <!-- Gráfico Semanal + Desglose de Costos -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-8 bg-white p-5 rounded-xl border border-gray-200 shadow-xs space-y-4">
+        
+        <!-- Gráfico Rendimiento -->
+        <div class="lg:col-span-8 bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h4 class="font-bold text-sm text-gray-900">Rendimiento Semanal de Ventas</h4>
-              <p class="text-xs text-gray-500">Comportamiento de ingresos de lunes a domingo</p>
+              <h4 class="font-bold text-sm text-gray-900">Rendimiento Semanal de Ventas vs Costos</h4>
+              <p class="text-xs text-gray-500">Ingresos diarios de lunes a domingo en dólares ($)</p>
             </div>
-            <span class="text-xs font-semibold px-2.5 py-1 bg-gray-100 text-gray-700 rounded-lg">Semana Actual</span>
+            <span class="text-xs font-semibold px-2.5 py-1 bg-gray-100 text-gray-700 rounded-lg">Semana en Curso</span>
           </div>
           <div class="h-64">
             <canvas id="salesChart"></canvas>
           </div>
         </div>
 
-        <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-gray-200 shadow-xs space-y-4">
-          <h4 class="font-bold text-sm text-gray-900">Estructura de Costos</h4>
-          <p class="text-xs text-gray-500">Desglose de insumos vs utilidad neta</p>
-          <div class="space-y-3 pt-2 text-xs">
-            <div>
-              <div class="flex justify-between font-medium mb-1">
-                <span>Materia Prima (Harina, Cacao, Frutas)</span>
-                <span class="font-bold text-gray-900">26%</span>
+        <!-- Desglose Porcentual -->
+        <div class="lg:col-span-4 bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4 flex flex-col justify-between">
+          <div>
+            <h4 class="font-bold text-sm text-gray-900">Estructura Financiera Zitos</h4>
+            <p class="text-xs text-gray-500">Distribución de cada dólar vendido</p>
+            
+            <div class="space-y-3.5 pt-4 text-xs">
+              <div>
+                <div class="flex justify-between font-medium mb-1">
+                  <span>Materia Prima (Harina, Cacao, Mantequilla)</span>
+                  <span class="font-bold text-gray-900">24%</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2">
+                  <div class="bg-rose-500 h-2 rounded-full" style="width: 24%"></div>
+                </div>
               </div>
-              <div class="w-full bg-gray-100 rounded-full h-2">
-                <div class="bg-rose-500 h-2 rounded-full" style="width: 26%"></div>
+              <div>
+                <div class="flex justify-between font-medium mb-1">
+                  <span>Cajas y Empaques Gourmet</span>
+                  <span class="font-bold text-gray-900">8%</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2">
+                  <div class="bg-amber-500 h-2 rounded-full" style="width: 8%"></div>
+                </div>
               </div>
-            </div>
-            <div>
-              <div class="flex justify-between font-medium mb-1">
-                <span>Empaques de Lujo</span>
-                <span class="font-bold text-gray-900">9%</span>
+              <div>
+                <div class="flex justify-between font-medium mb-1">
+                  <span>Nómina y Operación de Horno</span>
+                  <span class="font-bold text-gray-900">16%</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2">
+                  <div class="bg-blue-500 h-2 rounded-full" style="width: 16%"></div>
+                </div>
               </div>
-              <div class="w-full bg-gray-100 rounded-full h-2">
-                <div class="bg-amber-500 h-2 rounded-full" style="width: 9%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between font-medium mb-1">
-                <span>Mano de Obra & Operación</span>
-                <span class="font-bold text-gray-900">18%</span>
-              </div>
-              <div class="w-full bg-gray-100 rounded-full h-2">
-                <div class="bg-blue-500 h-2 rounded-full" style="width: 18%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between font-medium mb-1">
-                <span class="font-bold text-emerald-700">Utilidad Neta Estimada</span>
-                <span class="font-bold text-emerald-700">47%</span>
-              </div>
-              <div class="w-full bg-gray-100 rounded-full h-2">
-                <div class="bg-emerald-500 h-2 rounded-full" style="width: 47%"></div>
+              <div class="pt-2 border-t border-gray-100">
+                <div class="flex justify-between font-bold text-emerald-700 mb-1 text-sm">
+                  <span>Utilidad Neta del Negocio</span>
+                  <span>52%</span>
+                </div>
+                <div class="w-full bg-gray-100 rounded-full h-2.5">
+                  <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 52%"></div>
+                </div>
               </div>
             </div>
           </div>
+
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-xs">
+            💡 <strong>Tip Financiero:</strong> Los pasteles y cajas surtidas tienen un margen superior al 68%. Son los productos más rentables.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Módulo de Registro de Gastos -->
+      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-100">
+          <div>
+            <h4 class="font-bold text-sm text-gray-900">Control de Gastos & Salidas de Caja</h4>
+            <p class="text-xs text-gray-500">Registra compras de materia prima, empaques y servicios</p>
+          </div>
+          <button onclick="openExpenseModal()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+            <span>+ Registrar Gasto</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-gray-50 text-gray-500 uppercase text-[10px] font-semibold">
+              <tr>
+                <th class="py-2.5 px-3">Fecha</th>
+                <th class="py-2.5 px-3">Concepto / Proveedor</th>
+                <th class="py-2.5 px-3">Categoría</th>
+                <th class="py-2.5 px-3 font-mono">Monto ($)</th>
+                <th class="py-2.5 px-3 text-right">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="expenses-tbody" class="divide-y divide-gray-100"></tbody>
+          </table>
         </div>
       </div>
+
     </section>
 
-    <!-- SECCIÓN 2: INVENTARIO & PRECIOS -->
+    <!-- ========================================== -->
+    <!-- SECCIÓN 2: INVENTARIO & PRECIOS            -->
+    <!-- ========================================== -->
     <section id="admin-sec-inventario" class="hidden space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
-        <div class="flex items-center gap-2 flex-1 max-w-md">
-          <input type="text" id="admin-search-input" oninput="renderAdminInventoryTable()" placeholder="Buscar producto por nombre o categoría..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-gray-300 focus:outline-none focus:ring-1 focus:ring-brand-dorado">
+      
+      <!-- Barra Superior de Inventario -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-xs">
+        <div class="flex items-center gap-3 flex-1 max-w-lg">
+          <div class="relative w-full">
+            <input type="text" id="admin-search-input" oninput="renderAdminInventoryTable()" placeholder="Buscar producto por nombre o categoría..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-gray-300 focus:outline-none focus:ring-1 focus:ring-brand-dorado">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <select id="admin-filter-category" onchange="renderAdminInventoryTable()" class="text-xs px-3 py-2 rounded-xl border border-gray-300 bg-white">
+            <option value="todos">Todas las Categorías</option>
+            <option value="Pasteles">Pasteles y Tortas</option>
+            <option value="Dulces">Dulces & Tartaletas</option>
+            <option value="Bocaditos">Bocaditos & Mesa Dulce</option>
+            <option value="Personalizados">Personalizados</option>
+          </select>
         </div>
-        <button onclick="openProductModal()" class="px-4 py-2 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-semibold flex items-center gap-1.5 transition">
-          <span>+ Agregar Nuevo Pastel / Dulce</span>
+
+        <button onclick="openProductModal()" class="px-4 py-2.5 rounded-xl bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-bold flex items-center gap-2 shadow-xs transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span>+ Agregar Nuevo Producto</span>
         </button>
       </div>
 
-      <div class="bg-white rounded-xl border border-gray-200 shadow-xs overflow-hidden">
+      <!-- Tabla de Productos -->
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold uppercase text-[10px]">
@@ -238,7 +318,7 @@
                 <th class="py-3 px-4">Producto</th>
                 <th class="py-3 px-4">Categoría</th>
                 <th class="py-3 px-4">Costo Insumo</th>
-                <th class="py-3 px-4">Precio Venta (Cambio rápido)</th>
+                <th class="py-3 px-4">Precio Venta ($)</th>
                 <th class="py-3 px-4">Margen %</th>
                 <th class="py-3 px-4 text-center">Stock Disponible</th>
                 <th class="py-3 px-4 text-center">Estado</th>
@@ -249,72 +329,150 @@
           </table>
         </div>
       </div>
+
     </section>
 
-    <!-- SECCIÓN 3: PEDIDOS KANBAN -->
+    <!-- ========================================== -->
+    <!-- SECCIÓN 3: PEDIDOS DE COCINA & VENTAS      -->
+    <!-- ========================================== -->
     <section id="admin-sec-pedidos" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-xs">
         <div>
           <h3 class="font-serif text-lg font-bold text-gray-900">Control de Pedidos & Cocina</h3>
-          <p class="text-xs text-gray-500">Flujo de pedidos de clientes en tiempo real</p>
+          <p class="text-xs text-gray-500">Monitoreo del flujo de pedidos recibidos desde la tienda</p>
         </div>
-        <button onclick="simulateCustomerOrder()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
-          <span>+ Simular Pedido de Prueba</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="simulateCustomerOrder()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+            <span>+ Simular Pedido de Prueba</span>
+          </button>
+        </div>
       </div>
 
+      <!-- Tablero Kanban de Pedidos -->
       <div id="admin-orders-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-amber-50/60 p-4 rounded-xl border border-amber-200/80 space-y-3">
+        
+        <!-- Columna 1: Nuevos & En Horno -->
+        <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200 space-y-3">
           <div class="flex items-center justify-between pb-2 border-b border-amber-200">
             <span class="text-xs font-bold uppercase text-amber-900 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
               1. Nuevos & En Horno
             </span>
-            <span id="col-count-nuevos" class="text-xs bg-amber-200/80 text-amber-900 font-bold px-2 py-0.5 rounded-full">0</span>
+            <span id="col-count-nuevos" class="text-xs bg-amber-200 text-amber-900 font-extrabold px-2 py-0.5 rounded-full">0</span>
           </div>
           <div id="orders-col-new" class="space-y-3"></div>
         </div>
 
-        <div class="bg-blue-50/60 p-4 rounded-xl border border-blue-200/80 space-y-3">
+        <!-- Columna 2: Decoración & Listo -->
+        <div class="bg-blue-50/70 p-4 rounded-2xl border border-blue-200 space-y-3">
           <div class="flex items-center justify-between pb-2 border-b border-blue-200">
             <span class="text-xs font-bold uppercase text-blue-900 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
               2. Decoración & Listo
             </span>
-            <span id="col-count-proceso" class="text-xs bg-blue-200/80 text-blue-900 font-bold px-2 py-0.5 rounded-full">0</span>
+            <span id="col-count-proceso" class="text-xs bg-blue-200 text-blue-900 font-extrabold px-2 py-0.5 rounded-full">0</span>
           </div>
           <div id="orders-col-process" class="space-y-3"></div>
         </div>
 
-        <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200/80 space-y-3">
+        <!-- Columna 3: Entregados -->
+        <div class="bg-emerald-50/70 p-4 rounded-2xl border border-emerald-200 space-y-3">
           <div class="flex items-center justify-between pb-2 border-b border-emerald-200">
             <span class="text-xs font-bold uppercase text-emerald-900 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
               3. Entregados
             </span>
-            <span id="col-count-entregados" class="text-xs bg-emerald-200/80 text-emerald-900 font-bold px-2 py-0.5 rounded-full">0</span>
+            <span id="col-count-entregados" class="text-xs bg-emerald-200 text-emerald-900 font-extrabold px-2 py-0.5 rounded-full">0</span>
           </div>
           <div id="orders-col-done" class="space-y-3"></div>
         </div>
+
       </div>
+
     </section>
 
-  </div>
+    <!-- ========================================== -->
+    <!-- SECCIÓN 4: EMPLEADOS & TURNOS             -->
+    <!-- ========================================== -->
+    <section id="admin-sec-empleados" class="hidden space-y-4">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-2xl border border-gray-200 shadow-xs">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-gray-900">Equipo de Pastelería & Turnos de Trabajo</h3>
+          <p class="text-xs text-gray-500">Gestión de personal de cocina, atención al cliente y despacho</p>
+        </div>
+        <button onclick="openEmployeeModal()" class="px-4 py-2.5 rounded-xl bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-bold flex items-center gap-2 shadow-xs transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span>+ Agregar Empleado</span>
+        </button>
+      </div>
 
-  <!-- Modal Producto -->
+      <!-- Resumen del Equipo -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg font-bold">4</div>
+          <div>
+            <p class="text-xs text-gray-500 font-semibold">Total Empleados</p>
+            <p class="text-xs text-gray-800 font-bold">Personal Registrado</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg font-bold">3</div>
+          <div>
+            <p class="text-xs text-gray-500 font-semibold">En Turno Ahora</p>
+            <p class="text-xs text-emerald-700 font-bold">Producción & Mostrador</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg font-bold">1</div>
+          <div>
+            <p class="text-xs text-gray-500 font-semibold">Turno de Tarde</p>
+            <p class="text-xs text-blue-700 font-bold">1:00 PM a 9:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de Empleados -->
+      <div class="bg-white rounded-2xl border border-gray-200 shadow-xs overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold uppercase text-[10px]">
+              <tr>
+                <th class="py-3 px-4">Empleado / Rol</th>
+                <th class="py-3 px-4">Área</th>
+                <th class="py-3 px-4">Horario de Turno</th>
+                <th class="py-3 px-4 text-center">Estado Actual</th>
+                <th class="py-3 px-4">Contacto</th>
+                <th class="py-3 px-4 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="employees-tbody" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: AGREGAR / EDITAR PRODUCTO           -->
+  <!-- ========================================== -->
   <div id="product-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
       <div class="flex justify-between items-center pb-2 border-b border-gray-100">
-        <h3 id="product-modal-title" class="font-serif text-lg font-bold text-gray-900">Agregar Nuevo Producto</h3>
+        <h3 id="product-modal-title" class="font-serif text-lg font-bold text-gray-900">Agregar Nuevo Producto al Inventario</h3>
         <button onclick="closeProductModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
       </div>
 
       <form id="product-form" onsubmit="handleProductSubmit(event)" class="space-y-3 text-xs">
         <input type="hidden" id="prod-id">
         <div>
-          <label class="block font-semibold text-gray-700 mb-1">Nombre:</label>
-          <input type="text" id="prod-name" required placeholder="Ej: Tarta Selva Negra Gourmet" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          <label class="block font-semibold text-gray-700 mb-1">Nombre del Producto:</label>
+          <input type="text" id="prod-name" required placeholder="Ej: Tarta Selva Negra Gourmet" class="w-full px-3 py-2 rounded-lg border border-gray-300 focus:ring-1 focus:ring-brand-dorado">
         </div>
+
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-gray-700 mb-1">Categoría:</label>
@@ -326,13 +484,14 @@
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">Etiqueta:</label>
-            <input type="text" id="prod-badge" placeholder="Favorito, Nuevo" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+            <label class="block font-semibold text-gray-700 mb-1">Etiqueta Destacada:</label>
+            <input type="text" id="prod-badge" placeholder="Favorito, Nuevo, Gourmet" class="w-full px-3 py-2 rounded-lg border border-gray-300">
           </div>
         </div>
+
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">Costo ($):</label>
+            <label class="block font-semibold text-gray-700 mb-1">Costo Insumos ($):</label>
             <input type="number" id="prod-cost" step="0.5" required placeholder="12.00" class="w-full px-3 py-2 rounded-lg border border-gray-300">
           </div>
           <div>
@@ -340,27 +499,124 @@
             <input type="number" id="prod-price" step="0.5" required placeholder="28.00" class="w-full px-3 py-2 rounded-lg border border-gray-300">
           </div>
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">Stock:</label>
+            <label class="block font-semibold text-gray-700 mb-1">Stock Disponible:</label>
             <input type="number" id="prod-stock" required placeholder="10" class="w-full px-3 py-2 rounded-lg border border-gray-300">
           </div>
         </div>
+
         <div>
           <label class="block font-semibold text-gray-700 mb-1">Descripción:</label>
-          <textarea id="prod-desc" rows="2" placeholder="Bizcocho suave..." class="w-full px-3 py-2 rounded-lg border border-gray-300"></textarea>
+          <textarea id="prod-desc" rows="2" placeholder="Bizcocho suave con ganache de chocolate belga..." class="w-full px-3 py-2 rounded-lg border border-gray-300"></textarea>
         </div>
+
         <div>
-          <label class="block font-semibold text-gray-700 mb-1">URL Imagen:</label>
+          <label class="block font-semibold text-gray-700 mb-1">URL de la Imagen:</label>
           <input type="url" id="prod-image" placeholder="https://images.unsplash.com/..." class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          <p class="text-[10px] text-gray-400 mt-1">Sugerencia: puedes pegar cualquier enlace de imagen web.</p>
         </div>
+
         <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
-          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white font-semibold">Guardar en Inventario</button>
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-50">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white font-semibold shadow-xs">Guardar en Inventario</button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- MODAL: REGISTRAR GASTO                     -->
+  <!-- ========================================== -->
+  <div id="expense-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+      <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+        <h3 class="font-serif text-lg font-bold text-gray-900">Registrar Nuevo Gasto</h3>
+        <button onclick="closeExpenseModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+      </div>
+
+      <form id="expense-form" onsubmit="handleExpenseSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Concepto o Proveedor:</label>
+          <input type="text" id="exp-desc" required placeholder="Ej: Compra de 25kg Harina de Trigo Especial" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Categoría:</label>
+            <select id="exp-category" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              <option value="Materia Prima">Materia Prima</option>
+              <option value="Empaques">Cajas y Empaques</option>
+              <option value="Servicios">Servicios (Luz, Gas)</option>
+              <option value="Mantenimiento">Mantenimiento Horno</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Monto ($):</label>
+            <input type="number" id="exp-amount" step="0.5" required placeholder="45.00" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeExpenseModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold">Guardar Gasto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: REGISTRAR EMPLEADO                  -->
+  <!-- ========================================== -->
+  <div id="employee-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+      <div class="flex justify-between items-center pb-2 border-b border-gray-100">
+        <h3 class="font-serif text-lg font-bold text-gray-900">Registrar Nuevo Empleado</h3>
+        <button onclick="closeEmployeeModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
+      </div>
+
+      <form id="employee-form" onsubmit="handleEmployeeSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Nombre Completo:</label>
+          <input type="text" id="emp-name" required placeholder="Ej: Camila Rojas" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Cargo / Rol:</label>
+            <input type="text" id="emp-role" required placeholder="Maestra Pastelera" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Área:</label>
+            <select id="emp-area" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              <option value="Cocina & Horno">Cocina & Horno</option>
+              <option value="Decoración">Decoración</option>
+              <option value="Atención Mostrador">Atención Mostrador</option>
+              <option value="Delivery / Despacho">Delivery / Despacho</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Turno:</label>
+            <select id="emp-shift" class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white">
+              <option value="Mañana (7:00 AM - 3:00 PM)">Mañana (7:00 AM - 3:00 PM)</option>
+              <option value="Tarde (1:00 PM - 9:00 PM)">Tarde (1:00 PM - 9:00 PM)</option>
+              <option value="Completo (8:00 AM - 5:00 PM)">Completo (8:00 AM - 5:00 PM)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-gray-700 mb-1">Teléfono:</label>
+            <input type="text" id="emp-phone" required placeholder="+58 412 1234567" class="w-full px-3 py-2 rounded-lg border border-gray-300">
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-gray-100">
+          <button type="button" onclick="closeEmployeeModal()" class="px-4 py-2 rounded-lg border border-gray-300 text-gray-600">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white font-semibold">Guardar Empleado</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT PRINCIPAL -->
   <script>
+    // Datos iniciales de productos de Zitos
     const DEFAULT_PRODUCTS = [
       { id: 'p1', name: 'Torta Ópera Parisina', category: 'Pasteles', badge: 'Favorito', cost: 14.00, price: 34.00, stock: 8, desc: 'Capas de bizcocho joconde empapado en café, ganache de chocolate 70% y crema moca.', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=700&auto=format&fit=crop' },
       { id: 'p2', name: 'Cheesecake Frutos del Bosque', category: 'Pasteles', badge: 'Más Vendido', cost: 12.50, price: 32.00, stock: 12, desc: 'Suave crema de queso horneada lentamente sobre base crocante con mermelada artesanal.', image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=700&auto=format&fit=crop' },
@@ -372,50 +628,85 @@
       { id: 'p8', name: 'Milhojas de Manjar & Crema Diplomata', category: 'Pasteles', badge: 'Artesanal', cost: 11.00, price: 29.00, stock: 9, desc: 'Hojaldre 100% mantequilla de textura crocante con dulce de leche casero.', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=700&auto=format&fit=crop' }
     ];
 
+    // Pedidos de prueba
     const DEFAULT_ORDERS = [
-      { id: 'ORD-101', customer: 'Mariana Mendoza', phone: '+591 71234567', items: ['Torta Ópera Parisina', 'Caja Macarons (12u)'], total: 52.00, status: 'new', date: 'Hoy, 10:30 AM', notes: 'Dedicatoria: "Felicidades Sofi"' },
-      { id: 'ORD-102', customer: 'Carlos Valenzuela', phone: '+591 76543210', items: ['Red Velvet Royale'], total: 36.00, status: 'new', date: 'Hoy, 11:15 AM', notes: 'Velita dorada incluida' },
-      { id: 'ORD-103', customer: 'Lucía Fernández', phone: '+591 78901234', items: ['Bandeja Mini Éclairs (16u)'], total: 24.00, status: 'process', date: 'Hoy, 09:00 AM', notes: 'Recoge en tienda a las 3 PM' },
-      { id: 'ORD-099', customer: 'Roberto Guillén', phone: '+591 70011223', items: ['Cheesecake Frutos del Bosque'], total: 32.00, status: 'done', date: 'Ayer, 4:00 PM', notes: 'Entregado a domicilio' }
+      { id: 'ORD-101', customer: 'Mariana Mendoza', phone: '+58 414 1234567', items: ['Torta Ópera Parisina', 'Caja Macarons (12u)'], total: 52.00, status: 'new', date: 'Hoy, 10:30 AM', notes: 'Dedicatoria: "Felicidades Sofi"' },
+      { id: 'ORD-102', customer: 'Carlos Valenzuela', phone: '+58 412 7654321', items: ['Red Velvet Royale'], total: 36.00, status: 'new', date: 'Hoy, 11:15 AM', notes: 'Velita dorada incluida' },
+      { id: 'ORD-103', customer: 'Lucía Fernández', phone: '+58 424 9876543', items: ['Bandeja Mini Éclairs (16u)'], total: 24.00, status: 'process', date: 'Hoy, 09:00 AM', notes: 'Recoge en tienda a las 3 PM' },
+      { id: 'ORD-099', customer: 'Roberto Guillén', phone: '+58 416 5551234', items: ['Cheesecake Frutos del Bosque'], total: 32.00, status: 'done', date: 'Ayer, 4:00 PM', notes: 'Entregado a domicilio' }
     ];
 
+    // Gastos de prueba
+    const DEFAULT_EXPENSES = [
+      { id: 'exp-1', date: '27 Nov 2026', desc: 'Saco 25kg Harina Especial & Levadura', category: 'Materia Prima', amount: 48.00 },
+      { id: 'exp-2', date: '26 Nov 2026', desc: '100 Cajas de lujo para pasteles con visor', category: 'Empaques', amount: 65.00 },
+      { id: 'exp-3', date: '25 Nov 2026', desc: 'Mantequilla pura 100% (10 barras)', category: 'Materia Prima', amount: 35.50 },
+      { id: 'exp-4', date: '24 Nov 2026', desc: 'Recarga de Gas Industrial Horno Principal', category: 'Servicios', amount: 25.00 }
+    ];
+
+    // Empleados de prueba
+    const DEFAULT_EMPLOYEES = [
+      { id: 'emp-1', name: 'Camila Rojas', role: 'Maestra Pastelera', area: 'Cocina & Horno', shift: 'Mañana (7:00 AM - 3:00 PM)', status: 'active', phone: '+58 412 8899112' },
+      { id: 'emp-2', name: 'Luis Castillo', role: 'Especialista en Decoración', area: 'Decoración', shift: 'Mañana (7:00 AM - 3:00 PM)', status: 'active', phone: '+58 414 4455667' },
+      { id: 'emp-3', name: 'Daniela Morales', role: 'Cajera & Mostrador', area: 'Atención Mostrador', shift: 'Tarde (1:00 PM - 9:00 PM)', status: 'active', phone: '+58 424 1122334' },
+      { id: 'emp-4', name: 'José Gregorio', role: 'Despacho & Reparto', area: 'Delivery / Despacho', shift: 'Mañana (7:00 AM - 3:00 PM)', status: 'break', phone: '+58 416 9988776' }
+    ];
+
+    // Estados en LocalStorage
     let products = JSON.parse(localStorage.getItem('zitos_products')) || DEFAULT_PRODUCTS;
     let orders = JSON.parse(localStorage.getItem('zitos_orders')) || DEFAULT_ORDERS;
+    let expenses = JSON.parse(localStorage.getItem('zitos_expenses')) || DEFAULT_EXPENSES;
+    let employees = JSON.parse(localStorage.getItem('zitos_employees')) || DEFAULT_EMPLOYEES;
 
     function saveState() {
       localStorage.setItem('zitos_products', JSON.stringify(products));
       localStorage.setItem('zitos_orders', JSON.stringify(orders));
+      localStorage.setItem('zitos_expenses', JSON.stringify(expenses));
+      localStorage.setItem('zitos_employees', JSON.stringify(employees));
     }
 
+    // Navegación entre pestañas principales
     function switchAdminTab(tab) {
       const secFinanzas = document.getElementById('admin-sec-finanzas');
       const secInventario = document.getElementById('admin-sec-inventario');
       const secPedidos = document.getElementById('admin-sec-pedidos');
-      const btnFinanzas = document.getElementById('tab-btn-finanzas');
-      const btnInventario = document.getElementById('tab-btn-inventario');
-      const btnPedidos = document.getElementById('tab-btn-pedidos');
+      const secEmpleados = document.getElementById('admin-sec-empleados');
 
-      [secFinanzas, secInventario, secPedidos].forEach(el => el.classList.add('hidden'));
-      [btnFinanzas, btnInventario, btnPedidos].forEach(btn => {
-        btn.classList.remove('border-brand-dorado', 'text-brand-chocolate');
-        btn.classList.add('border-transparent', 'text-gray-500');
+      const btnFinanzas = document.getElementById('nav-btn-finanzas');
+      const btnInventario = document.getElementById('nav-btn-inventario');
+      const btnPedidos = document.getElementById('nav-btn-pedidos');
+      const btnEmpleados = document.getElementById('nav-btn-empleados');
+
+      // Ocultar todas las secciones
+      [secFinanzas, secInventario, secPedidos, secEmpleados].forEach(el => el.classList.add('hidden'));
+
+      // Desactivar botones
+      [btnFinanzas, btnInventario, btnPedidos, btnEmpleados].forEach(btn => {
+        btn.classList.remove('active');
+        btn.className = "nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white";
       });
 
       if (tab === 'finanzas') {
         secFinanzas.classList.remove('hidden');
-        btnFinanzas.classList.add('border-brand-dorado', 'text-brand-chocolate');
+        btnFinanzas.className = "nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
         renderChart();
+        renderExpensesTable();
       } else if (tab === 'inventario') {
         secInventario.classList.remove('hidden');
-        btnInventario.classList.add('border-brand-dorado', 'text-brand-chocolate');
+        btnInventario.className = "nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
         renderAdminInventoryTable();
       } else if (tab === 'pedidos') {
         secPedidos.classList.remove('hidden');
-        btnPedidos.classList.add('border-brand-dorado', 'text-brand-chocolate');
+        btnPedidos.className = "nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
         renderAdminOrders();
+      } else if (tab === 'empleados') {
+        secEmpleados.classList.remove('hidden');
+        btnEmpleados.className = "nav-btn active flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
+        renderEmployeesTable();
       }
     }
 
+    // Gráfico de Ventas
     let chartInstance = null;
     function renderChart() {
       const ctx = document.getElementById('salesChart');
@@ -424,33 +715,118 @@
       chartInstance = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+          labels: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
           datasets: [
-            { label: 'Ventas ($)', data: [380, 420, 510, 460, 780, 1150, 920], borderColor: '#C89D56', backgroundColor: 'rgba(200, 157, 86, 0.1)', tension: 0.4, fill: true, borderWidth: 3 },
-            { label: 'Insumos ($)', data: [130, 150, 180, 160, 270, 400, 320], borderColor: '#94A3B8', borderDash: [5, 5], tension: 0.4, fill: false, borderWidth: 2 }
+            {
+              label: 'Ventas ($)',
+              data: [380, 420, 510, 460, 780, 1150, 920],
+              borderColor: '#C89D56',
+              backgroundColor: 'rgba(200, 157, 86, 0.12)',
+              tension: 0.35,
+              fill: true,
+              borderWidth: 3
+            },
+            {
+              label: 'Costos ($)',
+              data: [130, 150, 180, 160, 270, 400, 320],
+              borderColor: '#94A3B8',
+              borderDash: [5, 5],
+              tension: 0.35,
+              fill: false,
+              borderWidth: 2
+            }
           ]
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } } }
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top' }
+          }
+        }
       });
     }
 
+    // Renderizar Métricas de Finanzas
     function renderAdminDashboard() {
       const todaySales = orders.reduce((sum, o) => sum + o.total, 0);
       document.getElementById('stat-sales-today').textContent = `$${todaySales.toFixed(2)}`;
+      
+      const totalExp = expenses.reduce((sum, e) => sum + e.amount, 0);
+      document.getElementById('stat-total-expenses').textContent = `$${totalExp.toFixed(2)}`;
+
       const activeOrders = orders.filter(o => o.status !== 'done').length;
-      document.getElementById('stat-active-orders').textContent = activeOrders;
-      document.getElementById('admin-orders-badge').textContent = `${activeOrders} activos`;
-      document.getElementById('admin-inventory-count').textContent = products.length;
+      document.getElementById('badge-nav-orders-count').textContent = activeOrders;
+      document.getElementById('badge-nav-inventory-count').textContent = products.length;
+
       renderChart();
+      renderExpensesTable();
     }
 
+    // Renderizar Gastos
+    function renderExpensesTable() {
+      const tbody = document.getElementById('expenses-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = expenses.map(e => `
+        <tr class="hover:bg-gray-50/80">
+          <td class="py-2.5 px-3 text-gray-500 font-medium">${e.date}</td>
+          <td class="py-2.5 px-3 font-semibold text-gray-900">${e.desc}</td>
+          <td class="py-2.5 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-700">${e.category}</span>
+          </td>
+          <td class="py-2.5 px-3 font-mono font-bold text-rose-600">-$${e.amount.toFixed(2)}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button onclick="deleteExpense('${e.id}')" class="text-rose-600 hover:text-rose-800 text-[10px] font-bold">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openExpenseModal() {
+      document.getElementById('expense-modal').classList.remove('hidden');
+    }
+    function closeExpenseModal() {
+      document.getElementById('expense-modal').classList.add('hidden');
+      document.getElementById('expense-form').reset();
+    }
+    function handleExpenseSubmit(e) {
+      e.preventDefault();
+      const desc = document.getElementById('exp-desc').value;
+      const category = document.getElementById('exp-category').value;
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+
+      expenses.unshift({
+        id: `exp-${Date.now()}`,
+        date: 'Hoy, 27 Nov',
+        desc,
+        category,
+        amount
+      });
+      saveState();
+      closeExpenseModal();
+      renderExpensesTable();
+      renderAdminDashboard();
+    }
+    function deleteExpense(id) {
+      if (confirm('¿Eliminar este gasto?')) {
+        expenses = expenses.filter(e => e.id !== id);
+        saveState();
+        renderExpensesTable();
+        renderAdminDashboard();
+      }
+    }
+
+    // Renderizar Inventario
     function renderAdminInventoryTable() {
       const tbody = document.getElementById('admin-inventory-tbody');
       const searchVal = document.getElementById('admin-search-input')?.value.toLowerCase() || '';
+      const filterCat = document.getElementById('admin-filter-category')?.value || 'todos';
 
-      const filtered = products.filter(p => 
-        p.name.toLowerCase().includes(searchVal) || p.category.toLowerCase().includes(searchVal)
-      );
+      const filtered = products.filter(p => {
+        const matchesSearch = p.name.toLowerCase().includes(searchVal) || p.category.toLowerCase().includes(searchVal);
+        const matchesCat = filterCat === 'todos' || p.category === filterCat;
+        return matchesSearch && matchesCat;
+      });
 
       tbody.innerHTML = filtered.map(p => {
         const cost = p.cost || (p.price * 0.4);
@@ -458,46 +834,50 @@
         const isOutOfStock = p.stock <= 0;
 
         return `
-          <tr class="hover:bg-gray-50/80">
-            <td class="py-3 px-4 flex items-center gap-2.5">
-              <img src="${p.image}" alt="${p.name}" class="w-9 h-9 rounded-lg object-cover border border-gray-200">
+          <tr class="hover:bg-gray-50/80 transition">
+            <td class="py-3 px-4 flex items-center gap-3">
+              <img src="${p.image}" alt="${p.name}" class="w-10 h-10 rounded-xl object-cover border border-gray-200 shadow-xs">
               <div>
                 <p class="font-bold text-gray-900">${p.name}</p>
-                <p class="text-[10px] text-gray-400">${p.desc.substring(0, 35)}...</p>
+                <p class="text-[10px] text-gray-400 line-clamp-1">${p.desc}</p>
               </div>
             </td>
             <td class="py-3 px-4">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-crema text-brand-chocolateLight">${p.category}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-brand-crema text-brand-chocolateLight border border-brand-borde">${p.category}</span>
             </td>
-            <td class="py-3 px-4 font-mono text-gray-600">$${cost.toFixed(2)}</td>
+            <td class="py-3 px-4 font-mono font-medium text-gray-600">$${cost.toFixed(2)}</td>
             <td class="py-3 px-4">
               <div class="flex items-center gap-1">
-                <span class="text-gray-400 font-mono">$</span>
-                <input type="number" step="0.5" value="${p.price.toFixed(2)}" onchange="quickUpdatePrice('${p.id}', this.value)" class="w-16 px-1.5 py-0.5 rounded border border-gray-200 text-xs font-bold text-gray-900">
+                <span class="text-gray-400 font-mono text-xs">$</span>
+                <input type="number" step="0.5" value="${p.price.toFixed(2)}" onchange="quickUpdatePrice('${p.id}', this.value)" class="w-16 px-1.5 py-1 rounded-lg border border-gray-300 text-xs font-bold text-gray-900 focus:ring-1 focus:ring-brand-dorado">
               </div>
             </td>
             <td class="py-3 px-4">
-              <span class="font-semibold text-emerald-700">${margin}%</span>
+              <span class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md text-[11px]">${margin}%</span>
             </td>
             <td class="py-3 px-4 text-center">
-              <div class="inline-flex items-center gap-1.5 bg-gray-100 px-2 py-0.5 rounded-lg">
-                <button onclick="quickUpdateStock('${p.id}', -1)" class="w-4 h-4 rounded bg-white text-gray-700 font-bold text-[10px]">-</button>
-                <span class="font-bold font-mono px-1 ${isOutOfStock ? 'text-rose-600' : 'text-gray-800'}">${p.stock}</span>
-                <button onclick="quickUpdateStock('${p.id}', 1)" class="w-4 h-4 rounded bg-white text-gray-700 font-bold text-[10px]">+</button>
+              <div class="inline-flex items-center gap-1.5 bg-gray-100 p-1 rounded-xl border border-gray-200">
+                <button onclick="quickUpdateStock('${p.id}', -1)" class="w-5 h-5 rounded-lg bg-white shadow-xs text-gray-700 font-bold text-xs hover:bg-gray-50">-</button>
+                <span class="font-bold font-mono px-2 ${isOutOfStock ? 'text-rose-600' : 'text-gray-900'}">${p.stock}</span>
+                <button onclick="quickUpdateStock('${p.id}', 1)" class="w-5 h-5 rounded-lg bg-white shadow-xs text-gray-700 font-bold text-xs hover:bg-gray-50">+</button>
               </div>
             </td>
             <td class="py-3 px-4 text-center">
               ${isOutOfStock ? 
-                `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Agotado</span>` : 
-                `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Disponible</span>`
+                `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">Agotado</span>` : 
+                `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Disponible</span>`
               }
             </td>
-            <td class="py-3 px-4 text-right space-x-1">
-              <button onclick="deleteProduct('${p.id}')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-semibold">Borrar</button>
+            <td class="py-3 px-4 text-right space-x-1.5">
+              <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+                🗑️ Eliminar
+              </button>
             </td>
           </tr>
         `;
       }).join('');
+
+      document.getElementById('badge-nav-inventory-count').textContent = products.length;
     }
 
     function quickUpdatePrice(id, newPrice) {
@@ -521,13 +901,16 @@
     }
 
     function deleteProduct(id) {
-      if (confirm('¿Eliminar este producto?')) {
-        products = products.filter(p => p.id !== id);
+      const p = products.find(item => item.id === id);
+      if (confirm(`¿Estás seguro de que deseas eliminar el producto "${p ? p.name : 'seleccionado'}"?`)) {
+        products = products.filter(item => item.id !== id);
         saveState();
         renderAdminInventoryTable();
+        renderAdminDashboard();
       }
     }
 
+    // Modal de Productos
     function openProductModal() {
       document.getElementById('product-modal').classList.remove('hidden');
       document.getElementById('product-form').reset();
@@ -541,20 +924,33 @@
       e.preventDefault();
       const name = document.getElementById('prod-name').value;
       const category = document.getElementById('prod-category').value;
-      const badge = document.getElementById('prod-badge').value;
+      const badge = document.getElementById('prod-badge').value || 'Nuevo';
       const cost = parseFloat(document.getElementById('prod-cost').value);
       const price = parseFloat(document.getElementById('prod-price').value);
       const stock = parseInt(document.getElementById('prod-stock').value);
       const desc = document.getElementById('prod-desc').value;
-      const image = document.getElementById('prod-image').value;
+      const image = document.getElementById('prod-image').value || 'https://images.unsplash.com/photo-1557308536-ee471ef2c390?q=80&w=700&auto=format&fit=crop';
 
-      products.unshift({ id: `p-${Date.now()}`, name, category, badge, cost, price, stock, desc, image });
+      products.unshift({
+        id: `p-${Date.now()}`,
+        name,
+        category,
+        badge,
+        cost,
+        price,
+        stock,
+        desc,
+        image
+      });
+
       saveState();
       closeProductModal();
       renderAdminInventoryTable();
       renderAdminDashboard();
+      alert('¡Producto agregado con éxito al inventario de Zitos!');
     }
 
+    // Renderizar Pedidos Kanban
     function renderAdminOrders() {
       const colNew = document.getElementById('orders-col-new');
       const colProcess = document.getElementById('orders-col-process');
@@ -569,41 +965,45 @@
       document.getElementById('col-count-entregados').textContent = countDone;
 
       const renderCard = (o) => `
-        <div class="bg-white p-3.5 rounded-xl border border-gray-200 shadow-xs space-y-2">
+        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-xs space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[10px] font-bold text-gray-500">${o.id}</span>
-            <span class="text-[10px] text-gray-400">${o.date}</span>
+            <span class="font-mono text-[10px] font-bold text-gray-400">${o.id}</span>
+            <span class="text-[10px] text-gray-500 font-medium">${o.date}</span>
           </div>
           <div>
             <h4 class="font-bold text-xs text-gray-900">${o.customer}</h4>
-            <p class="text-[11px] text-emerald-700 font-semibold">${o.phone}</p>
+            <p class="text-[11px] text-gray-500">${o.phone}</p>
           </div>
-          <div class="p-2 bg-gray-50 rounded-lg text-[11px]">
-            <ul class="list-disc list-inside text-gray-600">
-              ${o.items.map(it => `<li>${it}</li>`).join('')}
-            </ul>
-            ${o.notes ? `<p class="text-[10px] text-amber-800 italic mt-1">Nota: ${o.notes}</p>` : ''}
+          <div class="bg-gray-50 p-2 rounded-lg text-[11px] text-gray-700 space-y-1">
+            ${o.items.map(item => `<div>• ${item}</div>`).join('')}
           </div>
-          <div class="flex items-center justify-between pt-1 border-t border-gray-100">
-            <span class="font-serif font-bold text-sm text-brand-chocolate">$${o.total.toFixed(2)}</span>
+          ${o.notes ? `<p class="text-[10px] text-amber-800 bg-amber-50 p-1.5 rounded border border-amber-200">📝 ${o.notes}</p>` : ''}
+          <div class="flex items-center justify-between pt-2 border-t border-gray-100">
+            <span class="font-mono font-bold text-xs text-brand-chocolate">$${o.total.toFixed(2)}</span>
             <div class="flex gap-1">
-              ${o.status === 'new' ? `<button onclick="changeOrderStatus('${o.id}', 'process')" class="px-2 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[10px] font-semibold">A Hornear ➔</button>` : ''}
-              ${o.status === 'process' ? `<button onclick="changeOrderStatus('${o.id}', 'done')" class="px-2 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-[10px] font-semibold">Listo ✓</button>` : ''}
-              ${o.status === 'done' ? `<span class="text-[10px] text-emerald-600 font-bold">Completado ✓</span>` : ''}
+              ${o.status === 'new' ? `
+                <button onclick="updateOrderStatus('${o.id}', 'process')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-[10px] font-bold">Decorar →</button>
+              ` : ''}
+              ${o.status === 'process' ? `
+                <button onclick="updateOrderStatus('${o.id}', 'done')" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold">Entregar ✓</button>
+              ` : ''}
+              ${o.status === 'done' ? `
+                <span class="text-[10px] font-bold text-emerald-600">✓ Entregado</span>
+              ` : ''}
             </div>
           </div>
         </div>
       `;
 
-      colNew.innerHTML = orders.filter(o => o.status === 'new').map(renderCard).join('') || '<p class="text-xs text-gray-400 italic text-center py-4">No hay pedidos pendientes</p>';
-      colProcess.innerHTML = orders.filter(o => o.status === 'process').map(renderCard).join('') || '<p class="text-xs text-gray-400 italic text-center py-4">No hay pedidos en preparación</p>';
-      colDone.innerHTML = orders.filter(o => o.status === 'done').map(renderCard).join('') || '<p class="text-xs text-gray-400 italic text-center py-4">No hay pedidos entregados</p>';
+      colNew.innerHTML = orders.filter(o => o.status === 'new').map(renderCard).join('') || '<p class="text-xs text-gray-400 text-center py-4">No hay pedidos nuevos</p>';
+      colProcess.innerHTML = orders.filter(o => o.status === 'process').map(renderCard).join('') || '<p class="text-xs text-gray-400 text-center py-4">No hay pedidos en decoración</p>';
+      colDone.innerHTML = orders.filter(o => o.status === 'done').map(renderCard).join('') || '<p class="text-xs text-gray-400 text-center py-4">No hay pedidos entregados</p>';
     }
 
-    function changeOrderStatus(id, status) {
+    function updateOrderStatus(id, newStatus) {
       const order = orders.find(o => o.id === id);
       if (order) {
-        order.status = status;
+        order.status = newStatus;
         saveState();
         renderAdminOrders();
         renderAdminDashboard();
@@ -611,56 +1011,122 @@
     }
 
     function simulateCustomerOrder() {
-      const names = ['Andrea Beltrán', 'Guillermo Paz', 'Valeria Suárez'];
-      const items = [['Torta Ópera Parisina'], ['Caja Macarons (12u)', 'Tartaleta Limón x2']];
-      const rand = Math.floor(Math.random() * names.length);
-      const fake = {
-        id: `ORD-${Math.floor(200 + Math.random() * 800)}`,
-        customer: names[rand],
-        phone: '+591 7' + Math.floor(1000000 + Math.random() * 9000000),
-        items: items[rand % items.length],
-        total: Math.floor(30 + Math.random() * 40),
+      const names = ['Valeria Gómez', 'Andrés Morales', 'Carolina Méndez', 'Diego Salcedo'];
+      const randomName = names[Math.floor(Math.random() * names.length)];
+      const sampleItems = ['Torta Ópera Parisina', 'Tartaleta de Limón', 'Caja Macarons (12u)'];
+      const chosenItem = sampleItems[Math.floor(Math.random() * sampleItems.length)];
+      
+      const newOrder = {
+        id: `ORD-${Math.floor(100 + Math.random() * 900)}`,
+        customer: randomName,
+        phone: '+58 412 ' + Math.floor(1000000 + Math.random() * 9000000),
+        items: [chosenItem],
+        total: Math.floor(25 + Math.random() * 30),
         status: 'new',
-        date: 'Hace un momento',
-        notes: 'Pedido express desde la web'
+        date: 'Recién llegado',
+        notes: 'Pedido de prueba recibido'
       };
-      orders.unshift(fake);
+
+      orders.unshift(newOrder);
       saveState();
       renderAdminOrders();
       renderAdminDashboard();
-      alert(`¡Nuevo pedido de prueba (${fake.id}) generado!`);
     }
 
-    function setAdminDevicePreview(device) {
-      const container = document.getElementById('admin-device-container');
-      const btnPc = document.getElementById('preview-pc');
-      const btnTab = document.getElementById('preview-tablet');
-      const btnMob = document.getElementById('preview-mobile');
+    // Renderizar Empleados
+    function renderEmployeesTable() {
+      const tbody = document.getElementById('employees-tbody');
+      if (!tbody) return;
 
-      [btnPc, btnTab, btnMob].forEach(b => b.className = "px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600");
+      tbody.innerHTML = employees.map(emp => `
+        <tr class="hover:bg-gray-50/80 transition">
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-brand-rosaSuave text-brand-chocolate font-bold flex items-center justify-center text-xs border border-brand-dorado/30">
+                ${emp.name.split(' ').map(n => n[0]).join('')}
+              </div>
+              <div>
+                <p class="font-bold text-gray-900">${emp.name}</p>
+                <p class="text-[10px] text-gray-500">${emp.role}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-700">${emp.area}</span>
+          </td>
+          <td class="py-3 px-4 text-gray-600 font-medium">${emp.shift}</td>
+          <td class="py-3 px-4 text-center">
+            ${emp.status === 'active' ? 
+              `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> En Turno
+              </span>` : 
+              `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600">
+                Descanso
+              </span>`
+            }
+          </td>
+          <td class="py-3 px-4 font-mono text-gray-600">${emp.phone}</td>
+          <td class="py-3 px-4 text-right space-x-1">
+            <button onclick="toggleEmployeeStatus('${emp.id}')" class="px-2 py-1 rounded bg-gray-100 hover:bg-gray-200 text-gray-700 text-[10px] font-semibold">Cambiar Turno</button>
+            <button onclick="deleteEmployee('${emp.id}')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-semibold">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
 
-      if (device === 'pc') {
-        container.style.maxWidth = '100%';
-        container.style.border = 'none';
-        btnPc.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
-      } else if (device === 'tablet') {
-        container.style.maxWidth = '768px';
-        container.style.border = '8px solid #382215';
-        container.style.borderRadius = '24px';
-        btnTab.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
-      } else if (device === 'mobile') {
-        container.style.maxWidth = '390px';
-        container.style.border = '10px solid #382215';
-        container.style.borderRadius = '32px';
-        btnMob.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
+    function openEmployeeModal() {
+      document.getElementById('employee-modal').classList.remove('hidden');
+    }
+    function closeEmployeeModal() {
+      document.getElementById('employee-modal').classList.add('hidden');
+      document.getElementById('employee-form').reset();
+    }
+    function handleEmployeeSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('emp-name').value;
+      const role = document.getElementById('emp-role').value;
+      const area = document.getElementById('emp-area').value;
+      const shift = document.getElementById('emp-shift').value;
+      const phone = document.getElementById('emp-phone').value;
+
+      employees.push({
+        id: `emp-${Date.now()}`,
+        name,
+        role,
+        area,
+        shift,
+        status: 'active',
+        phone
+      });
+      saveState();
+      closeEmployeeModal();
+      renderEmployeesTable();
+    }
+    function toggleEmployeeStatus(id) {
+      const emp = employees.find(e => e.id === id);
+      if (emp) {
+        emp.status = emp.status === 'active' ? 'break' : 'active';
+        saveState();
+        renderEmployeesTable();
+      }
+    }
+    function deleteEmployee(id) {
+      if (confirm('¿Eliminar a este empleado del registro?')) {
+        employees = employees.filter(e => e.id !== id);
+        saveState();
+        renderEmployeesTable();
       }
     }
 
+    // Inicialización al cargar la página
     document.addEventListener('DOMContentLoaded', () => {
       renderAdminDashboard();
       renderAdminInventoryTable();
       renderAdminOrders();
+      renderEmployeesTable();
+      renderExpensesTable();
     });
   </script>
+
 </body>
 </html>
