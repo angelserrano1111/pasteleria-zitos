@@ -11,14 +11,12 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js para finanzas y métricas -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Supabase CDN Client -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     tailwind.config = {
@@ -50,59 +48,77 @@
       background-color: #F8FAFC;
       color: #1E293B;
       font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
     }
     .font-serif {
       font-family: 'Playfair Display', serif;
+    }
+    .brand-logo-img {
+      width: 48px !important;
+      height: 48px !important;
+      min-width: 48px !important;
+      max-width: 48px !important;
+      object-fit: cover !important;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-  <!-- Topbar Admin -->
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-40 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4 shadow-xs">
-    <div class="flex items-center gap-3">
-      <img src="/logo-muffin.jpg" alt="Logo Zitos" class="w-11 h-11 rounded-xl object-cover shadow border border-brand-dorado/40">
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="font-serif text-lg font-bold text-gray-900">Zitos Backoffice</h1>
-          <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            En Línea
-          </span>
-        </div>
-        <p class="text-[11px] text-gray-500">Gestión de Finanzas, Inventario & Pedidos para Propietarios</p>
-      </div>
-    </div>
-
-    <!-- Herramientas y enlaces -->
-    <div class="flex items-center gap-2 sm:gap-3">
+  <!-- Topbar Admin Ordenada -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-40 px-4 sm:px-6 py-3 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
       
-      <!-- Enlace a la Tienda de Clientes -->
-      <a href="/pedir" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-dorado text-brand-doradoOscuro hover:bg-brand-rosaSuave text-xs font-semibold transition">
-        <span>🛍️ Ver Tienda Pública (/pedir)</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-      </a>
-
-      <!-- Simulador de Dispositivo -->
-      <div class="hidden md:flex items-center bg-gray-100 p-1 rounded-lg border border-gray-200 text-xs text-gray-600">
-        <span class="px-2 text-[10px] font-semibold text-gray-400 uppercase">Simular:</span>
-        <button onclick="setAdminDevicePreview('pc')" id="preview-pc" class="px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs">🖥️ PC</button>
-        <button onclick="setAdminDevicePreview('tablet')" id="preview-tablet" class="px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600">📱 Tablet</button>
-        <button onclick="setAdminDevicePreview('mobile')" id="preview-mobile" class="px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600">📲 Celular</button>
+      <!-- Logo y Título -->
+      <div class="flex items-center gap-3 shrink-0">
+        <img src="/logo-muffin.jpg" alt="Logo Zitos" class="brand-logo-img rounded-xl shadow border border-brand-dorado/40">
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif text-lg font-bold text-gray-900 leading-none">Zitos Backoffice</h1>
+            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              En Línea
+            </span>
+          </div>
+          <p class="text-[11px] text-gray-500 font-medium mt-0.5">Gestión de Finanzas, Inventario & Ventas</p>
+        </div>
       </div>
 
-      <!-- Botón Nuevo Producto -->
-      <button onclick="openProductModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-semibold shadow-sm transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-        <span>Nuevo Producto</span>
-      </button>
+      <!-- BOTONES PRINCIPALES SEPARADOS (Ventas, Inventario, Finanzas) -->
+      <nav class="flex items-center gap-1 sm:gap-2 bg-gray-100 p-1.5 rounded-2xl border border-gray-200 shadow-inner">
+        <!-- Botón 1: Ventas -->
+        <a href="/pedir" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold text-gray-700 hover:text-brand-chocolate hover:bg-white transition-all">
+          <svg class="w-4 h-4 text-brand-dorado" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>🛒 Ventas (/pedir)</span>
+        </a>
+
+        <!-- Botón 2: Inventario -->
+        <button onclick="switchAdminTab('inventario')" id="nav-btn-inventario" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white">
+          <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span>📦 Inventario</span>
+        </button>
+
+        <!-- Botón 3: Finanzas -->
+        <button onclick="switchAdminTab('finanzas')" id="nav-btn-finanzas" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>📊 Finanzas</span>
+        </button>
+      </nav>
+
+      <!-- Botón Agregar Producto -->
+      <div class="flex items-center gap-2">
+        <button onclick="openProductModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-chocolate hover:bg-brand-chocolateLight text-white text-xs font-semibold shadow-xs transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          <span>+ Nuevo Producto</span>
+        </button>
+      </div>
 
     </div>
   </header>
 
-  <!-- Pestañas de Navegación -->
-  <div class="bg-white border-b border-gray-200 px-4 sm:px-6 sticky top-16 z-30">
-    <div class="flex space-x-6 text-xs sm:text-sm font-semibold">
+  <!-- Pestañas secundarias -->
+  <div class="bg-white border-b border-gray-200 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex space-x-6 text-xs sm:text-sm font-semibold">
       <button onclick="switchAdminTab('finanzas')" id="tab-btn-finanzas" class="py-3 border-b-2 border-brand-dorado text-brand-chocolate flex items-center gap-2">
         <span>📊 Finanzas & Rendimiento</span>
       </button>
@@ -111,14 +127,14 @@
         <span id="admin-inventory-count" class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
       </button>
       <button onclick="switchAdminTab('pedidos')" id="tab-btn-pedidos" class="py-3 border-b-2 border-transparent text-gray-500 hover:text-gray-800 flex items-center gap-2">
-        <span>🛎️ Pedidos de Clientes</span>
+        <span>🛎️ Pedidos de Cocina</span>
         <span id="admin-orders-badge" class="bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full text-[10px]">0 activos</span>
       </button>
     </div>
   </div>
 
-  <!-- Contenedor Responsivo -->
-  <div id="admin-device-container" class="w-full mx-auto p-4 sm:p-6 transition-all duration-300 flex-1">
+  <!-- Contenedor Principal -->
+  <main class="w-full max-w-7xl mx-auto p-4 sm:p-6 flex-1">
     
     <!-- SECCIÓN 1: FINANZAS -->
     <section id="admin-sec-finanzas" class="space-y-6">
@@ -154,7 +170,7 @@
           <div>
             <p class="text-xs text-gray-500 font-medium">Pedidos Activos</p>
             <h3 id="stat-active-orders" class="text-2xl font-bold text-gray-900 mt-1">3</h3>
-            <p class="text-[11px] text-amber-600 font-medium mt-1">En cocina / despacho</p>
+            <p class="text-[11px] text-amber-600 font-medium mt-1">En preparación</p>
           </div>
           <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">🕒</div>
         </div>
@@ -175,8 +191,8 @@
         </div>
 
         <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-gray-200 shadow-xs space-y-4">
-          <h4 class="font-bold text-sm text-gray-900">Estructura de Costos</h4>
-          <p class="text-xs text-gray-500">Desglose de insumos vs utilidad neta</p>
+          <h4 class="font-bold text-sm text-gray-900">Estructura Financiera</h4>
+          <p class="text-xs text-gray-500">Insumos vs Utilidad Neta</p>
           <div class="space-y-3 pt-2 text-xs">
             <div>
               <div class="flex justify-between font-medium mb-1">
@@ -256,7 +272,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 class="font-serif text-lg font-bold text-gray-900">Control de Pedidos & Cocina</h3>
-          <p class="text-xs text-gray-500">Flujo de pedidos de clientes en tiempo real</p>
+          <p class="text-xs text-gray-500">Monitoreo en tiempo real de pedidos de clientes</p>
         </div>
         <button onclick="simulateCustomerOrder()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
           <span>+ Simular Pedido de Prueba</span>
@@ -299,7 +315,7 @@
       </div>
     </section>
 
-  </div>
+  </main>
 
   <!-- Modal Producto -->
   <div id="product-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
@@ -394,6 +410,8 @@
       const btnFinanzas = document.getElementById('tab-btn-finanzas');
       const btnInventario = document.getElementById('tab-btn-inventario');
       const btnPedidos = document.getElementById('tab-btn-pedidos');
+      const navFinanzas = document.getElementById('nav-btn-finanzas');
+      const navInventario = document.getElementById('nav-btn-inventario');
 
       [secFinanzas, secInventario, secPedidos].forEach(el => el.classList.add('hidden'));
       [btnFinanzas, btnInventario, btnPedidos].forEach(btn => {
@@ -404,10 +422,14 @@
       if (tab === 'finanzas') {
         secFinanzas.classList.remove('hidden');
         btnFinanzas.classList.add('border-brand-dorado', 'text-brand-chocolate');
+        navFinanzas.className = "flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
+        navInventario.className = "flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white";
         renderChart();
       } else if (tab === 'inventario') {
         secInventario.classList.remove('hidden');
         btnInventario.classList.add('border-brand-dorado', 'text-brand-chocolate');
+        navInventario.className = "flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-chocolate text-white shadow-xs";
+        navFinanzas.className = "flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-gray-700 hover:bg-white";
         renderAdminInventoryTable();
       } else if (tab === 'pedidos') {
         secPedidos.classList.remove('hidden');
@@ -631,33 +653,16 @@
       alert(`¡Nuevo pedido de prueba (${fake.id}) generado!`);
     }
 
-    function setAdminDevicePreview(device) {
-      const container = document.getElementById('admin-device-container');
-      const btnPc = document.getElementById('preview-pc');
-      const btnTab = document.getElementById('preview-tablet');
-      const btnMob = document.getElementById('preview-mobile');
-
-      [btnPc, btnTab, btnMob].forEach(b => b.className = "px-2 py-1 rounded hover:bg-white/80 font-medium text-gray-600");
-
-      if (device === 'pc') {
-        container.style.maxWidth = '100%';
-        container.style.border = 'none';
-        btnPc.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
-      } else if (device === 'tablet') {
-        container.style.maxWidth = '768px';
-        container.style.border = '8px solid #382215';
-        container.style.borderRadius = '24px';
-        btnTab.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
-      } else if (device === 'mobile') {
-        container.style.maxWidth = '390px';
-        container.style.border = '10px solid #382215';
-        container.style.borderRadius = '32px';
-        btnMob.className = "px-2 py-1 rounded bg-white font-medium text-gray-800 shadow-xs";
-      }
-    }
-
+    // Check hash for active tab on load
     document.addEventListener('DOMContentLoaded', () => {
-      renderAdminDashboard();
+      const hash = window.location.hash;
+      if (hash === '#inventario') {
+        switchAdminTab('inventario');
+      } else if (hash === '#pedidos') {
+        switchAdminTab('pedidos');
+      } else {
+        switchAdminTab('finanzas');
+      }
       renderAdminInventoryTable();
       renderAdminOrders();
     });
