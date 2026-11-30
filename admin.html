@@ -132,6 +132,48 @@
       transform: translateY(-3px);
       box-shadow: 0 10px 25px rgba(60, 35, 20, 0.08);
     }
+
+    /* ESTILOS DE IMPRESIÓN PARA TICKET TÉRMICO DE FACTURA */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receipt-modal, #receipt-modal * {
+        visibility: visible !important;
+      }
+      #receipt-modal {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: transparent !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #receipt-modal-container {
+        max-width: 80mm !important;
+        width: 80mm !important;
+        margin: 0 auto !important;
+        padding: 4mm !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #thermal-invoice-ticket {
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'Courier New', Courier, monospace !important;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased bg-[#120A07]">
@@ -869,20 +911,57 @@
             </div>
           </div>
 
-          <!-- Tasa BCV y Atajos -->
+          <!-- SELECTORES DE MONEDA Y TASA: BCV DÓLAR ($) Y BCV EURO (€) CON AUTO-ACTUALIZACIÓN -->
           <div class="flex flex-wrap items-center gap-2">
-            <div class="bg-[#FFF8E7] border border-[#FCE6B3] px-3.5 py-1.5 rounded-2xl flex items-center gap-2 shadow-2xs">
+            <!-- Botón 1: BCV DÓLAR ($) -->
+            <button type="button" onclick="selectCurrencyRate('USD')" id="btn-rate-usd" 
+                    title="Cobrar a Tasa Oficial BCV Dólar"
+                    class="rate-toggle-btn active flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border-2 transition-all cursor-pointer shadow-xs bg-[#FFF0F5] border-zitos-rosa text-zitos-chocolateTexto scale-[1.02]">
               <span class="text-base">🇻🇪</span>
-              <div>
-                <p class="text-[10px] font-bold text-zitos-chocolateSuave leading-none">Tasa Oficial</p>
-                <div class="flex items-center gap-1.5 mt-0.5">
-                  <span id="pos-display-tasa" class="text-xs font-black text-zitos-doradoOscuro font-mono">Bs. 48.50 / $</span>
-                  <button onclick="editTasaBcv()" title="Cambiar Tasa BCV del Día" class="text-[11px] text-gray-400 hover:text-zitos-doradoOscuro cursor-pointer">✏️</button>
+              <div class="text-left">
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] font-black uppercase text-zitos-rosa">BCV Dólar ($)</span>
+                  <span id="rate-usd-badge" class="text-[9px] bg-zitos-rosa text-white font-bold px-1.5 py-0.2 rounded-full leading-tight">Activo</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span id="pos-display-tasa-usd" class="text-xs font-black text-zitos-chocolateTexto font-mono">Bs. 928.55</span>
+                  <span class="text-[10px] text-gray-400 font-normal">/ $</span>
                 </div>
               </div>
+            </button>
+
+            <!-- Botón 2: BCV EURO (€) -->
+            <button type="button" onclick="selectCurrencyRate('EUR')" id="btn-rate-eur" 
+                    title="Cobrar a Tasa Oficial BCV Euro"
+                    class="rate-toggle-btn flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border-2 transition-all cursor-pointer shadow-2xs bg-white border-[#E8DACB] hover:border-zitos-dorado text-zitos-chocolateTexto opacity-85 hover:opacity-100">
+              <span class="text-base">🇪🇺</span>
+              <div class="text-left">
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] font-bold uppercase text-zitos-doradoOscuro">BCV Euro (€)</span>
+                  <span id="rate-eur-badge" class="hidden text-[9px] bg-zitos-doradoOscuro text-white font-bold px-1.5 py-0.2 rounded-full leading-tight">Activo</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span id="pos-display-tasa-eur" class="text-xs font-black text-zitos-chocolateTexto font-mono">Bs. 1,016.30</span>
+                  <span class="text-[10px] text-gray-400 font-normal">/ €</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Estado de actualización automática & Recargar / Editar -->
+            <div class="flex items-center gap-1 bg-[#FFFDF9] p-1 rounded-2xl border border-[#E8DACB] shadow-2xs">
+              <button type="button" onclick="fetchLiveBcvRates(true)" title="Auto-actualizar tasas oficiales en vivo por Internet" 
+                      id="btn-refresh-rates"
+                      class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-zitos-rosa font-bold text-xs flex items-center gap-1.5 border border-[#FFD0DE] transition shadow-2xs cursor-pointer active:scale-95">
+                <svg id="icon-refresh-rates" class="w-3.5 h-3.5 text-zitos-rosa transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span class="text-[10px] hidden sm:inline text-zitos-chocolateTexto font-bold">Auto-actualizar</span>
+              </button>
+              <button type="button" onclick="editCurrentTasaManual()" title="Ajustar tasa manualmente si no hay internet" 
+                      class="p-1.5 rounded-xl bg-white hover:bg-amber-50 text-gray-500 hover:text-zitos-doradoOscuro text-xs border border-[#E8DACB] transition cursor-pointer">
+                ✏️
+              </button>
             </div>
 
-            <button onclick="openCustomerModal()" class="px-3.5 py-2 rounded-xl btn-zitos-gradient text-xs font-bold shadow-xs hover:shadow-md transition flex items-center gap-1.5 cursor-pointer">
+            <button type="button" onclick="openCustomerModal()" class="px-3.5 py-2 rounded-xl btn-zitos-gradient text-xs font-bold shadow-xs hover:shadow-md transition flex items-center gap-1.5 cursor-pointer">
               <span>+ Nuevo Cliente</span>
             </button>
           </div>
@@ -1006,10 +1085,14 @@
                 <!-- Total a Cobrar en USD y Bolívares -->
                 <div class="pt-2 border-t border-[#F0E4D8] flex items-baseline justify-between">
                   <div>
-                    <p class="text-[10px] font-black text-zitos-chocolateTexto uppercase">Total a Cobrar:</p>
-                    <p id="pos-total-bs" class="text-xs font-bold text-zitos-doradoOscuro font-mono">Bs. 0.00</p>
+                    <div class="flex items-center gap-1.5">
+                      <p class="text-[10px] font-black text-zitos-chocolateTexto uppercase">Total a Cobrar (Bs.):</p>
+                      <span id="pos-ticket-rate-label" class="text-[9px] font-bold text-zitos-rosa bg-rose-50 px-1.5 py-0.2 rounded border border-rose-200">BCV Dólar</span>
+                    </div>
+                    <p id="pos-total-bs" class="text-base font-black text-zitos-doradoOscuro font-mono mt-0.5">Bs. 0.00</p>
                   </div>
                   <div class="text-right">
+                    <p class="text-[10px] text-gray-400 font-bold uppercase" id="pos-total-curr-title">Total Divisa ($):</p>
                     <span id="pos-total-usd" class="text-2xl font-black text-zitos-rosa font-mono">$0.00</span>
                   </div>
                 </div>
@@ -1595,78 +1678,142 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- MODAL: RECIBO / TICKET DIGITAL DE CAJA     -->
-  <!-- ========================================== -->
-  <div id="receipt-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white text-zitos-chocolateTexto rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative border-2 border-[#F0E4D8] animate-in fade-in zoom-in-95 duration-200">
-      <div class="text-center space-y-1">
-        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold mb-2">
-          ✓
-        </div>
-        <span class="text-[10px] font-black uppercase tracking-widest text-zitos-rosa">¡Venta Exitosa!</span>
-        <h3 class="font-serif text-lg font-bold text-zitos-chocolateTexto">Ticket de Compra Zitos</h3>
-        <p class="text-[11px] text-gray-500 font-mono" id="receipt-modal-id">Comprobante #POS-0000</p>
-      </div>
-
-      <!-- Recibo estilo papel térmico elegante -->
-      <div class="bg-[#FFFDF9] border border-dashed border-[#DDCBC0] p-4 rounded-2xl space-y-3 font-mono text-xs">
-        <div class="text-center pb-2 border-b border-dashed border-[#DDCBC0]">
-          <p class="font-bold text-sm text-zitos-chocolateTexto font-sans">PASTELERÍA & DULCERÍA ZITOS</p>
-          <p class="text-[10px] text-gray-500 font-sans">Endulzando tus mejores momentos</p>
-          <p class="text-[10px] text-gray-400 mt-1 font-sans" id="receipt-modal-date">Fecha: Hoy, 12:00 PM</p>
-        </div>
-
-        <div class="space-y-1 text-[11px]">
-          <div class="flex justify-between">
-            <span class="text-gray-500">Cliente:</span>
-            <span class="font-bold text-zitos-chocolateTexto" id="receipt-modal-cust">María Pérez</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-gray-500">C.I.:</span>
-            <span class="font-bold text-zitos-chocolateTexto" id="receipt-modal-ci">V-24.819.321</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-gray-500">Pago:</span>
-            <span class="font-bold text-emerald-700" id="receipt-modal-method">Efectivo $</span>
-          </div>
-        </div>
-
-        <div class="py-2 border-y border-dashed border-[#DDCBC0] space-y-1" id="receipt-modal-items">
-          <!-- Items de la venta -->
-        </div>
-
-        <div class="space-y-1 pt-1">
-          <div class="flex justify-between text-xs font-bold text-zitos-chocolateTexto">
-            <span>TOTAL ($ USD):</span>
-            <span id="receipt-modal-total-usd" class="text-sm text-zitos-rosa font-black">$0.00</span>
-          </div>
-          <div class="flex justify-between text-[11px] text-zitos-doradoOscuro font-bold">
-            <span>TOTAL (Bs.):</span>
-            <span id="receipt-modal-total-bs">Bs. 0.00</span>
-          </div>
-        </div>
-
-        <!-- Resumen interno para el dueño -->
-        <div class="bg-[#FFF5F8] p-2 rounded-xl text-[10px] text-zitos-chocolateSuave border border-[#FFD0DE] font-sans">
-          <span class="font-bold text-emerald-700">💼 Registro en Finanzas:</span> Inversión insumos: <span id="receipt-modal-cost" class="font-bold">$0.00</span> | Ganancia limpia: <span id="receipt-modal-profit" class="font-bold text-emerald-700">+$0.00</span>
-        </div>
-      </div>
-
-      <!-- Botones de Acción -->
-      <div class="space-y-2 pt-1">
+  <!-- ========================================================= -->
+  <!-- MODAL: RECIBO / FACTURA TÉRMICA DE VENTA (80mm FISCAL)   -->
+  <!-- ========================================================= -->
+  <div id="receipt-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div id="receipt-modal-container" class="bg-white text-zitos-chocolateTexto rounded-3xl max-w-sm w-full p-4 sm:p-5 space-y-3.5 shadow-2xl relative border border-[#E8DACB] animate-in fade-in zoom-in-95 duration-200 my-auto">
+      
+      <!-- Barra superior del modal (no-print) -->
+      <div class="flex items-center justify-between pb-2 border-b border-[#F0E4D8] no-print">
         <div class="flex items-center gap-2">
-          <button onclick="printReceipt()" class="flex-1 py-2.5 rounded-xl border border-[#DDCBC0] hover:bg-gray-50 text-xs font-bold text-zitos-chocolateTexto transition flex items-center justify-center gap-1.5 cursor-pointer">
-            <span>🖨️ Imprimir</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-bold text-emerald-800">Venta Concretada con Éxito</span>
+        </div>
+        <button onclick="closeReceiptModal()" class="text-gray-400 hover:text-gray-600 font-bold text-sm cursor-pointer p-1">✕</button>
+      </div>
+
+      <!-- PAPEL TÉRMICO DE LA FACTURA (LO QUE SE IMPRIME) -->
+      <div id="thermal-invoice-ticket" class="bg-[#FFFEFC] border border-dashed border-[#D5C2B4] rounded-2xl p-4 space-y-3 text-xs font-mono shadow-xs text-gray-900">
+        
+        <!-- ENCABEZADO ZITOS -->
+        <div class="text-center space-y-1 pb-2 border-b border-dashed border-gray-300">
+          <div class="w-10 h-10 mx-auto rounded-full overflow-hidden border border-[#D5C2B4] shadow-2xs mb-1">
+            <img src="/logo-muffin.jpg" alt="Zitos Logo" class="w-full h-full object-cover">
+          </div>
+          <h3 class="font-bold text-sm tracking-wide text-gray-900 font-sans">PASTELERÍA & DULCERÍA ZITOS</h3>
+          <p class="text-[10px] text-gray-600 font-sans">R.I.F.: J-50392817-2</p>
+          <p class="text-[9px] text-gray-500 font-sans">Repostería Fina & Panadería Artesanal</p>
+          <p class="text-[9px] text-gray-500 font-sans">Calle Comercio, Local Zitos | Tel: +58 414 1234567</p>
+        </div>
+
+        <!-- METADATOS DEL TICKET -->
+        <div class="text-[10px] space-y-0.5 pb-2 border-b border-dashed border-gray-300">
+          <div class="flex justify-between">
+            <span class="text-gray-500">COMPROBANTE:</span>
+            <span class="font-bold font-mono" id="receipt-modal-id">#FAC-0000</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">FECHA Y HORA:</span>
+            <span class="font-bold" id="receipt-modal-date">30/11/2026 - 12:00 PM</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">CAJERO(A):</span>
+            <span class="font-bold">Daniela M. (Caja Mostrador)</span>
+          </div>
+        </div>
+
+        <!-- DATOS DEL CLIENTE -->
+        <div class="text-[10px] space-y-0.5 pb-2 border-b border-dashed border-gray-300">
+          <div class="flex justify-between">
+            <span class="text-gray-500">CLIENTE:</span>
+            <span class="font-bold truncate max-w-[170px]" id="receipt-modal-cust">Cliente Mostrador</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">CÉDULA / RIF:</span>
+            <span class="font-bold" id="receipt-modal-ci">V-00000000</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">TELÉFONO:</span>
+            <span class="font-bold" id="receipt-modal-phone">N/A</span>
+          </div>
+        </div>
+
+        <!-- DETALLE DE PRODUCTOS -->
+        <div class="space-y-1.5 py-1 border-b border-dashed border-gray-300 text-[10px]">
+          <div class="flex justify-between font-bold text-gray-500 border-b border-gray-200 pb-0.5 text-[9px] uppercase">
+            <span>Cant / Descripción</span>
+            <span>Total</span>
+          </div>
+          <div id="receipt-modal-items" class="space-y-1.5">
+            <!-- Items generados dinámicamente -->
+          </div>
+        </div>
+
+        <!-- TOTALES Y CONVERSIÓN CON TASA BCV / EUR -->
+        <div class="space-y-1 pt-1 text-[11px]">
+          <div class="flex justify-between font-bold">
+            <span class="text-gray-600" id="receipt-modal-curr-label">TOTAL EN DIVISAS:</span>
+            <span id="receipt-modal-total-usd" class="font-black text-sm text-gray-900 font-mono">$0.00</span>
+          </div>
+          
+          <div class="flex justify-between text-[10px] bg-gray-50 p-1.5 rounded-lg border border-gray-200">
+            <span class="text-gray-500" id="receipt-modal-rate-label">Tasa Oficial Aplicada:</span>
+            <span id="receipt-modal-rate-val" class="font-bold text-gray-800 font-mono">Bs. 928.55</span>
+          </div>
+
+          <div class="flex justify-between font-black text-xs pt-1 border-t border-dashed border-gray-300 text-gray-900">
+            <span>TOTAL EN BOLÍVARES:</span>
+            <span id="receipt-modal-total-bs" class="text-sm font-mono text-emerald-800">Bs. 0.00</span>
+          </div>
+
+          <div class="flex justify-between text-[10px] pt-0.5">
+            <span class="text-gray-500">MÉTODO DE PAGO:</span>
+            <span class="font-bold text-gray-800" id="receipt-modal-method">Efectivo $</span>
+          </div>
+        </div>
+
+        <!-- PIE DE FACTURA -->
+        <div class="text-center pt-2 border-t border-dashed border-gray-300 space-y-0.5 text-[9px] text-gray-500 font-sans">
+          <p class="font-bold text-gray-700">¡GRACIAS POR TU COMPRA!</p>
+          <p>Endulzando tus mejores momentos 🎂🧁</p>
+          <p class="text-[8px] text-gray-400">Síguenos en Instagram: @zitosgourmet</p>
+        </div>
+
+        <!-- RESUMEN INTERNO CONFIDENCIAL PARA EL DUEÑO (NO SALE EN LA IMPRESIÓN) -->
+        <div class="bg-[#FFF5F8] p-2 rounded-xl text-[10px] text-zitos-chocolateSuave border border-[#FFD0DE] font-sans no-print mt-2">
+          <p class="font-bold text-emerald-800 text-[10px] flex items-center gap-1">
+            <span>💼 Registro Contable (Finanzas):</span>
+          </p>
+          <div class="flex justify-between text-[10px] mt-0.5">
+            <span>Inversión en Insumos: <strong id="receipt-modal-cost" class="text-rose-600 font-mono">$0.00</strong></span>
+            <span>Ganancia Neta: <strong id="receipt-modal-profit" class="text-emerald-700 font-mono">+$0.00</strong></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTONES DE ACCIÓN (NO-PRINT) -->
+      <div class="space-y-2 pt-1 no-print">
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="printReceipt()" class="py-2.5 px-3 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+            <span>🖨️ Imprimir Ticket</span>
           </button>
-          <button onclick="shareReceiptWhatsApp()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+          <button type="button" onclick="shareReceiptWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
             <span>📲 WhatsApp</span>
           </button>
         </div>
-        <button onclick="closeReceiptModal()" class="w-full py-2.5 rounded-xl btn-zitos-gradient text-xs font-bold shadow-md transition cursor-pointer">
-          ✨ Nueva Venta en Caja
-        </button>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="copyReceiptText()" id="btn-copy-receipt" class="flex-1 py-2 rounded-xl border border-[#DDCBC0] hover:bg-gray-50 text-xs font-semibold text-zitos-chocolateTexto transition flex items-center justify-center gap-1 cursor-pointer">
+            <span>📋 Copiar Texto</span>
+          </button>
+          <button type="button" onclick="closeReceiptModal()" class="flex-1 py-2 rounded-xl btn-zitos-gradient text-xs font-bold shadow-xs transition cursor-pointer">
+            <span>✨ Nueva Venta</span>
+          </button>
+        </div>
       </div>
+
     </div>
   </div>
 
@@ -1779,7 +1926,24 @@
     let expenses = JSON.parse(localStorage.getItem('zitos_expenses')) || DEFAULT_EXPENSES;
     let employees = JSON.parse(localStorage.getItem('zitos_employees')) || DEFAULT_EMPLOYEES;
     let customers = JSON.parse(localStorage.getItem('zitos_customers')) || DEFAULT_CUSTOMERS;
-    let currentExchangeRate = parseFloat(localStorage.getItem('zitos_tasa_bcv')) || 48.50;
+    
+    // Sistema Multi-Tasa Oficial BCV (Dólar y Euro) con Auto-Actualización
+    let rates = {
+      selectedCurrency: localStorage.getItem('zitos_selected_currency') || 'USD', // 'USD' o 'EUR'
+      usd: parseFloat(localStorage.getItem('zitos_tasa_usd')) || 928.55,
+      eur: parseFloat(localStorage.getItem('zitos_tasa_eur')) || 1016.30,
+      lastUpdate: localStorage.getItem('zitos_tasa_last_update') || 'Automático'
+    };
+
+    function getActiveRate() {
+      return rates.selectedCurrency === 'EUR' ? rates.eur : rates.usd;
+    }
+    function getActiveCurrencySymbol() {
+      return rates.selectedCurrency === 'EUR' ? '€' : '$';
+    }
+    function getActiveCurrencyLabel() {
+      return rates.selectedCurrency === 'EUR' ? 'EUR (€)' : 'USD ($)';
+    }
 
     let cartPos = [];
     let selectedPosCustomer = null;
@@ -1791,7 +1955,10 @@
       localStorage.setItem('zitos_expenses', JSON.stringify(expenses));
       localStorage.setItem('zitos_employees', JSON.stringify(employees));
       localStorage.setItem('zitos_customers', JSON.stringify(customers));
-      localStorage.setItem('zitos_tasa_bcv', currentExchangeRate.toString());
+      localStorage.setItem('zitos_tasa_usd', rates.usd.toString());
+      localStorage.setItem('zitos_tasa_eur', rates.eur.toString());
+      localStorage.setItem('zitos_selected_currency', rates.selectedCurrency);
+      localStorage.setItem('zitos_tasa_last_update', rates.lastUpdate);
     }
 
     // Navegación entre pestañas principales del Admin
@@ -2572,22 +2739,126 @@
     }
 
     // ==========================================
-    // LÓGICA DE CAJA (PUNTO DE VENTA / POS)
+    // LÓGICA DE CAJA (PUNTO DE VENTA / POS) & TASAS
     // ==========================================
-    function editTasaBcv() {
-      const newTasa = prompt('Ingresa la nueva Tasa Oficial BCV (Bs. por cada $1 USD):', currentExchangeRate.toFixed(2));
-      if (newTasa && !isNaN(parseFloat(newTasa)) && parseFloat(newTasa) > 0) {
-        currentExchangeRate = parseFloat(newTasa);
-        saveState();
-        updatePosTasaDisplay();
-        renderPosCart();
-        renderPosProductsGrid();
+    function selectCurrencyRate(currency) {
+      rates.selectedCurrency = currency;
+      saveState();
+      updateRatesUI();
+      renderPosProductsGrid();
+      renderPosCart();
+    }
+
+    async function fetchLiveBcvRates(isManual = false) {
+      const icon = document.getElementById('icon-refresh-rates');
+      if (icon) icon.classList.add('animate-spin');
+
+      try {
+        const [resUsd, resEur] = await Promise.all([
+          fetch('https://ve.dolarapi.com/v1/dolares/oficial').catch(() => null),
+          fetch('https://ve.dolarapi.com/v1/euros/oficial').catch(() => null)
+        ]);
+
+        let updated = false;
+
+        if (resUsd && resUsd.ok) {
+          const dataUsd = await resUsd.json();
+          if (dataUsd && dataUsd.promedio) {
+            rates.usd = parseFloat(dataUsd.promedio);
+            updated = true;
+          }
+        }
+
+        if (resEur && resEur.ok) {
+          const dataEur = await resEur.json();
+          if (dataEur && dataEur.promedio) {
+            rates.eur = parseFloat(dataEur.promedio);
+            updated = true;
+          }
+        }
+
+        if (updated) {
+          const now = new Date();
+          rates.lastUpdate = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          saveState();
+          updateRatesUI();
+          renderPosProductsGrid();
+          renderPosCart();
+          if (isManual) {
+            alert(`🟢 ¡Tasas Oficiales BCV Actualizadas en Vivo!\n\n• BCV Dólar ($): Bs. ${rates.usd.toFixed(2)}\n• BCV Euro (€): Bs. ${rates.eur.toFixed(2)}\n\nMoneda activa seleccionada: ${getActiveCurrencyLabel()}`);
+          }
+        } else if (isManual) {
+          alert(`⚠️ No se pudo consultar la API en vivo en este momento. Se mantienen las tasas guardadas:\n• Dólar: Bs. ${rates.usd.toFixed(2)}\n• Euro: Bs. ${rates.eur.toFixed(2)}`);
+        }
+      } catch (err) {
+        console.warn('Error al auto-actualizar tasas:', err);
+        if (isManual) {
+          alert(`⚠️ No hubo respuesta de internet. Tasas actuales:\n• Dólar: Bs. ${rates.usd.toFixed(2)}\n• Euro: Bs. ${rates.eur.toFixed(2)}`);
+        }
+      } finally {
+        if (icon) icon.classList.remove('animate-spin');
       }
     }
 
-    function updatePosTasaDisplay() {
-      const el = document.getElementById('pos-display-tasa');
-      if (el) el.textContent = `Bs. ${currentExchangeRate.toFixed(2)} / $`;
+    function editCurrentTasaManual() {
+      const isEur = rates.selectedCurrency === 'EUR';
+      const currName = isEur ? 'Euro (€)' : 'Dólar ($)';
+      const currentVal = isEur ? rates.eur : rates.usd;
+
+      const newVal = prompt(`Modificar manualmente la Tasa Oficial para ${currName} (Bs.):`, currentVal.toFixed(2));
+      if (newVal && !isNaN(parseFloat(newVal)) && parseFloat(newVal) > 0) {
+        if (isEur) {
+          rates.eur = parseFloat(newVal);
+        } else {
+          rates.usd = parseFloat(newVal);
+        }
+        rates.lastUpdate = 'Manual (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ')';
+        saveState();
+        updateRatesUI();
+        renderPosProductsGrid();
+        renderPosCart();
+      }
+    }
+
+    function updateRatesUI() {
+      const elUsd = document.getElementById('pos-display-tasa-usd');
+      const elEur = document.getElementById('pos-display-tasa-eur');
+      const btnUsd = document.getElementById('btn-rate-usd');
+      const btnEur = document.getElementById('btn-rate-eur');
+      const badgeUsd = document.getElementById('rate-usd-badge');
+      const badgeEur = document.getElementById('rate-eur-badge');
+
+      if (elUsd) elUsd.textContent = `Bs. ${rates.usd.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (elEur) elEur.textContent = `Bs. ${rates.eur.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      if (rates.selectedCurrency === 'USD') {
+        if (btnUsd) {
+          btnUsd.className = "rate-toggle-btn active flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border-2 transition-all cursor-pointer shadow-xs bg-[#FFF0F5] border-zitos-rosa text-zitos-chocolateTexto scale-[1.02]";
+        }
+        if (btnEur) {
+          btnEur.className = "rate-toggle-btn flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border-2 transition-all cursor-pointer shadow-2xs bg-white border-[#E8DACB] hover:border-zitos-dorado text-zitos-chocolateTexto opacity-85 hover:opacity-100";
+        }
+        if (badgeUsd) badgeUsd.classList.remove('hidden');
+        if (badgeEur) badgeEur.classList.add('hidden');
+      } else {
+        if (btnEur) {
+          btnEur.className = "rate-toggle-btn active flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border-2 transition-all cursor-pointer shadow-xs bg-[#FFF8E7] border-zitos-dorado text-zitos-chocolateTexto scale-[1.02]";
+        }
+        if (btnUsd) {
+          btnUsd.className = "rate-toggle-btn flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border-2 transition-all cursor-pointer shadow-2xs bg-white border-[#E8DACB] hover:border-zitos-rosa text-zitos-chocolateTexto opacity-85 hover:opacity-100";
+        }
+        if (badgeEur) badgeEur.classList.remove('hidden');
+        if (badgeUsd) badgeUsd.classList.add('hidden');
+      }
+
+      const rateLabelEl = document.getElementById('pos-ticket-rate-label');
+      if (rateLabelEl) {
+        rateLabelEl.textContent = rates.selectedCurrency === 'EUR' ? 'Tasa BCV Euro' : 'Tasa BCV Dólar';
+      }
+      const currTitleEl = document.getElementById('pos-total-curr-title');
+      if (currTitleEl) {
+        currTitleEl.textContent = `Total en ${getActiveCurrencyLabel()}:`;
+      }
     }
 
     function filterPosCategory(cat, btn) {
@@ -2607,6 +2878,8 @@
       if (!grid) return;
       
       const searchVal = (document.getElementById('pos-search-product')?.value || '').toLowerCase().trim();
+      const activeRate = getActiveRate();
+      const currSymbol = getActiveCurrencySymbol();
       
       const filtered = products.filter(p => {
         const matchesCat = posCategoryFilter === 'all' || p.category.toLowerCase().includes(posCategoryFilter.toLowerCase());
@@ -2626,7 +2899,7 @@
 
       grid.innerHTML = filtered.map(p => {
         const isOutOfStock = p.stock <= 0;
-        const priceBs = (p.price * currentExchangeRate).toFixed(2);
+        const priceBs = (p.price * activeRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         return `
           <div onclick="${isOutOfStock ? '' : `addToCartPos('${p.id}')`}" 
                class="bg-white rounded-2xl border border-[#E8DACB] p-2.5 sm:p-3 flex flex-col justify-between transition-all duration-200 ${isOutOfStock ? 'opacity-60 cursor-not-allowed' : 'hover:shadow-md hover:border-zitos-rosa cursor-pointer group'} relative">
@@ -2645,7 +2918,7 @@
               <div class="flex items-baseline justify-between">
                 <div>
                   <span class="text-sm font-black text-zitos-rosa font-mono">$${p.price.toFixed(2)}</span>
-                  <p class="text-[10px] text-gray-400 font-mono">Bs. ${priceBs}</p>
+                  <p class="text-[10px] text-gray-500 font-mono font-bold">Bs. ${priceBs}</p>
                 </div>
                 ${!isOutOfStock ? `
                   <button class="w-7 h-7 rounded-xl bg-[#FFF0F5] group-hover:bg-zitos-rosa text-zitos-rosa group-hover:text-white font-bold flex items-center justify-center transition border border-[#FFD0DE] shadow-2xs">
@@ -2729,6 +3002,10 @@
 
       if (!container) return;
 
+      const activeRate = getActiveRate();
+      const currSymbol = getActiveCurrencySymbol();
+      const currLabel = getActiveCurrencyLabel();
+
       const totalItems = cartPos.reduce((sum, i) => sum + i.quantity, 0);
       if (badgeCount) badgeCount.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
 
@@ -2782,13 +3059,13 @@
 
       const netProfit = subtotal - totalCost;
       const marginPercent = subtotal > 0 ? ((netProfit / subtotal) * 100).toFixed(0) : 0;
-      const totalBs = (subtotal * currentExchangeRate).toFixed(2);
+      const totalBsFormatted = (subtotal * activeRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
       if (costEl) costEl.textContent = `$${totalCost.toFixed(2)}`;
       if (profitEl) profitEl.textContent = `+$${netProfit.toFixed(2)} (${marginPercent}%)`;
       if (totalUsdEl) totalUsdEl.textContent = `$${subtotal.toFixed(2)}`;
-      if (totalBsEl) totalBsEl.textContent = `Bs. ${totalBs}`;
+      if (totalBsEl) totalBsEl.textContent = `Bs. ${totalBsFormatted}`;
       if (checkoutBtnAmount) checkoutBtnAmount.textContent = `$${subtotal.toFixed(2)}`;
     }
 
@@ -2893,6 +3170,8 @@
       };
 
       const paymentMethod = document.querySelector('input[name="pos_payment_method"]:checked')?.value || '💵 Efectivo $';
+      const activeRate = getActiveRate();
+      const activeCurrency = rates.selectedCurrency; // 'USD' o 'EUR'
 
       let totalSale = 0;
       let totalCost = 0;
@@ -2928,6 +3207,7 @@
 
       const netProfit = totalSale - totalCost;
       const marginPercent = totalSale > 0 ? ((netProfit / totalSale) * 100).toFixed(1) : 0;
+      const totalBs = totalSale * activeRate;
 
       // 1. Deducir stock del inventario
       for (const item of cartPos) {
@@ -2941,7 +3221,7 @@
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       const dateStr = `Hoy, ${timeStr}`;
-      const saleId = `POS-${Math.floor(1000 + Math.random() * 9000)}`;
+      const saleId = `FAC-${Math.floor(1000 + Math.random() * 9000)}`;
 
       const saleRecord = {
         id: saleId,
@@ -2951,6 +3231,9 @@
         items: itemsSummary,
         itemsDetails: itemsDetails,
         total: totalSale,
+        currency: activeCurrency,
+        rateApplied: activeRate,
+        totalBs: totalBs,
         cost: totalCost,
         profit: netProfit,
         marginPercent: marginPercent,
@@ -2959,7 +3242,7 @@
         paymentMethod: paymentMethod,
         date: dateStr,
         timestamp: now.getTime(),
-        notes: `Cobrado en ${paymentMethod}. Costo insumos: $${totalCost.toFixed(2)} | Ganancia neta: $${netProfit.toFixed(2)} (${marginPercent}%)`
+        notes: `Cobrado en ${paymentMethod} a Tasa ${activeCurrency} (Bs. ${activeRate.toFixed(2)}). Inversión: $${totalCost.toFixed(2)} | Ganancia: $${netProfit.toFixed(2)} (${marginPercent}%)`
       };
 
       orders.unshift(saleRecord);
@@ -2984,7 +3267,7 @@
       renderAdminOrders();
       renderPosProductsGrid();
 
-      // 6. Mostrar Recibo Digital
+      // 6. Mostrar Factura / Ticket Térmico Rediseñado
       lastCompletedSale = saleRecord;
       showReceiptModal(saleRecord);
 
@@ -2996,27 +3279,38 @@
       const modal = document.getElementById('receipt-modal');
       if (!modal) return;
 
-      document.getElementById('receipt-modal-id').textContent = `Comprobante #${sale.id}`;
-      document.getElementById('receipt-modal-date').textContent = `Fecha: ${sale.date}`;
+      document.getElementById('receipt-modal-id').textContent = `#${sale.id}`;
+      document.getElementById('receipt-modal-date').textContent = sale.date;
       document.getElementById('receipt-modal-cust').textContent = sale.customer;
       document.getElementById('receipt-modal-ci').textContent = sale.customerCi || 'N/A';
+      document.getElementById('receipt-modal-phone').textContent = sale.phone || 'N/A';
       document.getElementById('receipt-modal-method').textContent = sale.paymentMethod;
 
       const itemsContainer = document.getElementById('receipt-modal-items');
       if (itemsContainer && sale.itemsDetails) {
         itemsContainer.innerHTML = sale.itemsDetails.map(it => `
-          <div class="flex justify-between">
-            <span>${it.quantity}x ${it.name}</span>
-            <span class="font-bold text-zitos-chocolateTexto">$${it.subtotal.toFixed(2)}</span>
+          <div class="flex justify-between items-center text-[10px]">
+            <div class="truncate pr-2">
+              <span class="font-bold">${it.quantity}x</span>
+              <span>${it.name}</span>
+              <span class="text-gray-400 font-sans">($${it.price.toFixed(2)} c/u)</span>
+            </div>
+            <span class="font-bold font-mono shrink-0">$${it.subtotal.toFixed(2)}</span>
           </div>
         `).join('');
       }
 
-      const totalBs = (sale.total * currentExchangeRate).toFixed(2);
-      document.getElementById('receipt-modal-total-usd').textContent = `$${sale.total.toFixed(2)}`;
-      document.getElementById('receipt-modal-total-bs').textContent = `Bs. ${totalBs}`;
+      const curr = sale.currency || rates.selectedCurrency;
+      const rateVal = sale.rateApplied || getActiveRate();
+      const totalBsVal = sale.totalBs || (sale.total * rateVal);
+
+      document.getElementById('receipt-modal-curr-label').textContent = `TOTAL EN DIVISAS (${curr}):`;
+      document.getElementById('receipt-modal-total-usd').textContent = `$${sale.total.toFixed(2)} USD`;
+      document.getElementById('receipt-modal-rate-label').textContent = `Tasa Oficial ${curr === 'EUR' ? 'BCV Euro (€)' : 'BCV Dólar ($)'}:`;
+      document.getElementById('receipt-modal-rate-val').textContent = `Bs. ${rateVal.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('receipt-modal-total-bs').textContent = `Bs. ${totalBsVal.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('receipt-modal-cost').textContent = `$${sale.cost.toFixed(2)}`;
-      document.getElementById('receipt-modal-profit').textContent = `+$${sale.profit.toFixed(2)}`;
+      document.getElementById('receipt-modal-profit').textContent = `+$${sale.profit.toFixed(2)} (${sale.marginPercent}%)`;
 
       modal.classList.remove('hidden');
     }
@@ -3032,13 +3326,51 @@
 
     function shareReceiptWhatsApp() {
       if (!lastCompletedSale) return;
-      const totalBs = (lastCompletedSale.total * currentExchangeRate).toFixed(2);
-      const itemsText = lastCompletedSale.items.join('%0A- ');
-      const msg = `🧾 *PASTELERÍA Y DULCERÍA ZITOS*%0A*Comprobante de Pago ${lastCompletedSale.id}*%0A%0A*Cliente:* ${lastCompletedSale.customer}%0A*Cédula:* ${lastCompletedSale.customerCi}%0A*Fecha:* ${lastCompletedSale.date}%0A*Método:* ${lastCompletedSale.paymentMethod}%0A%0A*Productos:*%0A- ${itemsText}%0A%0A*Total Pagado:* $${lastCompletedSale.total.toFixed(2)} USD (Bs. ${totalBs})%0A%0A¡Gracias por preferir a Zitos! 🎂🧁`;
+      const curr = lastCompletedSale.currency || 'USD';
+      const rateLabel = curr === 'EUR' ? 'Tasa Oficial BCV Euro' : 'Tasa Oficial BCV Dólar';
+      const itemsText = lastCompletedSale.items.join('%0A• ');
+      const totalBsFormatted = (lastCompletedSale.totalBs || (lastCompletedSale.total * lastCompletedSale.rateApplied)).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const rateFormatted = (lastCompletedSale.rateApplied || getActiveRate()).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const msg = `🧾 *PASTELERÍA & DULCERÍA ZITOS*%0A*COMPROBANTE DE COMPRA #${lastCompletedSale.id}*%0A%0A*Cliente:* ${lastCompletedSale.customer}%0A*Cédula / RIF:* ${lastCompletedSale.customerCi}%0A*Fecha:* ${lastCompletedSale.date}%0A*Cajero(a):* Daniela M. (Caja Mostrador)%0A%0A*DETALLE DE PRODUCTOS:*%0A• ${itemsText}%0A%0A*Total en Divisas:* $${lastCompletedSale.total.toFixed(2)} USD%0A*${rateLabel}:* Bs. ${rateFormatted}%0A*TOTAL EN BOLÍVARES:* Bs. ${totalBsFormatted}%0A*Forma de Pago:* ${lastCompletedSale.paymentMethod}%0A*Estado:* PAGADO & DESPACHADO ✓%0A%0A¡Muchas gracias por su compra! Endulzando tus mejores momentos 🎂🧁`;
       
       const phoneDigits = (lastCompletedSale.phone || '').replace(/[^0-9]/g, '');
       const waUrl = phoneDigits.length >= 10 ? `https://wa.me/${phoneDigits}?text=${msg}` : `https://wa.me/?text=${msg}`;
       window.open(waUrl, '_blank');
+    }
+
+    function copyReceiptText() {
+      if (!lastCompletedSale) return;
+      const curr = lastCompletedSale.currency || 'USD';
+      const rateLabel = curr === 'EUR' ? 'Tasa BCV Euro' : 'Tasa BCV Dólar';
+      const itemsText = lastCompletedSale.items.join('\n• ');
+      const totalBsFormatted = (lastCompletedSale.totalBs || (lastCompletedSale.total * lastCompletedSale.rateApplied)).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const rateFormatted = (lastCompletedSale.rateApplied || getActiveRate()).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const text = `🧾 PASTELERÍA & DULCERÍA ZITOS
+R.I.F.: J-50392817-2
+Comprobante: #${lastCompletedSale.id}
+Fecha: ${lastCompletedSale.date}
+Cliente: ${lastCompletedSale.customer} (C.I.: ${lastCompletedSale.customerCi})
+
+PRODUCTOS:
+• ${itemsText}
+
+Total en Divisas: $${lastCompletedSale.total.toFixed(2)} USD
+${rateLabel}: Bs. ${rateFormatted}
+TOTAL EN BOLÍVARES: Bs. ${totalBsFormatted}
+Método: ${lastCompletedSale.paymentMethod}
+Estado: Pagado & Despachado ✓
+¡Gracias por tu compra en Zitos! 🎂🧁`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btn-copy-receipt');
+        if (btn) {
+          const oldHtml = btn.innerHTML;
+          btn.innerHTML = '<span>✓ ¡Copiado!</span>';
+          setTimeout(() => btn.innerHTML = oldHtml, 2000);
+        }
+      });
     }
 
     // ==========================================
@@ -3268,10 +3600,16 @@
       renderAdminOrders();
       renderEmployeesTable();
       renderExpensesTable();
+      updateRatesUI();
       renderPosProductsGrid();
       renderPosCart();
       renderCustomersTable();
-      updatePosTasaDisplay();
+      
+      // Auto-actualizar tasas oficiales en vivo con la API venezolana
+      fetchLiveBcvRates(false);
+      if (!window.__ratesInterval) {
+        window.__ratesInterval = setInterval(() => fetchLiveBcvRates(false), 10 * 60 * 1000);
+      }
     }
 
     // Inicialización al cargar la página
