@@ -453,256 +453,356 @@
       <!-- ========================================== -->
       <!-- SECCIÓN 1: FINANZAS & BALANCE              -->
       <!-- ========================================== -->
-      <section id="admin-sec-finanzas" class="space-y-6">
+            <section id="admin-sec-finanzas" class="space-y-6">
         
-        <!-- 4 TARJETAS KPI EN COLOR CLARO PASTEL CON NÚMEROS VIVOS -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          
-          <!-- Card 1: Ventas Hoy (Pastel Fresa con Número Rosa Zitos) -->
-          <div class="kpi-pastel-card bg-gradient-to-br from-[#FFF0F5] to-white p-5 rounded-2xl border border-[#FFD0DE] border-t-4 border-t-zitos-rosa shadow-[0_4px_20px_rgba(255,92,147,0.08)]">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs text-zitos-chocolateSuave font-bold uppercase tracking-wider">Ventas de Hoy</p>
-                <!-- NÚMERO VIVO ROSA ZITOS -->
-                <h3 id="stat-sales-today" class="text-3xl font-black text-zitos-rosa mt-1.5 drop-shadow-xs">$182.00</h3>
-                <p class="text-[11px] text-zitos-rosa font-bold mt-1 flex items-center gap-1">
-                  <span>↑ 14.8%</span>
-                  <span class="text-gray-500 font-normal">vs ayer (18 pedidos)</span>
-                </p>
-              </div>
-              <div class="w-13 h-13 rounded-2xl bg-white text-zitos-rosa border border-[#FFD0DE] shadow-xs flex items-center justify-center text-2xl">
-                💵
-              </div>
+        <!-- HEADER FINANZAS: CONTROL DE FLUJO Y CONCILIACIÓN CON BOTONES + INGRESO Y - GASTO -->
+        <div class="bg-[#18110D] text-white p-5 sm:p-6 rounded-3xl border border-[#3E2517] shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Finanzas</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-900/60 text-emerald-300 border border-emerald-600/40">Conciliado 🟢</span>
             </div>
-            <!-- Microbarra decorativa pastel -->
-            <div class="w-full bg-[#FFE3EC] h-1.5 rounded-full mt-3 overflow-hidden">
-              <div class="bg-gradient-to-r from-zitos-rosa to-zitos-dorado h-1.5 rounded-full" style="width: 78%"></div>
-            </div>
+            <p class="text-xs text-gray-400 mt-1 font-sans">Control de flujo y conciliación.</p>
           </div>
 
-          <!-- Card 2: Ingresos del Mes (Pastel Vainilla con Número Dorado Caramelo) -->
-          <div class="kpi-pastel-card bg-gradient-to-br from-[#FFF8E7] to-white p-5 rounded-2xl border border-[#FCE6B3] border-t-4 border-t-zitos-dorado shadow-[0_4px_20px_rgba(229,169,60,0.08)]">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs text-zitos-chocolateSuave font-bold uppercase tracking-wider">Ingresos del Mes</p>
-                <!-- NÚMERO VIVO DORADO CARAMELO -->
-                <h3 id="stat-monthly-sales" class="text-3xl font-black text-zitos-doradoOscuro mt-1.5 drop-shadow-xs">$12,450.00</h3>
-                <p class="text-[11px] text-zitos-doradoOscuro font-bold mt-1 flex items-center gap-1">
-                  <span>↑ 22.3%</span>
-                  <span class="text-gray-500 font-normal">meta alcanzada</span>
-                </p>
-              </div>
-              <div class="w-13 h-13 rounded-2xl bg-white text-zitos-dorado border border-[#FCE6B3] shadow-xs flex items-center justify-center text-2xl">
-                📈
-              </div>
-            </div>
-            <div class="w-full bg-[#FFEFC7] h-1.5 rounded-full mt-3 overflow-hidden">
-              <div class="bg-gradient-to-r from-zitos-dorado to-amber-400 h-1.5 rounded-full" style="width: 85%"></div>
-            </div>
-          </div>
-
-          <!-- Card 3: Gastos Registrados (Pastel Coral con Número Rojo Rubí) -->
-          <div class="kpi-pastel-card bg-gradient-to-br from-[#FFF0F0] to-white p-5 rounded-2xl border border-[#FFD5D5] border-t-4 border-t-rose-500 shadow-[0_4px_20px_rgba(244,63,94,0.06)]">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs text-zitos-chocolateSuave font-bold uppercase tracking-wider">Gastos Registrados</p>
-                <!-- NÚMERO VIVO ROJO/ROSE -->
-                <h3 id="stat-total-expenses" class="text-3xl font-black text-rose-600 mt-1.5 drop-shadow-xs">$173.50</h3>
-                <p class="text-[11px] text-gray-500 font-medium mt-1">Insumos, empaques y gas</p>
-              </div>
-              <div class="w-13 h-13 rounded-2xl bg-white text-rose-500 border border-[#FFD5D5] shadow-xs flex items-center justify-center text-2xl">
-                🧾
-              </div>
-            </div>
-            <div class="w-full bg-[#FFE2E2] h-1.5 rounded-full mt-3 overflow-hidden">
-              <div class="bg-gradient-to-r from-rose-500 to-red-400 h-1.5 rounded-full" style="width: 32%"></div>
-            </div>
-          </div>
-
-          <!-- Card 4: Utilidad Neta (Pastel Menta con Número Verde Esmeralda) -->
-          <div class="kpi-pastel-card bg-gradient-to-br from-[#EBFBF3] to-white p-5 rounded-2xl border border-[#B7F0D0] border-t-4 border-t-emerald-500 shadow-[0_4px_20px_rgba(16,185,129,0.06)]">
-            <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs text-zitos-chocolateSuave font-bold uppercase tracking-wider">Utilidad Neta</p>
-                <!-- NÚMERO VIVO ESMERALDA -->
-                <h3 id="stat-net-profit" class="text-3xl font-black text-emerald-600 mt-1.5 drop-shadow-xs">$8,270.00</h3>
-                <p class="text-[11px] text-emerald-700 font-bold mt-1">Margen Promedio: 66.4%</p>
-              </div>
-              <div class="w-13 h-13 rounded-2xl bg-white text-emerald-600 border border-[#B7F0D0] shadow-xs flex items-center justify-center text-2xl">
-                🍰
-              </div>
-            </div>
-            <div class="w-full bg-[#D1F7E2] h-1.5 rounded-full mt-3 overflow-hidden">
-              <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-1.5 rounded-full" style="width: 66%"></div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- CUADRO DE RESUMEN EJECUTIVO: INVERSIÓN VS GANANCIA (CAJA & PEDIDOS) -->
-        <div class="pastel-card p-4 sm:p-5 rounded-3xl border border-[#FCE6B3] bg-gradient-to-r from-[#FFFDF9] via-[#FFF9F0] to-[#FFF5F8] shadow-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F0E4D8]">
-            <div>
-              <h4 class="font-bold text-sm text-zitos-chocolateTexto flex items-center gap-2">
-                <span>⚖️ Balance de Inversión vs Ganancia (Caja & Pedidos)</span>
-              </h4>
-              <p class="text-xs text-zitos-chocolateSuave">Cálculo en vivo de insumos invertidos vs ganancia limpia de las ventas realizadas</p>
-            </div>
-            <span class="px-3 py-1 rounded-xl bg-white border border-[#E8DACB] text-xs font-bold text-zitos-chocolateTexto shadow-2xs">
-              Sincronizado con Caja en Vivo 🟢
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
-            <div class="p-3 bg-white rounded-2xl border border-[#E8DACB] flex items-center justify-between">
-              <div>
-                <p class="text-[11px] font-bold text-zitos-chocolateSuave uppercase">Total Ventas Facturadas</p>
-                <h4 id="fin-breakdown-sales" class="text-xl font-black text-zitos-rosa mt-0.5 font-mono">$182.00</h4>
-              </div>
-              <span class="text-2xl">💵</span>
-            </div>
-
-            <div class="p-3 bg-white rounded-2xl border border-[#FFD0DE] flex items-center justify-between">
-              <div>
-                <p class="text-[11px] font-bold text-rose-700 uppercase">Inversión en Insumos (Costo)</p>
-                <h4 id="fin-breakdown-cost" class="text-xl font-black text-rose-600 mt-0.5 font-mono">$69.16</h4>
-              </div>
-              <span class="text-2xl">📦</span>
-            </div>
-
-            <div class="p-3 bg-white rounded-2xl border border-[#B7F0D0] flex items-center justify-between">
-              <div>
-                <p class="text-[11px] font-bold text-emerald-800 uppercase">Ganancia Limpia Operativa</p>
-                <h4 id="fin-breakdown-profit" class="text-xl font-black text-emerald-600 mt-0.5 font-mono">+$112.84</h4>
-              </div>
-              <span class="text-2xl">✨</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Gráfico Semanal + Desglose de Costos en Estilo Claro Pastel -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
-          <!-- Gráfico Rendimiento -->
-          <div class="lg:col-span-8 pastel-card p-5 sm:p-6 rounded-3xl space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-[#F0E4D8]">
-              <div>
-                <h4 class="font-bold text-sm text-zitos-chocolateTexto flex items-center gap-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-zitos-rosa animate-pulse"></span>
-                  Rendimiento Semanal de Ventas vs Costos
-                </h4>
-                <p class="text-xs text-zitos-chocolateSuave mt-0.5">Ingresos diarios en dólares con identidad cromática Zitos</p>
-              </div>
-              <span class="text-xs font-bold px-3 py-1 bg-zitos-doradoPastel text-zitos-doradoOscuro rounded-full border border-zitos-dorado/30">
-                Semana en Curso
-              </span>
-            </div>
-            
-            <div class="h-68 relative">
-              <canvas id="salesChart"></canvas>
-            </div>
-          </div>
-
-          <!-- Desglose Porcentual con Barras de Degradado Pastel -->
-          <div class="lg:col-span-4 pastel-card p-5 sm:p-6 rounded-3xl space-y-5 flex flex-col justify-between">
-            <div>
-              <div class="pb-3 border-b border-[#F0E4D8]">
-                <h4 class="font-bold text-sm text-zitos-chocolateTexto">Estructura Financiera Zitos</h4>
-                <p class="text-xs text-zitos-chocolateSuave">Distribución de cada dólar vendido</p>
-              </div>
-              
-              <div class="space-y-4 pt-4 text-xs">
-                <div>
-                  <div class="flex justify-between font-semibold mb-1.5 text-zitos-chocolateTexto">
-                    <span class="flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-zitos-rosa"></span>
-                      Materia Prima (Harina, Cacao, Frutas)
-                    </span>
-                    <span class="font-bold text-zitos-rosa">24%</span>
-                  </div>
-                  <div class="w-full bg-[#FAF0F3] rounded-full h-2.5 p-0.5 border border-[#FFD0DE]">
-                    <div class="bg-gradient-to-r from-zitos-rosa to-rose-400 h-1.5 rounded-full" style="width: 24%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between font-semibold mb-1.5 text-zitos-chocolateTexto">
-                    <span class="flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-zitos-dorado"></span>
-                      Cajas y Empaques Gourmet
-                    </span>
-                    <span class="font-bold text-zitos-doradoOscuro">8%</span>
-                  </div>
-                  <div class="w-full bg-[#FFF7E6] rounded-full h-2.5 p-0.5 border border-[#FCE6B3]">
-                    <div class="bg-gradient-to-r from-zitos-dorado to-amber-400 h-1.5 rounded-full" style="width: 8%"></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex justify-between font-semibold mb-1.5 text-zitos-chocolateTexto">
-                    <span class="flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-purple-500"></span>
-                      Nómina y Operación de Horno
-                    </span>
-                    <span class="font-bold text-purple-700">16%</span>
-                  </div>
-                  <div class="w-full bg-[#F6EEFA] rounded-full h-2.5 p-0.5 border border-[#E9D5F2]">
-                    <div class="bg-gradient-to-r from-purple-500 to-indigo-400 h-1.5 rounded-full" style="width: 16%"></div>
-                  </div>
-                </div>
-
-                <div class="pt-3 border-t border-[#F0E4D8]">
-                  <div class="flex justify-between font-extrabold text-emerald-700 mb-1.5 text-sm">
-                    <span class="flex items-center gap-1.5">
-                      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                      Utilidad Neta del Negocio
-                    </span>
-                    <span>52%</span>
-                  </div>
-                  <div class="w-full bg-[#EBFBF3] rounded-full h-3 p-0.5 border border-[#B7F0D0]">
-                    <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-2 rounded-full" style="width: 52%"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-3.5 bg-gradient-to-r from-[#FFF0F5] to-[#FFF8E7] rounded-2xl border border-[#FFD0DE] text-zitos-chocolateTexto text-xs space-y-1">
-              <p class="font-bold text-zitos-doradoOscuro flex items-center gap-1.5">
-                <span>💡 Tip Financiero Zitos:</span>
-              </p>
-              <p class="text-zitos-chocolateSuave text-[11px] leading-relaxed">
-                Los pasteles de autor y cajas de macarons tienen un margen superior al 68%. Son los productos que más impulsan tu utilidad neta.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Módulo de Registro de Gastos -->
-        <div class="pastel-card p-5 sm:p-6 rounded-3xl space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F0E4D8]">
-            <div>
-              <h4 class="font-bold text-sm text-zitos-chocolateTexto">Control de Gastos & Salidas de Caja</h4>
-              <p class="text-xs text-zitos-chocolateSuave">Registra compras de materia prima, empaques y servicios</p>
-            </div>
-            <button onclick="openExpenseModal()" class="btn-zitos-gradient px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md transition">
-              <span>+ Registrar Gasto</span>
+          <!-- BOTONES + INGRESO Y - GASTO (EXACTOS A IMAGEN 2) -->
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="openIncomeModal()" class="px-4 py-2.5 rounded-xl bg-[#FAF3E8] hover:bg-white text-[#1E120C] font-black text-xs flex items-center gap-1.5 shadow-md transition cursor-pointer active:scale-95">
+              <span class="text-sm font-black text-emerald-700">+</span>
+              <span>Ingreso</span>
+            </button>
+            <button type="button" onclick="openExpenseModalV2()" class="px-4 py-2.5 rounded-xl bg-[#231710] hover:bg-[#2F1F16] text-[#E0D2C5] border border-[#442B1D] font-black text-xs flex items-center gap-1.5 shadow-md transition cursor-pointer active:scale-95">
+              <span class="text-sm font-black text-rose-400">-</span>
+              <span>Gasto</span>
             </button>
           </div>
+        </div>
 
-          <div class="overflow-x-auto rounded-2xl border border-[#F0E4D8]">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-[#FAF2EB] text-zitos-chocolateTexto uppercase text-[10px] font-bold border-b border-[#F0E4D8]">
-                <tr>
-                  <th class="py-3 px-4">Fecha</th>
-                  <th class="py-3 px-4">Concepto / Proveedor</th>
-                  <th class="py-3 px-4">Categoría</th>
-                  <th class="py-3 px-4 font-mono">Monto ($)</th>
-                  <th class="py-3 px-4 text-right">Acción</th>
-                </tr>
-              </thead>
-              <tbody id="expenses-tbody" class="divide-y divide-[#F0E4D8] bg-white"></tbody>
-            </table>
+        <!-- SUBPESTAÑAS DE NAVEGACIÓN EN FINANZAS -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs border-b border-[#E8DACB]" id="finanzas-subtabs-nav">
+          <button type="button" onclick="switchFinSubtab('balances')" id="fin-tab-balances" class="fin-subtab-btn active px-4 py-2 rounded-xl font-bold bg-[#18110D] text-[#E5A93C] shadow-xs cursor-pointer border border-[#3E2517]">
+            💼 Balances & Billeteras
+          </button>
+          <button type="button" onclick="switchFinSubtab('receivables')" id="fin-tab-receivables" class="fin-subtab-btn px-4 py-2 rounded-xl font-bold bg-white text-zitos-chocolateSuave hover:bg-rose-50 cursor-pointer border border-[#E8DACB] flex items-center gap-1.5">
+            <span>📑 Cuentas por Cobrar</span>
+            <span id="fin-receivables-count-badge" class="px-2 py-0.5 rounded-full text-[10px] bg-amber-100 text-amber-900 font-mono font-black">3</span>
+          </button>
+          <button type="button" onclick="switchFinSubtab('transactions')" id="fin-tab-transactions" class="fin-subtab-btn px-4 py-2 rounded-xl font-bold bg-white text-zitos-chocolateSuave hover:bg-rose-50 cursor-pointer border border-[#E8DACB]">
+            🧾 Historial Transacciones
+          </button>
+          <button type="button" onclick="switchFinSubtab('rentabilidad')" id="fin-tab-rentabilidad" class="fin-subtab-btn px-4 py-2 rounded-xl font-bold bg-white text-zitos-chocolateSuave hover:bg-rose-50 cursor-pointer border border-[#E8DACB]">
+            📊 Rentabilidad & Auditoría
+          </button>
+        </div>
+
+        <!-- KPI CARDS ESTILO IMAGEN 2: SALDO ACTUAL, INGRESOS HOY, EGRESOS HOY -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Card 1: SALDO ACTUAL -->
+          <div class="bg-[#18110D] p-5 sm:p-6 rounded-3xl border border-[#3E2517] text-white shadow-lg space-y-1">
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">SALDO ACTUAL</p>
+            <h3 id="stat-saldo-actual-usd" class="text-3xl sm:text-4xl font-black text-[#F3E7D3] font-mono drop-shadow-sm">$2,203.70</h3>
+            <p class="text-[11px] text-gray-400 pt-1 flex items-center gap-1">
+              <span>Total consolidado disponible en caja y billeteras</span>
+            </p>
+          </div>
+
+          <!-- Card 2: INGRESOS (HOY) -->
+          <div class="bg-[#18110D] p-5 sm:p-6 rounded-3xl border border-[#3E2517] text-white shadow-lg flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">INGRESOS (HOY)</p>
+              <h3 id="stat-ingresos-hoy-usd" class="text-3xl font-black text-white font-mono mt-1">$0.00</h3>
+              <p class="text-[11px] text-emerald-400 font-bold mt-1">Caja Mostrador & Entradas</p>
+            </div>
+            <div class="w-13 h-13 rounded-2xl bg-emerald-950/70 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-2xl shrink-0 shadow-inner">
+              ↑
+            </div>
+          </div>
+
+          <!-- Card 3: EGRESOS (HOY) -->
+          <div class="bg-[#18110D] p-5 sm:p-6 rounded-3xl border border-[#3E2517] text-white shadow-lg flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">EGRESOS (HOY)</p>
+              <h3 id="stat-egresos-hoy-usd" class="text-3xl font-black text-white font-mono mt-1">$0.00</h3>
+              <p class="text-[11px] text-rose-400 font-medium mt-1">Compras, servicios y salidas</p>
+            </div>
+            <div class="w-13 h-13 rounded-2xl bg-rose-950/70 text-rose-400 border border-rose-500/40 flex items-center justify-center text-2xl shrink-0 shadow-inner">
+              ↓
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VISTA SUBTAB 1: BALANCES DE CUENTAS / BILLETERAS -->
+        <!-- ============================================== -->
+        <div id="fin-view-balances" class="space-y-6">
+          <div class="bg-[#18110D] p-5 sm:p-6 rounded-3xl border border-[#3E2517] text-white shadow-xl space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#2C1B12]">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🗃️</span>
+                <div>
+                  <h4 class="font-bold text-sm text-white">Balances de Cuentas / Billeteras</h4>
+                  <p class="text-[11px] text-gray-400">Arqueo en vivo por cuenta bancaria y divisa física</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-zitos-dorado font-bold px-2.5 py-1 rounded-full bg-[#261A12] border border-[#482F20]">
+                Tasas BCV En Vivo 🟢
+              </span>
+            </div>
+
+            <!-- Grid de las 8 cuentas / billeteras exactas a la Imagen 2 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs" id="wallets-grid-container">
+              <!-- Render dinámico desde JavaScript -->
+            </div>
+          </div>
+
+          <!-- Cuadro Resumen Inversión vs Ganancia -->
+          <div class="pastel-card p-4 sm:p-5 rounded-3xl border border-[#FCE6B3] bg-gradient-to-r from-[#FFFDF9] via-[#FFF9F0] to-[#FFF5F8] shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F0E4D8]">
+              <div>
+                <h4 class="font-bold text-sm text-zitos-chocolateTexto flex items-center gap-2">
+                  <span>⚖️ Balance de Inversión vs Ganancia (Caja & Pedidos)</span>
+                </h4>
+                <p class="text-xs text-zitos-chocolateSuave">Cálculo en vivo de insumos invertidos vs ganancia limpia de las ventas realizadas</p>
+              </div>
+              <span class="px-3 py-1 rounded-xl bg-white border border-[#E8DACB] text-xs font-bold text-zitos-chocolateTexto shadow-2xs">
+                Sincronizado con Caja en Vivo 🟢
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+              <div class="p-3 bg-white rounded-2xl border border-[#E8DACB] flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] font-bold text-zitos-chocolateSuave uppercase">Total Ventas Facturadas</p>
+                  <h4 id="fin-breakdown-sales" class="text-xl font-black text-zitos-rosa mt-0.5 font-mono">$182.00</h4>
+                </div>
+                <span class="text-2xl">💵</span>
+              </div>
+
+              <div class="p-3 bg-white rounded-2xl border border-[#FFD0DE] flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] font-bold text-rose-700 uppercase">Inversión en Insumos (Costo)</p>
+                  <h4 id="fin-breakdown-cost" class="text-xl font-black text-rose-600 mt-0.5 font-mono">$69.16</h4>
+                </div>
+                <span class="text-2xl">📦</span>
+              </div>
+
+              <div class="p-3 bg-white rounded-2xl border border-[#B7F0D0] flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] font-bold text-emerald-800 uppercase">Ganancia Limpia Operativa</p>
+                  <h4 id="fin-breakdown-profit" class="text-xl font-black text-emerald-600 mt-0.5 font-mono">+$112.84</h4>
+                </div>
+                <span class="text-2xl">✨</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VISTA SUBTAB 2: CUENTAS POR COBRAR (FIADO)      -->
+        <!-- ============================================== -->
+        <div id="fin-view-receivables" class="hidden space-y-4">
+          <div class="bg-white p-5 sm:p-6 rounded-3xl border border-[#E8DACB] shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#F0E4D8]">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-serif text-lg font-bold text-zitos-chocolateTexto">Directorio de Cuentas por Cobrar (Fiado)</h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                    Control de Créditos ⏳
+                  </span>
+                </div>
+                <p class="text-xs text-zitos-chocolateSuave">Gestiona las ventas a crédito entregadas a clientes de confianza. Cuando paguen, salda la deuda para ingresar el dinero a la cuenta correspondiente.</p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <input type="text" id="receivables-search" oninput="renderReceivablesTable()" placeholder="🔍 Buscar por cliente o cédula..." 
+                       class="text-xs px-3 py-2 rounded-xl border border-[#E8DACB] bg-[#FFFDF9] outline-none text-zitos-chocolateTexto font-medium w-56">
+                <select id="receivables-status-filter" onchange="renderReceivablesTable()" class="text-xs px-3 py-2 rounded-xl border border-[#E8DACB] bg-[#FFFDF9] outline-none text-zitos-chocolateTexto font-bold">
+                  <option value="all">Todas</option>
+                  <option value="pending" selected>Pendientes</option>
+                  <option value="paid">Cobradas</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- KPIs de Cuentas por Cobrar -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-2xl bg-[#FFF8E7] border border-[#FCE6B3] flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] font-bold text-zitos-chocolateSuave uppercase">Total Pendiente por Cobrar ($)</p>
+                  <h4 id="rec-total-usd" class="text-xl font-black text-amber-700 font-mono mt-0.5">$97.00</h4>
+                </div>
+                <span class="text-2xl">⏳</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[#FFF8E7] border border-[#FCE6B3] flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] font-bold text-zitos-chocolateSuave uppercase">Total Pendiente en Bolívares</p>
+                  <h4 id="rec-total-bs" class="text-xl font-black text-amber-900 font-mono mt-0.5">Bs. 98.635,42</h4>
+                </div>
+                <span class="text-2xl">🇻🇪</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-[#E8DACB] flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] font-bold text-gray-500 uppercase">Clientes con Saldo Pendiente</p>
+                  <h4 id="rec-total-customers" class="text-xl font-black text-zitos-chocolateTexto font-mono mt-0.5">3 Clientes</h4>
+                </div>
+                <span class="text-2xl">👥</span>
+              </div>
+            </div>
+
+            <!-- Tabla de Cuentas por Cobrar -->
+            <div class="overflow-x-auto rounded-2xl border border-[#F0E4D8]">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-[#FAF2EB] text-zitos-chocolateTexto uppercase text-[10px] font-bold border-b border-[#F0E4D8]">
+                  <tr>
+                    <th class="py-3 px-4">Fecha</th>
+                    <th class="py-3 px-4">Cliente / Cédula</th>
+                    <th class="py-3 px-4">Teléfono & Recordatorio</th>
+                    <th class="py-3 px-4">Productos / Nota</th>
+                    <th class="py-3 px-4 font-mono">Total ($)</th>
+                    <th class="py-3 px-4 font-mono">Total (Bs.)</th>
+                    <th class="py-3 px-4">Estado</th>
+                    <th class="py-3 px-4 text-right">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="receivables-tbody" class="divide-y divide-[#F0E4D8] bg-white">
+                  <!-- Render dinámico -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VISTA SUBTAB 3: HISTORIAL DE TRANSACCIONES     -->
+        <!-- ============================================== -->
+        <div id="fin-view-transactions" class="hidden space-y-4">
+          <div class="bg-white p-5 sm:p-6 rounded-3xl border border-[#E8DACB] shadow-sm space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#F0E4D8]">
+              <div>
+                <h3 class="font-serif text-lg font-bold text-zitos-chocolateTexto">Conciliación & Historial de Movimientos</h3>
+                <p class="text-xs text-zitos-chocolateSuave">Flujo cronológico de ingresos, ventas en caja y salidas de dinero registradas</p>
+              </div>
+              <span class="text-xs font-bold text-gray-400">Total movimientos: <span id="trans-count" class="font-mono text-black">0</span></span>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-[#F0E4D8]">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-[#FAF2EB] text-zitos-chocolateTexto uppercase text-[10px] font-bold border-b border-[#F0E4D8]">
+                  <tr>
+                    <th class="py-3 px-4">Fecha & Hora</th>
+                    <th class="py-3 px-4">Tipo</th>
+                    <th class="py-3 px-4">Concepto / Detalle</th>
+                    <th class="py-3 px-4">Cuenta / Método</th>
+                    <th class="py-3 px-4 font-mono">Monto ($)</th>
+                    <th class="py-3 px-4 font-mono">Monto (Bs.)</th>
+                    <th class="py-3 px-4">Referencia</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-tbody" class="divide-y divide-[#F0E4D8] bg-white">
+                  <!-- Render dinámico -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- VISTA SUBTAB 4: RENTABILIDAD & GRÁFICOS         -->
+        <!-- ============================================== -->
+        <div id="fin-view-rentabilidad" class="hidden space-y-6">
+          <!-- Gráfico Semanal + Desglose de Costos en Estilo Claro Pastel -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Gráfico Rendimiento -->
+            <div class="lg:col-span-8 pastel-card p-5 sm:p-6 rounded-3xl space-y-4">
+              <div class="flex items-center justify-between pb-3 border-b border-[#F0E4D8]">
+                <div>
+                  <h4 class="font-bold text-sm text-zitos-chocolateTexto flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-zitos-rosa animate-pulse"></span>
+                    Rendimiento Semanal de Ventas vs Costos
+                  </h4>
+                  <p class="text-xs text-zitos-chocolateSuave mt-0.5">Ingresos diarios en dólares con identidad cromática Zitos</p>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 bg-zitos-doradoPastel text-zitos-doradoOscuro rounded-full border border-zitos-dorado/30">
+                  Semana en Curso
+                </span>
+              </div>
+              <div class="h-68 relative">
+                <canvas id="salesChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Desglose Porcentual -->
+            <div class="lg:col-span-4 pastel-card p-5 sm:p-6 rounded-3xl space-y-5 flex flex-col justify-between">
+              <div>
+                <div class="pb-3 border-b border-[#F0E4D8]">
+                  <h4 class="font-bold text-sm text-zitos-chocolateTexto">Estructura Financiera Zitos</h4>
+                  <p class="text-xs text-zitos-chocolateSuave">Distribución de cada dólar vendido</p>
+                </div>
+                
+                <div class="space-y-4 pt-4 text-xs">
+                  <div>
+                    <div class="flex justify-between font-semibold mb-1.5 text-zitos-chocolateTexto">
+                      <span class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-zitos-rosa"></span>
+                        Materia Prima (Harina, Cacao, Frutas)
+                      </span>
+                      <span class="font-bold text-zitos-rosa">24%</span>
+                    </div>
+                    <div class="w-full bg-[#FAF0F3] rounded-full h-2.5 p-0.5 border border-[#FFD0DE]">
+                      <div class="bg-gradient-to-r from-zitos-rosa to-rose-400 h-1.5 rounded-full" style="width: 24%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-semibold mb-1.5 text-zitos-chocolateTexto">
+                      <span class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-zitos-dorado"></span>
+                        Cajas y Empaques Gourmet
+                      </span>
+                      <span class="font-bold text-zitos-doradoOscuro">8%</span>
+                    </div>
+                    <div class="w-full bg-[#FFF7E6] rounded-full h-2.5 p-0.5 border border-[#FCE6B3]">
+                      <div class="bg-gradient-to-r from-zitos-dorado to-amber-400 h-1.5 rounded-full" style="width: 8%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-semibold mb-1.5 text-zitos-chocolateTexto">
+                      <span class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                        Nómina y Operación de Horno
+                      </span>
+                      <span class="font-bold text-purple-700">16%</span>
+                    </div>
+                    <div class="w-full bg-[#F6EEFA] rounded-full h-2.5 p-0.5 border border-[#E9D5F2]">
+                      <div class="bg-gradient-to-r from-purple-500 to-indigo-400 h-1.5 rounded-full" style="width: 16%"></div>
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-[#F0E4D8]">
+                    <div class="flex justify-between font-extrabold text-emerald-700 mb-1.5 text-sm">
+                      <span class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        Utilidad Neta del Negocio
+                      </span>
+                      <span>52%</span>
+                    </div>
+                    <div class="w-full bg-[#EBFBF3] rounded-full h-3 p-0.5 border border-[#B7F0D0]">
+                      <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-2 rounded-full" style="width: 52%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-3.5 bg-gradient-to-r from-[#FFF0F5] to-[#FFF8E7] rounded-2xl border border-[#FFD0DE] text-zitos-chocolateTexto text-xs space-y-1">
+                <p class="font-bold text-zitos-doradoOscuro flex items-center gap-1.5">
+                  <span>💡 Tip Financiero Zitos:</span>
+                </p>
+                <p class="text-zitos-chocolateSuave text-[11px] leading-relaxed">
+                  Los pasteles de autor y cajas de macarons tienen un margen superior al 68%. Son los productos que más impulsan tu utilidad neta.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -711,7 +811,7 @@
       <!-- ========================================== -->
       <!-- SECCIÓN 2: INVENTARIO & PRECIOS            -->
       <!-- ========================================== -->
-      <section id="admin-sec-inventario" class="hidden space-y-4">
+<section id="admin-sec-inventario" class="hidden space-y-4">
         
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pastel-card p-4 sm:p-5 rounded-3xl">
           <div class="flex items-center gap-3 flex-1 max-w-lg">
@@ -1122,7 +1222,7 @@
               </div>
 
               <!-- BOTÓN COBRAR Y REGISTRAR VENTA -->
-              <button id="pos-btn-checkout" onclick="completePosSale()" class="w-full py-3.5 rounded-2xl btn-zitos-gradient text-sm font-black shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 cursor-pointer active:scale-98">
+              <button id="pos-btn-checkout" onclick="openPosCheckoutModal()" class="w-full py-3.5 rounded-2xl btn-zitos-gradient text-sm font-black shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 cursor-pointer active:scale-98">
                 <span>🎉 Cobrar & Concretar Venta</span>
                 <span id="pos-btn-checkout-amount" class="bg-white/25 px-2 py-0.5 rounded-lg text-xs font-mono">$0.00</span>
               </button>
@@ -1955,6 +2055,9 @@
       localStorage.setItem('zitos_expenses', JSON.stringify(expenses));
       localStorage.setItem('zitos_employees', JSON.stringify(employees));
       localStorage.setItem('zitos_customers', JSON.stringify(customers));
+      localStorage.setItem('zitos_wallets', JSON.stringify(wallets));
+      localStorage.setItem('zitos_receivables', JSON.stringify(receivables));
+      localStorage.setItem('zitos_transactions', JSON.stringify(transactions));
       localStorage.setItem('zitos_tasa_usd', rates.usd.toString());
       localStorage.setItem('zitos_tasa_eur', rates.eur.toString());
       localStorage.setItem('zitos_selected_currency', rates.selectedCurrency);
@@ -2004,6 +2107,9 @@
         renderChart();
         renderExpensesTable();
         renderAdminDashboard();
+        renderWalletsUI();
+        renderReceivablesTable();
+        renderTransactionsTable();
       } else if (tab === 'inventario') {
         if (!isInventoryUnlocked) {
           openInventoryPinModal();
@@ -2745,6 +2851,9 @@
       rates.selectedCurrency = currency;
       saveState();
       updateRatesUI();
+      renderWalletsUI();
+      renderReceivablesTable();
+      renderTransactionsTable();
       renderPosProductsGrid();
       renderPosCart();
     }
@@ -2782,6 +2891,9 @@
           rates.lastUpdate = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           saveState();
           updateRatesUI();
+      renderWalletsUI();
+      renderReceivablesTable();
+      renderTransactionsTable();
           renderPosProductsGrid();
           renderPosCart();
           if (isManual) {
@@ -2815,6 +2927,9 @@
         rates.lastUpdate = 'Manual (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ')';
         saveState();
         updateRatesUI();
+      renderWalletsUI();
+      renderReceivablesTable();
+      renderTransactionsTable();
         renderPosProductsGrid();
         renderPosCart();
       }
@@ -3284,7 +3399,7 @@
       document.getElementById('receipt-modal-cust').textContent = sale.customer;
       document.getElementById('receipt-modal-ci').textContent = sale.customerCi || 'N/A';
       document.getElementById('receipt-modal-phone').textContent = sale.phone || 'N/A';
-      document.getElementById('receipt-modal-method').textContent = sale.paymentMethod;
+      document.getElementById('receipt-modal-method').textContent = sale.paymentMethod + (sale.reference ? ' (Ref: ' + sale.reference + ')' : '');
 
       const itemsContainer = document.getElementById('receipt-modal-items');
       if (itemsContainer && sale.itemsDetails) {
@@ -3601,6 +3716,9 @@ Estado: Pagado & Despachado ✓
       renderEmployeesTable();
       renderExpensesTable();
       updateRatesUI();
+      renderWalletsUI();
+      renderReceivablesTable();
+      renderTransactionsTable();
       renderPosProductsGrid();
       renderPosCart();
       renderCustomersTable();
@@ -3617,6 +3735,444 @@ Estado: Pagado & Despachado ✓
       checkAuthentication();
     });
   </script>
+
+
+  <!-- ========================================== -->
+  <!-- MODAL: FINALIZAR COBRO EN CAJA (POS)       -->
+  <!-- ========================================== -->
+  <div id="pos-checkout-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#18110D] text-white rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl relative border border-[#3E2517] my-auto">
+      
+      <!-- PROPINAS -->
+      <div class="flex items-center justify-between pb-2 border-b border-[#2C1B12]">
+        <div class="flex items-center gap-2 text-xs font-bold text-gray-300">
+          <span class="text-zitos-dorado">📈</span>
+          <span class="uppercase tracking-wider">PROPINAS</span>
+          <span id="checkout-tip-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] bg-emerald-900/60 text-emerald-300 border border-emerald-600/40">+$0.00</span>
+        </div>
+        <button type="button" onclick="toggleCheckoutTipInput()" class="px-3 py-1 rounded-xl bg-[#261A12] hover:bg-[#342318] text-[#E5A93C] border border-[#482F20] text-xs font-bold transition flex items-center gap-1 cursor-pointer">
+          <span>+ AGREGAR PROPINA</span>
+        </button>
+      </div>
+
+      <!-- Tip Input row (desplegable) -->
+      <div id="checkout-tip-container" class="hidden bg-[#22160F] p-2.5 rounded-2xl border border-[#3E2517] flex items-center justify-between gap-2 text-xs">
+        <span class="text-gray-400 font-medium">Monto Propina ($):</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="setCheckoutTipPercent(5)" class="px-2 py-1 rounded-lg bg-[#2E1E15] hover:bg-[#3E291C] text-[10px] text-gray-300 font-bold border border-[#482F20]">5%</button>
+          <button type="button" onclick="setCheckoutTipPercent(10)" class="px-2 py-1 rounded-lg bg-[#2E1E15] hover:bg-[#3E291C] text-[10px] text-gray-300 font-bold border border-[#482F20]">10%</button>
+          <input type="number" id="checkout-tip-input" step="0.5" min="0" placeholder="0.00" oninput="updateCheckoutTotals()" class="w-20 px-2 py-1 bg-[#18110D] border border-[#482F20] text-white rounded-lg text-right font-mono font-bold text-xs outline-none">
+        </div>
+      </div>
+
+      <!-- TOTAL A PAGAR -->
+      <div class="bg-gradient-to-br from-[#241710] to-[#1C120D] p-4 rounded-2xl border border-[#3E2517] flex items-baseline justify-between shadow-inner">
+        <div>
+          <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">TOTAL A PAGAR</p>
+          <h3 id="checkout-display-total-bs" class="text-2xl sm:text-3xl font-black text-white font-mono mt-1">0.00 Bs.</h3>
+        </div>
+        <div class="text-right">
+          <p id="checkout-display-ref-usd" class="text-xs sm:text-sm font-bold text-zitos-dorado font-mono">Ref: $0.00</p>
+          <span id="checkout-rate-badge" class="text-[9px] text-gray-400">Tasa: Bs. 928.55</span>
+        </div>
+      </div>
+
+      <!-- MODALIDAD DEL SERVICIO -->
+      <div class="space-y-1.5">
+        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">MODALIDAD DEL SERVICIO</p>
+        <div class="grid grid-cols-4 gap-1.5 text-xs">
+          <button type="button" onclick="setCheckoutModality('PAGADO')" id="modality-btn-pagado" class="checkout-modality-btn active py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-[#2E2016] border-[#E5A93C] text-[#E5A93C]">
+            PAGADO
+          </button>
+          <button type="button" onclick="setCheckoutModality('FIADO')" id="modality-btn-fiado" class="checkout-modality-btn py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+            FIADO
+          </button>
+          <button type="button" onclick="setCheckoutModality('CORTESIA')" id="modality-btn-cortesia" class="checkout-modality-btn py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+            CORTESÍA
+          </button>
+          <button type="button" onclick="setCheckoutModality('INTERCAMBIO')" id="modality-btn-intercambio" class="checkout-modality-btn py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+            INTERCAMBIO
+          </button>
+        </div>
+      </div>
+
+      <!-- SECCIÓN SI MODALIDAD == PAGADO: MONEDA Y MÉTODOS -->
+      <div id="checkout-pagado-section" class="space-y-3">
+        <!-- SELECTOR TIPO DE MONEDA -->
+        <div class="grid grid-cols-3 gap-1.5 text-xs">
+          <button type="button" onclick="setCheckoutCurrencyMode('USD')" id="curr-btn-usd" class="checkout-curr-btn py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+            TODO EN $
+          </button>
+          <button type="button" onclick="setCheckoutCurrencyMode('BS')" id="curr-btn-bs" class="checkout-curr-btn active py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#2E2016] border-[#E5A93C] text-[#E5A93C]">
+            TODO EN BS
+          </button>
+          <button type="button" onclick="setCheckoutCurrencyMode('MIXTO')" id="curr-btn-mixto" class="checkout-curr-btn py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+            PAGO MIXTO
+          </button>
+        </div>
+
+        <!-- MODO TODO EN BS -->
+        <div id="checkout-mode-bs" class="space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-400 font-bold uppercase text-[10px]">TOTAL EN BOLÍVARES (BS)</span>
+            <span id="checkout-subtotal-bs" class="font-black text-white font-mono text-sm">0.00 BS</span>
+          </div>
+          
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold text-gray-400 uppercase flex items-center gap-1.5">
+              <span>MÉTODO DE PAGO (BS)</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-zitos-dorado"></span>
+            </label>
+            <div class="grid grid-cols-3 gap-1.5 text-xs">
+              <button type="button" onclick="setCheckoutMethodBs('Pago Móvil')" id="btn-method-pm" class="checkout-method-bs-btn active py-2.5 px-2 rounded-xl font-bold border transition text-center bg-[#2E2016] border-[#E5A93C] text-[#E5A93C]">
+                📲 Pago Móvil
+              </button>
+              <button type="button" onclick="setCheckoutMethodBs('Efectivo (Bs)')" id="btn-method-efectivo-bs" class="checkout-method-bs-btn py-2.5 px-2 rounded-xl font-bold border transition text-center bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+                💵 Efectivo
+              </button>
+              <button type="button" onclick="setCheckoutMethodBs('Punto de venta')" id="btn-method-punto" class="checkout-method-bs-btn py-2.5 px-2 rounded-xl font-bold border transition text-center bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+                💳 Punto de venta
+              </button>
+            </div>
+          </div>
+
+          <!-- ÚLTIMOS 4 DÍGITOS DE LA REFERENCIA -->
+          <div id="checkout-ref-container-bs" class="space-y-1">
+            <label class="text-[10px] font-bold text-gray-400 uppercase">ÚLTIMOS 4 DÍGITOS DE LA REFERENCIA</label>
+            <input type="text" id="checkout-input-ref-bs" maxlength="12" placeholder="Ej. 4821" 
+                   class="w-full px-3.5 py-2.5 bg-[#1F1611] border border-[#3E2619] focus:border-[#E5A93C] rounded-xl text-white font-mono text-sm outline-none transition placeholder-gray-600">
+          </div>
+        </div>
+
+        <!-- MODO TODO EN $ -->
+        <div id="checkout-mode-usd" class="hidden space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-400 font-bold uppercase text-[10px]">TOTAL EN DIVISAS ($)</span>
+            <span id="checkout-subtotal-usd" class="font-black text-white font-mono text-sm">$0.00 USD</span>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[10px] font-bold text-gray-400 uppercase flex items-center gap-1.5">
+              <span>MÉTODO DE PAGO ($)</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-zitos-dorado"></span>
+            </label>
+            <div class="grid grid-cols-2 gap-1.5 text-xs">
+              <button type="button" onclick="setCheckoutMethodUsd('💵 Efectivo ($)')" id="btn-method-cash-usd" class="checkout-method-usd-btn active py-2 rounded-xl font-bold border transition text-center bg-[#2E2016] border-[#E5A93C] text-[#E5A93C]">
+                💵 Efectivo ($)
+              </button>
+              <button type="button" onclick="setCheckoutMethodUsd('🏛️ Zelle')" id="btn-method-zelle" class="checkout-method-usd-btn py-2 rounded-xl font-bold border transition text-center bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+                🏛️ Zelle
+              </button>
+              <button type="button" onclick="setCheckoutMethodUsd('📱 Zinli')" id="btn-method-zinli" class="checkout-method-usd-btn py-2 rounded-xl font-bold border transition text-center bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+                📱 Zinli
+              </button>
+              <button type="button" onclick="setCheckoutMethodUsd('🪙 Binance / USDT')" id="btn-method-binance" class="checkout-method-usd-btn py-2 rounded-xl font-bold border transition text-center bg-[#1F150F] border-[#3A261B] text-gray-400 hover:text-white">
+                🪙 Binance / USDT
+              </button>
+            </div>
+          </div>
+
+          <div id="checkout-ref-container-usd" class="hidden space-y-1">
+            <label class="text-[10px] font-bold text-gray-400 uppercase">TITULAR O REFERENCIA DE TRANSFERENCIA</label>
+            <input type="text" id="checkout-input-ref-usd" placeholder="Ej. Zelle: Carlos Pérez (Ref: 9812)" 
+                   class="w-full px-3.5 py-2.5 bg-[#1F1611] border border-[#3E2619] focus:border-[#E5A93C] rounded-xl text-white font-mono text-sm outline-none transition placeholder-gray-600">
+          </div>
+        </div>
+
+        <!-- MODO PAGO MIXTO -->
+        <div id="checkout-mode-mixto" class="hidden space-y-3 bg-[#20150F] p-3 rounded-2xl border border-[#3E2619]">
+          <p class="text-[10px] font-bold text-zitos-dorado uppercase">DIVIDIR COBRO ($ + BS)</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <label class="block text-[10px] text-gray-400 mb-0.5">Parte en $:</label>
+              <input type="number" id="checkout-mixto-usd" step="1" min="0" oninput="calculateMixtoSplit()" placeholder="0.00" class="w-full px-2.5 py-2 bg-[#18110D] border border-[#482F20] text-white rounded-xl font-mono text-xs outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] text-gray-400 mb-0.5">Restante en Bs.:</label>
+              <input type="text" id="checkout-mixto-bs" readonly class="w-full px-2.5 py-2 bg-[#18110D] border border-[#482F20] text-emerald-400 font-bold rounded-xl font-mono text-xs outline-none">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <select id="checkout-mixto-method-usd" class="px-2 py-1.5 bg-[#18110D] border border-[#482F20] text-white rounded-xl text-[11px]">
+              <option value="💵 Efectivo ($)">💵 Efectivo ($)</option>
+              <option value="🏛️ Zelle">🏛️ Zelle</option>
+              <option value="📱 Zinli">📱 Zinli</option>
+              <option value="🪙 Binance">🪙 Binance</option>
+            </select>
+            <select id="checkout-mixto-method-bs" class="px-2 py-1.5 bg-[#18110D] border border-[#482F20] text-white rounded-xl text-[11px]">
+              <option value="📲 Pago Móvil">📲 Pago Móvil</option>
+              <option value="💳 Punto de venta">💳 Punto de venta</option>
+              <option value="💵 Efectivo (Bs)">💵 Efectivo (Bs)</option>
+            </select>
+          </div>
+          <input type="text" id="checkout-mixto-ref" placeholder="Referencia Bs. (Ej. 4821)" class="w-full px-3 py-2 bg-[#18110D] border border-[#482F20] text-white rounded-xl text-xs font-mono outline-none">
+        </div>
+      </div>
+
+      <!-- SECCIÓN SI MODALIDAD == FIADO -->
+      <div id="checkout-fiado-section" class="hidden space-y-3 bg-[#241710] p-3.5 rounded-2xl border border-amber-500/30">
+        <div class="flex items-center gap-2 text-amber-400 font-bold text-xs">
+          <span>📑</span>
+          <span class="uppercase font-sans">Venta a Crédito / Fiado</span>
+        </div>
+        <p class="text-[11px] text-gray-300 leading-relaxed font-sans">
+          Esta venta se registrará en <strong class="text-white">Cuentas por Cobrar</strong> vinculada al cliente. El inventario se descuenta del negocio para mantener el control físico y no suma dinero en caja hasta que sea cancelada.
+        </p>
+        <div class="p-2.5 bg-[#1A110C] rounded-xl border border-[#3E2619] space-y-1 text-xs">
+          <div class="flex justify-between">
+            <span class="text-gray-400">Cliente Responsable:</span>
+            <span id="checkout-fiado-cust-name" class="font-bold text-white">Mariana Mendoza</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Cédula:</span>
+            <span id="checkout-fiado-cust-ci" class="font-mono text-gray-300">V-24.819.321</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] text-gray-400 uppercase font-bold mb-1">Fecha Prometida de Pago o Nota:</label>
+          <input type="text" id="checkout-fiado-notes" placeholder="Ej. Paga el próximo viernes por Pago Móvil" 
+                 class="w-full px-3 py-2 bg-[#1A110C] border border-[#3E2619] text-white rounded-xl text-xs outline-none focus:border-amber-500">
+        </div>
+      </div>
+
+      <!-- SECCIÓN SI MODALIDAD == CORTESÍA -->
+      <div id="checkout-cortesia-section" class="hidden space-y-2 bg-[#1A1724] p-3.5 rounded-2xl border border-purple-500/30">
+        <div class="flex items-center gap-2 text-purple-300 font-bold text-xs">
+          <span>🎁</span>
+          <span class="uppercase">Cortesía de la Casa / Degustación</span>
+        </div>
+        <p class="text-[11px] text-gray-300 leading-relaxed font-sans">
+          El inventario se rebaja para auditoría de cocina, pero no se genera cobro ni entrada de dinero al negocio ($0.00).
+        </p>
+        <input type="text" id="checkout-cortesia-notes" placeholder="Motivo: Ej. Degustación para cliente VIP / Evento" 
+               class="w-full px-3 py-2 bg-[#120F1A] border border-purple-500/20 text-white rounded-xl text-xs outline-none">
+      </div>
+
+      <!-- SECCIÓN SI MODALIDAD == INTERCAMBIO -->
+      <div id="checkout-intercambio-section" class="hidden space-y-2 bg-[#16201B] p-3.5 rounded-2xl border border-emerald-500/30">
+        <div class="flex items-center gap-2 text-emerald-300 font-bold text-xs">
+          <span>🤝</span>
+          <span class="uppercase">Alianza / Canje Comercial</span>
+        </div>
+        <p class="text-[11px] text-gray-300 leading-relaxed font-sans">
+          Intercambio de productos de pastelería por servicios o publicidad. El stock físico se audita en inventario.
+        </p>
+        <input type="text" id="checkout-intercambio-notes" placeholder="Detalle del canje: Ej. Publicidad en Instagram con influencer" 
+               class="w-full px-3 py-2 bg-[#0E1712] border border-emerald-500/20 text-white rounded-xl text-xs outline-none">
+      </div>
+
+      <!-- BOTONES DE ACCIÓN: CANCELAR Y FINALIZAR COBRO -->
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button type="button" onclick="closePosCheckoutModal()" 
+                class="py-3 px-4 rounded-2xl border border-rose-600/40 text-rose-400 bg-rose-950/20 hover:bg-rose-900/40 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span>✕</span>
+          <span>CANCELAR</span>
+        </button>
+        <button type="button" onclick="finalizeCheckoutSale()" 
+                class="py-3 px-4 rounded-2xl border border-[#E5A93C] text-[#E5A93C] bg-[#2E2016] hover:bg-[#E5A93C] hover:text-[#18110D] text-xs font-black flex items-center justify-center gap-1.5 transition shadow-lg cursor-pointer">
+          <span>✓</span>
+          <span>FINALIZAR COBRO</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: REGISTRAR GASTO (EXACTO A IMAGEN 3) -->
+  <!-- ========================================== -->
+  <div id="expense-modal-v2" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#18110D] text-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative border border-[#3E2517] my-auto">
+      
+      <!-- ENCABEZADO CON CÍRCULO ROJO DE EGRESO -->
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-rose-950/80 text-rose-400 border border-rose-500/40 flex items-center justify-center text-2xl shadow-inner shrink-0">
+            ↓
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white">Registrar gasto</h3>
+            <p class="text-xs text-gray-400 font-sans mt-0.5">Indica de cuál cuenta saldrá el dinero.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeExpenseModalV2()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- FORMULARIO DE GASTO -->
+      <form onsubmit="handleSaveExpenseV2(event)" class="space-y-4 text-xs">
+        <!-- DESCRIPCIÓN -->
+        <div>
+          <label class="block text-[10px] font-bold text-gray-300 uppercase tracking-wider mb-1 flex items-center gap-1">
+            <span>DESCRIPCIÓN</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-zitos-dorado"></span>
+          </label>
+          <input type="text" id="exp-v2-desc" required placeholder="Ej. Compra de productos de limpieza" 
+                 class="w-full px-3.5 py-3 rounded-2xl bg-[#1F1611] border border-[#3E2619] focus:border-[#E5A93C] text-white text-xs outline-none transition placeholder-gray-600">
+        </div>
+
+        <!-- MÉTODO DE PAGO / CUENTA (GRID DE 8 TARJETAS CLICKEABLES) -->
+        <div>
+          <label class="block text-[10px] font-bold text-gray-300 uppercase tracking-wider mb-1 flex items-center gap-1">
+            <span>MÉTODO DE PAGO</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-zitos-dorado"></span>
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="expense-wallet-selector-grid">
+            <!-- Render dinámico desde JS con estado activo -->
+          </div>
+        </div>
+
+        <!-- MONTO CON DISPONIBLE Y TIPOGRAFÍA GRANDE -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <label class="text-[10px] font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1">
+              <span id="exp-v2-amount-label">MONTO EN $</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-zitos-dorado"></span>
+            </label>
+            <span class="text-[11px] text-gray-400">
+              Disponible: <strong id="exp-v2-available-disp" class="text-emerald-400 font-mono">$522.16</strong>
+            </span>
+          </div>
+
+          <div class="relative">
+            <input type="number" id="exp-v2-amount" step="any" min="0.01" required placeholder="0.00" oninput="validateExpenseAmount()" 
+                   class="w-full px-4 py-3 bg-[#120B07] border border-[#3E2619] focus:border-[#E5A93C] rounded-2xl text-2xl font-black font-mono text-white outline-none">
+            <span id="exp-v2-currency-symbol" class="absolute right-4 top-3 text-xl font-mono text-gray-400">$</span>
+          </div>
+          <p id="exp-v2-helper" class="text-[10px] text-gray-500 font-medium">Ingresa un monto mayor a cero.</p>
+        </div>
+
+        <!-- BOTÓN REGISTRAR GASTO -->
+        <button type="submit" id="btn-submit-expense-v2" 
+                class="w-full py-3.5 rounded-2xl bg-[#E5A93C] hover:brightness-110 text-[#1E120C] font-black text-sm tracking-wide shadow-lg transition cursor-pointer active:scale-98">
+          Registrar gasto
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: REGISTRAR INGRESO (HERMANO DE GASTO)-->
+  <!-- ========================================== -->
+  <div id="income-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#18110D] text-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative border border-[#3E2517] my-auto">
+      
+      <!-- ENCABEZADO CON CÍRCULO VERDE DE INGRESO -->
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-950/80 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-2xl shadow-inner shrink-0">
+            ↑
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white">Registrar ingreso</h3>
+            <p class="text-xs text-gray-400 font-sans mt-0.5">Indica a cuál cuenta entrará el dinero.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeIncomeModal()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- FORMULARIO DE INGRESO -->
+      <form onsubmit="handleSaveIncome(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block text-[10px] font-bold text-gray-300 uppercase tracking-wider mb-1 flex items-center gap-1">
+            <span>DESCRIPCIÓN / MOTIVO</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          </label>
+          <input type="text" id="inc-desc" required placeholder="Ej. Aporte de capital de socio / Venta especial" 
+                 class="w-full px-3.5 py-3 rounded-2xl bg-[#1F1611] border border-[#3E2619] focus:border-emerald-400 text-white text-xs outline-none transition placeholder-gray-600">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-300 uppercase tracking-wider mb-1 flex items-center gap-1">
+            <span>CUENTA DE DESTINO</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="income-wallet-selector-grid">
+            <!-- Render dinámico desde JS con estado activo -->
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <label class="text-[10px] font-bold text-gray-300 uppercase tracking-wider flex items-center gap-1">
+              <span id="inc-amount-label">MONTO EN $</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            </label>
+            <span class="text-[11px] text-gray-400">
+              Saldo Actual: <strong id="inc-current-disp" class="text-emerald-400 font-mono">$522.16</strong>
+            </span>
+          </div>
+
+          <div class="relative">
+            <input type="number" id="inc-amount" step="any" min="0.01" required placeholder="0.00" 
+                   class="w-full px-4 py-3 bg-[#120B07] border border-[#3E2619] focus:border-emerald-400 rounded-2xl text-2xl font-black font-mono text-white outline-none">
+            <span id="inc-currency-symbol" class="absolute right-4 top-3 text-xl font-mono text-gray-400">$</span>
+          </div>
+        </div>
+
+        <button type="submit" 
+                class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-white font-black text-sm tracking-wide shadow-lg transition cursor-pointer active:scale-98">
+          Registrar ingreso
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: COBRAR / SALDAR CUENTA POR COBRAR   -->
+  <!-- ========================================== -->
+  <div id="collect-receivable-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-[#18110D] text-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative border border-[#3E2517] my-auto">
+      <div class="flex items-start justify-between pb-2 border-b border-[#2C1B12]">
+        <div>
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span>💰 Registrar Cobro de Deuda</span>
+          </h3>
+          <p class="text-xs text-gray-400" id="collect-rec-cust-subtitle">Mariana Mendoza (V-24.819.321)</p>
+        </div>
+        <button type="button" onclick="closeCollectReceivableModal()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="bg-[#241710] p-4 rounded-2xl border border-amber-500/30 flex justify-between items-center text-xs">
+        <div>
+          <p class="text-[10px] text-gray-400 uppercase font-bold">Monto a Cobrar:</p>
+          <h4 id="collect-rec-amount-usd" class="text-xl font-black text-amber-400 font-mono mt-0.5">$34.00 USD</h4>
+        </div>
+        <div class="text-right">
+          <p class="text-[10px] text-gray-400 uppercase font-bold">En Bolívares:</p>
+          <h4 id="collect-rec-amount-bs" class="text-base font-black text-white font-mono mt-0.5">Bs. 31.570,70</h4>
+        </div>
+      </div>
+
+      <form onsubmit="handleConfirmCollectReceivable(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="collect-rec-id">
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-300 uppercase mb-1">¿A cuál cuenta ingresó el pago?</label>
+          <select id="collect-rec-wallet" class="w-full px-3 py-2.5 bg-[#1F1611] border border-[#3E2619] rounded-xl text-white font-medium outline-none">
+            <option value="pagomovil">📲 Pago Móvil (Bs)</option>
+            <option value="pos_bs">💳 Punto de venta (Bs)</option>
+            <option value="cash_usd">💵 Efectivo ($)</option>
+            <option value="cash_bs">💵 Efectivo (Bs)</option>
+            <option value="zelle">🏛️ Zelle (USD)</option>
+            <option value="binance">🪙 Binance / USDT</option>
+            <option value="zinli">📱 Zinli (USD)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-gray-300 uppercase mb-1">Número de Referencia / Comprobante:</label>
+          <input type="text" id="collect-rec-ref" placeholder="Ej. Ref: 9812" class="w-full px-3 py-2.5 bg-[#1F1611] border border-[#3E2619] rounded-xl text-white font-mono outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <button type="button" onclick="closeCollectReceivableModal()" class="py-2.5 px-3 rounded-xl border border-gray-600 text-gray-300 hover:bg-gray-800 font-bold">Cancelar</button>
+          <button type="submit" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black shadow-md">✓ Confirmar Cobro</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
 </body>
 </html>
