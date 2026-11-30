@@ -95,15 +95,15 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-dorado selection:text-white">
 
-  <!-- 1. Barra Superior Exclusiva de Tienda -->
-  <div class="bg-brand-rosaSuave text-brand-chocolate text-xs py-2 px-4 text-center font-medium border-b border-brand-borde flex items-center justify-center gap-2">
+  <!-- 1. Barra Superior Exclusiva de Tienda (Cálida y Luminosa Zitos) -->
+  <div class="bg-gradient-to-r from-[#FFF6ED] via-[#FFF9F3] to-[#FFF5EB] text-brand-chocolate text-xs py-2 px-4 text-center font-bold border-b border-[#EEDBCA] flex items-center justify-center gap-2 shadow-2xs">
     <span>✨ Pedidos especiales y tortas personalizadas con 48h de anticipación</span>
-    <span class="text-brand-dorado mx-2">•</span>
+    <span class="text-zitos-dorado mx-2">•</span>
     <span>🛵 Delivery a domicilio disponible</span>
   </div>
 
-  <!-- 2. Navbar Exclusiva del Cliente (CERO elementos administrativos) -->
-  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-40 border-b border-brand-borde shadow-xs">
+  <!-- 2. Navbar Exclusiva del Cliente (Cálida, Nítida y Alta Legibilidad) -->
+  <header class="bg-[#FFFDF9]/95 backdrop-blur-md sticky top-0 z-40 border-b border-[#EEDBCA] shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       
       <!-- Logo y Marca -->
@@ -119,35 +119,35 @@
       </a>
 
       <!-- Menú de Categorías para el Cliente -->
-      <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-semibold text-brand-chocolate">
+      <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm font-semibold">
         <button onclick="filterCategory('todos')" class="category-nav py-1 border-b-2 border-brand-dorado text-brand-chocolate font-bold transition hover:text-zitos-rosa" data-nav="todos">Todo el Catálogo</button>
-        <button onclick="filterCategory('Pasteles')" class="category-nav py-1 border-b-2 border-transparent text-gray-500 hover:text-brand-chocolate transition" data-nav="Pasteles">Pasteles & Tortas</button>
-        <button onclick="filterCategory('Dulces')" class="category-nav py-1 border-b-2 border-transparent text-gray-500 hover:text-brand-chocolate transition" data-nav="Dulces">Dulces & Tartaletas</button>
-        <button onclick="filterCategory('Bocaditos')" class="category-nav py-1 border-b-2 border-transparent text-gray-500 hover:text-brand-chocolate transition" data-nav="Bocaditos">Bocaditos</button>
+        <button onclick="filterCategory('Pasteles')" class="category-nav py-1 border-b-2 border-transparent text-[#5C3D28] hover:text-zitos-rosa font-bold transition" data-nav="Pasteles">Pasteles & Tortas</button>
+        <button onclick="filterCategory('Dulces')" class="category-nav py-1 border-b-2 border-transparent text-[#5C3D28] hover:text-zitos-rosa font-bold transition" data-nav="Dulces">Dulces & Tartaletas</button>
+        <button onclick="filterCategory('Bocaditos')" class="category-nav py-1 border-b-2 border-transparent text-[#5C3D28] hover:text-zitos-rosa font-bold transition" data-nav="Bocaditos">Bocaditos</button>
         <button onclick="openCustomOrderModal()" class="py-1 px-3 rounded-full bg-zitos-rosaPastel text-zitos-rosa hover:bg-zitos-rosa hover:text-white border border-zitos-rosaClaro font-bold flex items-center gap-1.5 transition shadow-xs">🎂 Cotizar Personalizado</button>
       </nav>
 
       <!-- Buscador y Carrito de Compras -->
       <div class="flex items-center gap-3 shrink-0">
         <div class="relative hidden sm:block">
-          <input type="text" id="store-search-input" oninput="searchProducts(this.value)" placeholder="Buscar pastel, postre..." class="w-44 lg:w-56 pl-8 pr-3 py-1.5 text-xs rounded-full bg-brand-crema border border-brand-borde focus:outline-none focus:border-brand-dorado focus:ring-1 focus:ring-brand-dorado">
-          <svg class="w-4 h-4 text-gray-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="store-search-input" oninput="searchProducts(this.value)" placeholder="Buscar pastel, postre..." class="w-44 lg:w-56 pl-8 pr-3 py-1.5 text-xs rounded-full bg-white border border-[#E0D2C5] text-brand-chocolate font-semibold placeholder-gray-400 focus:outline-none focus:border-zitos-rosa focus:ring-1 focus:ring-zitos-rosa shadow-2xs">
+          <svg class="w-4 h-4 text-zitos-doradoOscuro absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </div>
 
-        <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-full bg-brand-crema hover:bg-brand-rosaSuave border border-brand-borde transition text-brand-chocolate flex items-center justify-center shadow-xs">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span id="cart-badge" class="absolute -top-1 -right-1 bg-brand-dorado text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow">0</span>
+        <button onclick="toggleCartDrawer(true)" class="relative p-2.5 rounded-full bg-white hover:bg-zitos-rosaPastel border border-[#E0D2C5] transition text-brand-chocolate flex items-center justify-center shadow-xs cursor-pointer">
+          <svg class="w-5 h-5 text-brand-chocolate" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-zitos-rosa text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow">0</span>
         </button>
       </div>
 
     </div>
 
     <!-- Menú móvil de categorías -->
-    <div class="flex md:hidden items-center justify-around bg-brand-crema px-2 py-2 border-t border-brand-borde text-xs font-semibold overflow-x-auto gap-2">
+    <div class="flex md:hidden items-center justify-around bg-[#FFFBF7] px-2 py-2.5 border-t border-[#EEDBCA] text-xs font-semibold overflow-x-auto gap-2">
       <button onclick="filterCategory('todos')" data-nav-mob="todos" class="category-nav-mob whitespace-nowrap text-brand-chocolate font-bold border-b-2 border-brand-dorado pb-0.5 transition">Todos</button>
-      <button onclick="filterCategory('Pasteles')" data-nav-mob="Pasteles" class="category-nav-mob whitespace-nowrap text-gray-500 border-b-2 border-transparent pb-0.5 transition">Pasteles</button>
-      <button onclick="filterCategory('Dulces')" data-nav-mob="Dulces" class="category-nav-mob whitespace-nowrap text-gray-500 border-b-2 border-transparent pb-0.5 transition">Dulces</button>
-      <button onclick="filterCategory('Bocaditos')" data-nav-mob="Bocaditos" class="category-nav-mob whitespace-nowrap text-gray-500 border-b-2 border-transparent pb-0.5 transition">Bocaditos</button>
+      <button onclick="filterCategory('Pasteles')" data-nav-mob="Pasteles" class="category-nav-mob whitespace-nowrap text-[#5C3D28] font-bold border-b-2 border-transparent pb-0.5 transition">Pasteles</button>
+      <button onclick="filterCategory('Dulces')" data-nav-mob="Dulces" class="category-nav-mob whitespace-nowrap text-[#5C3D28] font-bold border-b-2 border-transparent pb-0.5 transition">Dulces</button>
+      <button onclick="filterCategory('Bocaditos')" data-nav-mob="Bocaditos" class="category-nav-mob whitespace-nowrap text-[#5C3D28] font-bold border-b-2 border-transparent pb-0.5 transition">Bocaditos</button>
       <button onclick="openCustomOrderModal()" class="whitespace-nowrap px-2.5 py-1 rounded-full bg-zitos-rosaPastel text-zitos-rosa border border-zitos-rosaClaro font-bold flex items-center gap-1 shadow-xs">🎂 Cotizar</button>
     </div>
   </header>
@@ -239,10 +239,10 @@
 
       <!-- Filtros por tipo de producto -->
       <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
-        <button onclick="filterCategory('todos')" class="category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-chocolate text-white transition shadow-xs" data-category="todos">Todos</button>
-        <button onclick="filterCategory('Pasteles')" class="category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition" data-category="Pasteles">Pasteles & Tortas</button>
-        <button onclick="filterCategory('Dulces')" class="category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition" data-category="Dulces">Dulces & Tartaletas</button>
-        <button onclick="filterCategory('Bocaditos')" class="category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition" data-category="Bocaditos">Bocaditos</button>
+        <button onclick="filterCategory('todos')" class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-brand-chocolate text-white transition shadow-xs" data-category="todos">Todos</button>
+        <button onclick="filterCategory('Pasteles')" class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white text-[#4D3221] hover:bg-zitos-rosaPastel hover:text-zitos-rosa border border-[#E0D2C5] transition" data-category="Pasteles">Pasteles & Tortas</button>
+        <button onclick="filterCategory('Dulces')" class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white text-[#4D3221] hover:bg-zitos-rosaPastel hover:text-zitos-rosa border border-[#E0D2C5] transition" data-category="Dulces">Dulces & Tartaletas</button>
+        <button onclick="filterCategory('Bocaditos')" class="category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white text-[#4D3221] hover:bg-zitos-rosaPastel hover:text-zitos-rosa border border-[#E0D2C5] transition" data-category="Bocaditos">Bocaditos</button>
       </div>
     </div>
 
@@ -537,7 +537,7 @@
         if (btn.dataset.nav === category) {
           btn.className = 'category-nav py-1 border-b-2 border-brand-dorado text-brand-chocolate font-bold transition hover:text-zitos-rosa';
         } else {
-          btn.className = 'category-nav py-1 border-b-2 border-transparent text-gray-500 hover:text-brand-chocolate transition';
+          btn.className = 'category-nav py-1 border-b-2 border-transparent text-[#4D3221] hover:text-zitos-rosa font-bold transition';
         }
       });
 
@@ -546,16 +546,16 @@
         if (btn.dataset.navMob === category) {
           btn.className = 'category-nav-mob whitespace-nowrap text-brand-chocolate font-bold border-b-2 border-brand-dorado pb-0.5 transition';
         } else {
-          btn.className = 'category-nav-mob whitespace-nowrap text-gray-500 hover:text-brand-chocolate border-b-2 border-transparent pb-0.5 transition';
+          btn.className = 'category-nav-mob whitespace-nowrap text-[#4D3221] hover:text-zitos-rosa border-b-2 border-transparent pb-0.5 font-bold transition';
         }
       });
 
       // Actualizar píldoras/chips en la sección del catálogo
       document.querySelectorAll('.category-pill').forEach(btn => {
         if (btn.dataset.category === category) {
-          btn.className = 'category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-brand-chocolate text-white transition shadow-xs';
+          btn.className = 'category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-brand-chocolate text-white transition shadow-xs';
         } else {
-          btn.className = 'category-pill px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-600 hover:bg-brand-rosaSuave border border-brand-borde transition';
+          btn.className = 'category-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white text-[#4D3221] hover:bg-zitos-rosaPastel hover:text-zitos-rosa border border-[#E0D2C5] transition';
         }
       });
 
