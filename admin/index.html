@@ -2006,6 +2006,18 @@
         </div>
       </div>
 
+      <div id="checkout-intercambio-section" class="hidden bg-[#FFFDF9] p-3.5 rounded-2xl border border-violet-300 space-y-2 text-xs">
+        <div class="flex items-center gap-1.5 text-violet-700 font-bold text-xs">
+          <span>🤝</span>
+          <span>Intercambio / Canje Comercial</span>
+        </div>
+        <p class="text-[11px] text-zitos-chocolateSuave">Se descontará el stock con cobro $0.00 dejando registro de alianza o canje.</p>
+        <div>
+          <label class="block text-[10px] font-bold text-zitos-chocolateSuave uppercase mb-1">Detalle del Intercambio:</label>
+          <input type="text" id="checkout-intercambio-note" placeholder="Ej. Canje publicitario / Proveedor" class="w-full px-3 py-2 bg-white border border-[#E8DACB] rounded-xl text-xs text-zitos-chocolateTexto outline-none focus:border-zitos-rosa">
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#F0E4D8]">
         <button type="button" onclick="closePosCheckoutModal()" class="py-3 px-4 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-[#FFD0DE] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
           <span>✕ CANCELAR</span>
@@ -2056,15 +2068,15 @@
           </div>
 
           <div class="relative flex items-center bg-[#FFFDF9] border-2 border-[#E8DACB] rounded-2xl px-4 py-2.5 focus-within:border-zitos-rosa">
-            <input type="number" id="exp-v2-amount" step="0.01" min="0.01" required placeholder="0,00"
+            <input type="number" id="exp-v2-amount" step="0.01" min="0.01" required oninput="validateExpenseAmount()" placeholder="0,00"
                    class="w-full bg-transparent text-2xl sm:text-3xl font-black font-mono text-zitos-chocolateTexto outline-none">
             <span id="exp-v2-currency-symbol" class="text-xl sm:text-2xl font-black text-zitos-doradoOscuro font-mono ml-2">$</span>
           </div>
-          <p class="text-[10px] text-gray-400 mt-1">Ingresa un monto mayor a cero.</p>
+          <p id="exp-v2-helper" class="text-[10px] text-gray-500 mt-1">Ingresa un monto mayor a cero.</p>
         </div>
 
         <div class="pt-2">
-          <button type="submit" class="w-full py-3.5 rounded-2xl btn-zitos-gradient text-white font-black text-sm transition shadow-lg cursor-pointer hover:brightness-105 active:scale-95">
+          <button type="submit" id="btn-submit-expense-v2" class="w-full py-3.5 rounded-2xl btn-zitos-gradient text-white font-black text-sm transition shadow-lg cursor-pointer hover:brightness-105 active:scale-95">
             Registrar gasto
           </button>
         </div>
@@ -2104,8 +2116,8 @@
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="block font-bold text-zitos-chocolateSuave uppercase text-[10px] tracking-wider">MONTO A INGRESAR *</label>
-            <span class="text-[10px] text-emerald-700 font-bold">Sumará directamente al balance</span>
+            <label id="inc-amount-label" class="block font-bold text-zitos-chocolateSuave uppercase text-[10px] tracking-wider">MONTO EN $ *</label>
+            <span class="text-[10px] text-emerald-700 font-bold">Saldo actual: <strong id="inc-current-disp" class="font-mono">$0.00</strong></span>
           </div>
 
           <div class="relative flex items-center bg-[#FFFDF9] border-2 border-[#E8DACB] rounded-2xl px-4 py-2.5 focus-within:border-zitos-rosa">
@@ -2221,11 +2233,11 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block font-bold text-zitos-chocolateSuave uppercase text-[10px] mb-1">Monto en $ USD:</label>
-            <input type="number" id="edit-tx-amount-usd" step="0.01" class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-zitos-chocolateTexto font-mono font-bold outline-none focus:border-zitos-rosa">
+            <input type="number" id="edit-tx-amount-usd" step="0.01" oninput="syncEditTxFromUsd()" class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-zitos-chocolateTexto font-mono font-bold outline-none focus:border-zitos-rosa">
           </div>
           <div>
             <label class="block font-bold text-zitos-chocolateSuave uppercase text-[10px] mb-1">Monto en Bs:</label>
-            <input type="number" id="edit-tx-amount-bs" step="0.01" class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-zitos-chocolateTexto font-mono font-bold outline-none focus:border-zitos-rosa">
+            <input type="number" id="edit-tx-amount-bs" step="0.01" oninput="syncEditTxFromBs()" class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-zitos-chocolateTexto font-mono font-bold outline-none focus:border-zitos-rosa">
           </div>
         </div>
 
@@ -2443,7 +2455,7 @@
         <button type="button" onclick="shareReceiptWhatsApp()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer">
           <span>📲 WhatsApp</span>
         </button>
-        <button type="button" onclick="copyReceiptText()" class="py-2 px-3 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold flex items-center justify-center gap-1 transition cursor-pointer">
+        <button type="button" id="btn-copy-receipt" onclick="copyReceiptText()" class="py-2 px-3 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold flex items-center justify-center gap-1 transition cursor-pointer">
           <span>📋 Copiar Texto</span>
         </button>
         <button type="button" onclick="closeReceiptModal()" class="py-2 px-3 rounded-xl btn-zitos-gradient text-[#1E120C] font-black flex items-center justify-center gap-1 transition cursor-pointer shadow-sm">
@@ -2946,11 +2958,10 @@
     }
 
     function openExpenseModal() {
-      document.getElementById('expense-modal').classList.remove('hidden');
+      if (typeof openExpenseModalV2 === 'function') openExpenseModalV2();
     }
     function closeExpenseModal() {
-      document.getElementById('expense-modal').classList.add('hidden');
-      document.getElementById('expense-form').reset();
+      if (typeof closeExpenseModalV2 === 'function') closeExpenseModalV2();
     }
     function handleExpenseSubmit(e) {
       e.preventDefault();
@@ -3572,9 +3583,10 @@
       const order = orders.find(o => o.id === id);
       if (order) {
         order.status = newStatus;
-        saveState();
+        saveState(true);
         renderAdminOrders();
         renderAdminDashboard();
+        if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
       }
     }
 
@@ -3938,13 +3950,15 @@
           rates.usd = parseFloat(newVal);
         }
         rates.lastUpdate = 'Manual (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ')';
-        saveState();
+        saveState(true);
         updateRatesUI();
-      renderWalletsUI();
-      renderReceivablesCards();
-      renderTransactionsTable();
+        renderWalletsUI();
+        renderReceivablesCards();
+        renderTransactionsTable();
         renderPosProductsGrid();
         renderPosCart();
+        if (typeof renderPayrollUI === 'function') renderPayrollUI();
+        if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
       }
     }
 
@@ -4416,30 +4430,44 @@
       document.getElementById('receipt-modal-method').textContent = sale.paymentMethod + (sale.reference ? ' (Ref: ' + sale.reference + ')' : '');
 
       const itemsContainer = document.getElementById('receipt-modal-items');
-      if (itemsContainer && sale.itemsDetails) {
-        itemsContainer.innerHTML = sale.itemsDetails.map(it => `
-          <div class="flex justify-between items-center text-[10px]">
-            <div class="truncate pr-2">
-              <span class="font-bold">${it.quantity}x</span>
-              <span>${it.name}</span>
-              <span class="text-gray-400 font-sans">($${it.price.toFixed(2)} c/u)</span>
+      if (itemsContainer) {
+        if (Array.isArray(sale.itemsDetails) && sale.itemsDetails.length > 0) {
+          itemsContainer.innerHTML = sale.itemsDetails.map(it => `
+            <div class="flex justify-between items-center text-[10px]">
+              <div class="truncate pr-2">
+                <span class="font-bold">${it.quantity}x</span>
+                <span>${it.name}</span>
+                <span class="text-gray-400 font-sans">($${Number(it.price || 0).toFixed(2)} c/u)</span>
+              </div>
+              <span class="font-bold font-mono shrink-0">$${Number(it.subtotal || 0).toFixed(2)}</span>
             </div>
-            <span class="font-bold font-mono shrink-0">$${it.subtotal.toFixed(2)}</span>
-          </div>
-        `).join('');
+          `).join('');
+        } else {
+          const fallbackItems = Array.isArray(sale.items) && sale.items.length > 0 ? sale.items : [sale.notes || 'Venta registrada'];
+          itemsContainer.innerHTML = fallbackItems.map(txt => `
+            <div class="flex justify-between items-center text-[10px]">
+              <span class="truncate pr-2">• ${txt}</span>
+              <span class="font-bold font-mono shrink-0">—</span>
+            </div>
+          `).join('');
+        }
       }
 
       const curr = sale.currency || rates.selectedCurrency;
-      const rateVal = sale.rateApplied || getActiveRate();
-      const totalBsVal = sale.totalBs || (sale.total * rateVal);
+      const rateVal = Number(sale.rateApplied || getActiveRate() || 1);
+      const totalUsdVal = Number(sale.total || 0);
+      const totalBsVal = Number(sale.totalBs || (totalUsdVal * rateVal));
+      const costVal = Number(sale.cost || 0);
+      const profitVal = sale.profit !== undefined ? Number(sale.profit) : (totalUsdVal - costVal);
+      const marginVal = sale.marginPercent !== undefined ? sale.marginPercent : (totalUsdVal > 0 ? ((profitVal / totalUsdVal) * 100).toFixed(1) : '0.0');
 
       document.getElementById('receipt-modal-curr-label').textContent = `TOTAL EN DIVISAS (${curr}):`;
-      document.getElementById('receipt-modal-total-usd').textContent = `$${sale.total.toFixed(2)} USD`;
+      document.getElementById('receipt-modal-total-usd').textContent = `$${totalUsdVal.toFixed(2)} USD`;
       document.getElementById('receipt-modal-rate-label').textContent = `Tasa Oficial ${curr === 'EUR' ? 'BCV Euro (€)' : 'BCV Dólar ($)'}:`;
       document.getElementById('receipt-modal-rate-val').textContent = `Bs. ${rateVal.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       document.getElementById('receipt-modal-total-bs').textContent = `Bs. ${totalBsVal.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('receipt-modal-cost').textContent = `$${sale.cost.toFixed(2)}`;
-      document.getElementById('receipt-modal-profit').textContent = `+$${sale.profit.toFixed(2)} (${sale.marginPercent}%)`;
+      document.getElementById('receipt-modal-cost').textContent = `$${costVal.toFixed(2)}`;
+      document.getElementById('receipt-modal-profit').textContent = `${profitVal >= 0 ? '+' : ''}$${profitVal.toFixed(2)} (${marginVal}%)`;
 
       modal.classList.remove('hidden');
     }
@@ -5093,26 +5121,37 @@ Estado: Pagado & Despachado ✓
 
     // ACCIÓN: EDITAR TRANSACCIÓN
     function openEditTransactionModal(id) {
-      const sale = orders.find(o => o.id === id);
-      const exp = expenses.find(e => e.id === id);
+      const sale = orders.find(o => String(o.id) === String(id));
+      const exp = expenses.find(e => String(e.id) === String(id));
+      const rate = getActiveRate();
 
-      document.getElementById('edit-trans-id').value = id;
+      const idEl = document.getElementById('edit-tx-id');
+      const custEl = document.getElementById('edit-tx-customer');
+      const detailEl = document.getElementById('edit-tx-detail');
+      const methodEl = document.getElementById('edit-tx-method');
+      const usdEl = document.getElementById('edit-tx-amount-usd');
+      const bsEl = document.getElementById('edit-tx-amount-bs');
+
+      if (idEl) idEl.value = id;
 
       if (sale) {
-        document.getElementById('edit-trans-desc').value = sale.items ? sale.items.join(', ') : 'Venta';
-        document.getElementById('edit-trans-cust').value = sale.customer || '';
-        document.getElementById('edit-trans-method').value = sale.paymentMethod || '';
-        document.getElementById('edit-trans-amount').value = sale.total || 0;
-        document.getElementById('edit-trans-ref').value = sale.reference || '';
+        if (custEl) custEl.value = sale.customer || '';
+        if (detailEl) detailEl.value = Array.isArray(sale.items) ? sale.items.join(', ') : (sale.notes || 'Venta');
+        if (methodEl) methodEl.value = sale.paymentMethod || '';
+        const usdVal = Number(sale.total || 0);
+        const bsVal = Number(sale.totalBs || (usdVal * rate));
+        if (usdEl) usdEl.value = usdVal.toFixed(2);
+        if (bsEl) bsEl.value = bsVal.toFixed(2);
       } else if (exp) {
-        document.getElementById('edit-trans-desc').value = exp.desc || 'Gasto';
-        document.getElementById('edit-trans-cust').value = 'N/A';
-        document.getElementById('edit-trans-method').value = exp.walletName || '';
-        document.getElementById('edit-trans-amount').value = exp.amount || 0;
-        document.getElementById('edit-trans-ref').value = '';
+        if (custEl) custEl.value = exp.category || 'Gasto Operativo';
+        if (detailEl) detailEl.value = exp.desc || 'Gasto';
+        if (methodEl) methodEl.value = exp.walletName || exp.method || 'Efectivo ($)';
+        const usdVal = Number(exp.amount || 0);
+        if (usdEl) usdEl.value = usdVal.toFixed(2);
+        if (bsEl) bsEl.value = (usdVal * rate).toFixed(2);
       }
 
-      document.getElementById('edit-transaction-modal').classList.remove('hidden');
+      document.getElementById('edit-transaction-modal')?.classList.remove('hidden');
     }
 
     function closeEditTransactionModal() {
@@ -5120,35 +5159,59 @@ Estado: Pagado & Despachado ✓
       if (m) m.classList.add('hidden');
     }
 
-    function handleSaveEditTransaction(e) {
-      e.preventDefault();
-      const id = document.getElementById('edit-trans-id').value;
-      const desc = document.getElementById('edit-trans-desc').value.trim();
-      const cust = document.getElementById('edit-trans-cust').value.trim();
-      const method = document.getElementById('edit-trans-method').value.trim();
-      const amount = parseFloat(document.getElementById('edit-trans-amount').value) || 0;
-      const ref = document.getElementById('edit-trans-ref').value.trim();
+    function syncEditTxFromUsd() {
+      const usdEl = document.getElementById('edit-tx-amount-usd');
+      const bsEl = document.getElementById('edit-tx-amount-bs');
+      if (!usdEl || !bsEl) return;
+      const usd = parseFloat(usdEl.value) || 0;
+      bsEl.value = (usd * getActiveRate()).toFixed(2);
+    }
 
-      const sale = orders.find(o => o.id === id);
-      const exp = expenses.find(e => e.id === id);
+    function syncEditTxFromBs() {
+      const usdEl = document.getElementById('edit-tx-amount-usd');
+      const bsEl = document.getElementById('edit-tx-amount-bs');
+      if (!usdEl || !bsEl) return;
+      const bs = parseFloat(bsEl.value) || 0;
+      const rate = getActiveRate() || 1;
+      usdEl.value = (bs / rate).toFixed(2);
+    }
+    window.syncEditTxFromUsd = syncEditTxFromUsd;
+    window.syncEditTxFromBs = syncEditTxFromBs;
+
+    function handleSaveEditTransaction(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const id = document.getElementById('edit-tx-id')?.value || '';
+      const cust = document.getElementById('edit-tx-customer')?.value.trim() || '';
+      const desc = document.getElementById('edit-tx-detail')?.value.trim() || '';
+      const method = document.getElementById('edit-tx-method')?.value.trim() || '';
+      const amountUsd = parseFloat(document.getElementById('edit-tx-amount-usd')?.value) || 0;
+      const amountBs = parseFloat(document.getElementById('edit-tx-amount-bs')?.value) || (amountUsd * getActiveRate());
+
+      const sale = orders.find(o => String(o.id) === String(id));
+      const exp = expenses.find(e => String(e.id) === String(id));
 
       if (sale) {
         sale.customer = cust;
+        if (desc) sale.items = [desc];
         sale.paymentMethod = method;
-        sale.total = amount;
-        sale.totalBs = amount * getActiveRate();
-        sale.reference = ref;
+        sale.total = amountUsd;
+        sale.totalBs = amountBs;
       } else if (exp) {
         exp.desc = desc;
+        exp.category = cust || exp.category || 'Operativo';
         exp.walletName = method;
-        exp.amount = amount;
+        exp.method = method;
+        exp.amount = amountUsd;
       }
 
-      saveState();
+      saveState(true);
       closeEditTransactionModal();
       renderWalletsUI();
       renderTransactionsTable();
       renderCierreCajaUI();
+      renderPayrollUI();
+      renderAdminDashboard();
+      renderHomeDashboard();
       alert('✓ Transacción actualizada correctamente.');
     }
 
@@ -5156,13 +5219,16 @@ Estado: Pagado & Despachado ✓
     function deleteTransaction(id) {
       if (!confirm('¿Estás seguro de eliminar esta transacción del registro?')) return;
 
-      orders = orders.filter(o => o.id !== id);
-      expenses = expenses.filter(e => e.id !== id);
+      orders = orders.filter(o => String(o.id) !== String(id));
+      expenses = expenses.filter(e => String(e.id) !== String(id));
 
-      saveState();
+      saveState(true);
       renderWalletsUI();
       renderTransactionsTable();
       renderCierreCajaUI();
+      renderPayrollUI();
+      renderAdminDashboard();
+      renderHomeDashboard();
       alert('✓ Transacción eliminada.');
     }
 
@@ -5250,20 +5316,31 @@ Estado: Pagado & Despachado ✓
       }).join('');
     }
 
-    // MODAL REGISTRAR PAGO DE CUENTA POR COBRAR (EXACTO A PANDA FRAME 01:30)
+    // MODAL REGISTRAR PAGO DE CUENTA POR COBRAR
     let selectedCollectCurr = 'BS';
+    let currentCollectRecId = null;
 
     function openCollectReceivableModal(id) {
-      const rec = receivables.find(r => r.id === id);
+      const rec = receivables.find(r => String(r.id) === String(id));
       if (!rec) return;
+      currentCollectRecId = rec.id;
 
-      document.getElementById('collect-rec-id').value = rec.id;
-      document.getElementById('collect-rec-cust-title').textContent = rec.customerName;
-      document.getElementById('collect-rec-amount-bs').textContent = `${(rec.amountBs || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
-      document.getElementById('collect-rec-amount-usd').textContent = `≈ $${(rec.amountUsd || 0).toFixed(2)} USD`;
+      const rate = getActiveRate();
+      const debtUsd = Number(rec.amountUsd || 0);
+      const debtBs = Number(rec.amountBs || (debtUsd * rate));
 
-      setCollectCurrency('BS');
-      document.getElementById('collect-receivable-modal').classList.remove('hidden');
+      const nameEl = document.getElementById('col-client-name');
+      const bsEl = document.getElementById('col-total-debt-bs');
+      const usdEl = document.getElementById('col-total-debt-usd');
+      const refEl = document.getElementById('col-ref');
+
+      if (nameEl) nameEl.textContent = rec.customerName || 'Cliente';
+      if (bsEl) bsEl.textContent = `${debtBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
+      if (usdEl) usdEl.textContent = `$${debtUsd.toFixed(2)} USD`;
+      if (refEl) refEl.value = '';
+
+      switchCollectCurrency('USD');
+      document.getElementById('collect-receivable-modal')?.classList.remove('hidden');
     }
 
     function closeCollectReceivableModal() {
@@ -5271,48 +5348,94 @@ Estado: Pagado & Despachado ✓
       if (m) m.classList.add('hidden');
     }
 
-    function setCollectCurrency(curr) {
-      selectedCollectCurr = curr;
-      document.querySelectorAll('.collect-curr-btn').forEach(b => {
-        b.classList.remove('active', 'btn-zitos-gradient', 'text-white', 'border-transparent'); b.classList.add('bg-[#FFFDF9]', 'border-[#E8DACB]', 'text-zitos-chocolateSuave');
-      });
+    function switchCollectCurrency(curr) {
+      selectedCollectCurr = curr === 'USD' ? 'USD' : 'BS';
+      const btnBs = document.getElementById('col-curr-bs');
+      const btnUsd = document.getElementById('col-curr-usd');
+      const amtInput = document.getElementById('col-amount');
+      const rec = receivables.find(r => String(r.id) === String(currentCollectRecId));
+      const rate = getActiveRate();
+      const debtUsd = rec ? Number(rec.amountUsd || 0) : 0;
+      const debtBs = rec ? Number(rec.amountBs || (debtUsd * rate)) : 0;
 
-      const btn = document.getElementById('btn-collect-curr-' + curr.toLowerCase());
-      if (btn) {
-        btn.classList.remove('bg-[#1F150F]', 'border-[#3A261B]', 'text-gray-400');
-        btn.classList.add('active', 'bg-[#2E2016]', 'border-[#E5A93C]', 'text-[#E5A93C]');
+      if (btnBs && btnUsd) {
+        if (selectedCollectCurr === 'BS') {
+          btnBs.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro';
+          btnUsd.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
+          if (amtInput) amtInput.value = debtBs.toFixed(2);
+        } else {
+          btnUsd.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro';
+          btnBs.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
+          if (amtInput) amtInput.value = debtUsd.toFixed(2);
+        }
       }
     }
+    function setCollectCurrency(curr) { switchCollectCurrency(curr); }
 
     function handleConfirmCollectReceivable(e) {
-      e.preventDefault();
-      const id = document.getElementById('collect-rec-id').value;
-      const walletId = document.getElementById('collect-rec-wallet').value;
-      const ref = document.getElementById('collect-rec-ref').value.trim() || 'Liquidado';
-
-      const rec = receivables.find(r => r.id === id);
+      if (e && e.preventDefault) e.preventDefault();
+      const rec = receivables.find(r => String(r.id) === String(currentCollectRecId));
       if (!rec) return;
 
-      rec.status = 'paid';
-      rec.paidDate = new Date().toLocaleDateString('es-VE');
+      const walletId = document.getElementById('col-target-wallet')?.value || 'pagomovil';
+      const ref = document.getElementById('col-ref')?.value.trim() || 'Liquidado';
+      const enteredAmt = parseFloat(document.getElementById('col-amount')?.value) || 0;
+      const rate = getActiveRate();
+
+      const payUsd = selectedCollectCurr === 'USD' ? (enteredAmt || Number(rec.amountUsd || 0)) : ((enteredAmt || Number(rec.amountBs || 0)) / rate);
+      const payBs = payUsd * rate;
+
+      if (payUsd <= 0) return alert('Ingresa un monto mayor a 0.');
+
+      // Abonar a billetera seleccionada
+      const w = wallets[walletId];
+      if (w) {
+        if (w.currency === 'USD') w.balance += payUsd;
+        else w.balance += payBs;
+      }
+
+      // Actualizar deuda (abono o liquidación completa)
+      const remainingUsd = Math.max(0, Number(rec.amountUsd || 0) - payUsd);
+      if (remainingUsd <= 0.01) {
+        rec.status = 'paid';
+        rec.paidDate = new Date().toLocaleDateString('es-VE');
+      } else {
+        rec.amountUsd = remainingUsd;
+        rec.amountBs = remainingUsd * rate;
+      }
       rec.paidWallet = walletId;
       rec.reference = ref;
 
-      // Abonar a billetera
-      const w = wallets[walletId];
-      if (w) {
-        if (w.currency === 'USD') w.balance += (rec.amountUsd || 0);
-        else w.balance += (rec.amountBs || (rec.amountUsd * getActiveRate()));
-      }
+      // Registrar el cobro en movimientos de caja
+      orders.unshift({
+        id: `COB-${Date.now()}`,
+        customer: rec.customerName || 'Cliente',
+        items: [`Cobro cuenta por cobrar (${rec.items || 'Fiado'})`],
+        paymentMethod: w ? w.name : 'Pago Móvil',
+        reference: ref,
+        total: payUsd,
+        totalBs: payBs,
+        date: `Hoy, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
+        type: 'caja_pos',
+        status: 'done'
+      });
 
-      saveState();
+      saveState(true);
       closeCollectReceivableModal();
       renderWalletsUI();
       renderReceivablesCards();
       renderTransactionsTable();
       renderCierreCajaUI();
-      alert(`🎉 Saldo de ${rec.customerName} liquidado correctamente.`);
+      renderPayrollUI();
+      renderAdminDashboard();
+      renderHomeDashboard();
+      alert(`🎉 Cobro de $${payUsd.toFixed(2)} USD registrado para ${rec.customerName} en ${w ? w.name : walletId}.`);
     }
+
+    window.switchCollectCurrency = switchCollectCurrency;
+    window.openCollectReceivableModal = openCollectReceivableModal;
+    window.closeCollectReceivableModal = closeCollectReceivableModal;
+    window.handleConfirmCollectReceivable = handleConfirmCollectReceivable;
 
     // CÁLCULO FINANCIERO CENTRAL: GANANCIAS DE LA PASTELERÍA VS. NÓMINA
     function getBakeryProfitMetrics() {
@@ -5809,10 +5932,13 @@ Estado: Pagado & Despachado ✓
 
     function openExpenseModalV2() {
       renderExpenseWalletSelector();
-      document.getElementById('exp-v2-desc').value = '';
-      document.getElementById('exp-v2-amount').value = '';
+      const descEl = document.getElementById('exp-v2-desc');
+      const amtEl = document.getElementById('exp-v2-amount');
+      if (descEl) descEl.value = '';
+      if (amtEl) amtEl.value = '';
       validateExpenseAmount();
-      document.getElementById('expense-modal-v2').classList.remove('hidden');
+      document.getElementById('expense-modal-v2')?.classList.remove('hidden');
+      setTimeout(() => descEl?.focus(), 100);
     }
 
     function closeExpenseModalV2() {
@@ -5834,11 +5960,11 @@ Estado: Pagado & Despachado ✓
         return `
           <button type="button" onclick="selectExpenseWallet('${k}')" 
                   class="p-2.5 rounded-2xl text-left border transition cursor-pointer ${isSelected ? 'bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro shadow-xs' : 'bg-[#FFFDF9] border border-[#E8DACB] text-zitos-chocolateTexto hover:bg-rose-50/50'}">
-            <div class="flex items-center gap-1 text-[10px] font-bold text-gray-300">
+            <div class="flex items-center gap-1 text-[10px] font-bold ${isSelected ? 'text-zitos-doradoOscuro' : 'text-zitos-chocolateSuave'}">
               <span>${w.icon}</span>
               <span class="truncate">${w.name}</span>
             </div>
-            <p class="text-[9px] text-gray-400 mt-1 font-mono truncate">Disponible: <strong class="text-white">${dispStr}</strong></p>
+            <p class="text-[9px] text-gray-500 mt-1 font-mono truncate">Disp: <strong class="text-zitos-chocolateTexto">${dispStr}</strong></p>
           </button>
         `;
       }).join('');
@@ -5855,11 +5981,15 @@ Estado: Pagado & Despachado ✓
       const w = wallets[selectedExpenseWalletId];
       if (!w) return;
       const isUsd = w.currency === 'USD';
-      document.getElementById('exp-v2-amount-label').textContent = isUsd ? 'MONTO EN $' : 'MONTO EN BS';
-      document.getElementById('exp-v2-currency-symbol').textContent = isUsd ? '$' : 'Bs';
+      const lbl = document.getElementById('exp-v2-amount-label');
+      const sym = document.getElementById('exp-v2-currency-symbol');
+      const disp = document.getElementById('exp-v2-disp-text');
+
+      if (lbl) lbl.textContent = isUsd ? 'MONTO EN $ *' : 'MONTO EN BS *';
+      if (sym) sym.textContent = isUsd ? '$' : 'Bs';
 
       let dispStr = isUsd ? `$${(w.balance || 0).toFixed(2)}` : `Bs. ${(w.balance || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-      document.getElementById('exp-v2-available-disp').textContent = dispStr;
+      if (disp) disp.textContent = dispStr;
       validateExpenseAmount();
     }
 
@@ -5869,25 +5999,33 @@ Estado: Pagado & Despachado ✓
       const helper = document.getElementById('exp-v2-helper');
       const submitBtn = document.getElementById('btn-submit-expense-v2');
 
-      if (!w || !helper || !submitBtn) return;
+      if (!w) return;
 
       if (amount <= 0) {
-        helper.textContent = 'Ingresa un monto mayor a cero.';
-        helper.className = 'text-[10px] text-gray-500 font-medium';
-        submitBtn.disabled = true;
-        submitBtn.classList.add('opacity-50');
+        if (helper) {
+          helper.textContent = 'Ingresa un monto mayor a cero.';
+          helper.className = 'text-[10px] text-gray-500 font-medium mt-1';
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50');
+        }
       } else {
-        helper.textContent = '✓ Monto válido.';
-        helper.className = 'text-[10px] text-emerald-400 font-medium';
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('opacity-50');
+        if (helper) {
+          helper.textContent = '✓ Monto válido listo para descontar.';
+          helper.className = 'text-[10px] text-emerald-600 font-bold mt-1';
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-50');
+        }
       }
     }
 
     function handleSaveExpenseV2(e) {
-      e.preventDefault();
-      const desc = document.getElementById('exp-v2-desc').value.trim();
-      const amount = parseFloat(document.getElementById('exp-v2-amount').value) || 0;
+      if (e && e.preventDefault) e.preventDefault();
+      const desc = document.getElementById('exp-v2-desc')?.value.trim() || '';
+      const amount = parseFloat(document.getElementById('exp-v2-amount')?.value) || 0;
       const w = wallets[selectedExpenseWalletId];
 
       if (!desc || amount <= 0 || !w) {
@@ -5905,15 +6043,19 @@ Estado: Pagado & Despachado ✓
         desc: desc,
         category: 'Operativo',
         amount: amountUsd,
-        walletName: w.name
+        walletName: w.name,
+        method: w.name
       });
 
-      saveState();
+      saveState(true);
       closeExpenseModalV2();
       renderWalletsUI();
       renderTransactionsTable();
       renderCierreCajaUI();
-      alert(`✓ Gasto registrado en ${w.name}.`);
+      renderPayrollUI();
+      renderAdminDashboard();
+      renderHomeDashboard();
+      alert(`✓ Gasto "${desc}" registrado en ${w.name}.`);
     }
 
     // MODAL REGISTRAR INGRESO
@@ -5921,9 +6063,12 @@ Estado: Pagado & Despachado ✓
 
     function openIncomeModal() {
       renderIncomeWalletSelector();
-      document.getElementById('inc-desc').value = '';
-      document.getElementById('inc-amount').value = '';
-      document.getElementById('income-modal').classList.remove('hidden');
+      const descEl = document.getElementById('inc-desc');
+      const amtEl = document.getElementById('inc-amount');
+      if (descEl) descEl.value = '';
+      if (amtEl) amtEl.value = '';
+      document.getElementById('income-modal')?.classList.remove('hidden');
+      setTimeout(() => descEl?.focus(), 100);
     }
 
     function closeIncomeModal() {
@@ -5956,9 +6101,12 @@ Estado: Pagado & Despachado ✓
 
       const w = wallets[selectedIncomeWalletId];
       if (w) {
-        document.getElementById('inc-amount-label').textContent = w.currency === 'USD' ? 'MONTO EN $' : 'MONTO EN BS';
-        document.getElementById('inc-currency-symbol').textContent = w.currency === 'USD' ? '$' : 'Bs';
-        document.getElementById('inc-current-disp').textContent = w.currency === 'USD' ? `$${(w.balance || 0).toFixed(2)}` : `Bs. ${(w.balance || 0).toLocaleString('es-VE')}`;
+        const lbl = document.getElementById('inc-amount-label');
+        const sym = document.getElementById('inc-currency-symbol');
+        const disp = document.getElementById('inc-current-disp');
+        if (lbl) lbl.textContent = w.currency === 'USD' ? 'MONTO EN $ *' : 'MONTO EN BS *';
+        if (sym) sym.textContent = w.currency === 'USD' ? '$' : 'Bs';
+        if (disp) disp.textContent = w.currency === 'USD' ? `$${(w.balance || 0).toFixed(2)}` : `Bs. ${(w.balance || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       }
     }
 
@@ -5968,9 +6116,9 @@ Estado: Pagado & Despachado ✓
     }
 
     function handleSaveIncome(e) {
-      e.preventDefault();
-      const desc = document.getElementById('inc-desc').value.trim();
-      const amount = parseFloat(document.getElementById('inc-amount').value) || 0;
+      if (e && e.preventDefault) e.preventDefault();
+      const desc = document.getElementById('inc-desc')?.value.trim() || '';
+      const amount = parseFloat(document.getElementById('inc-amount')?.value) || 0;
       const w = wallets[selectedIncomeWalletId];
 
       if (!desc || amount <= 0 || !w) {
@@ -5984,7 +6132,7 @@ Estado: Pagado & Despachado ✓
 
       orders.unshift({
         id: `INC-${Date.now()}`,
-        customer: 'Aporte Externo',
+        customer: 'Aporte / Ingreso',
         items: [desc],
         paymentMethod: w.name,
         total: amountUsd,
@@ -5994,13 +6142,26 @@ Estado: Pagado & Despachado ✓
         status: 'done'
       });
 
-      saveState();
+      saveState(true);
       closeIncomeModal();
       renderWalletsUI();
       renderTransactionsTable();
       renderCierreCajaUI();
+      renderPayrollUI();
+      renderAdminDashboard();
+      renderHomeDashboard();
       alert(`🎉 Ingreso de "${desc}" registrado exitosamente en ${w.name}.`);
     }
+
+    window.openExpenseModalV2 = openExpenseModalV2;
+    window.closeExpenseModalV2 = closeExpenseModalV2;
+    window.selectExpenseWallet = selectExpenseWallet;
+    window.validateExpenseAmount = validateExpenseAmount;
+    window.handleSaveExpenseV2 = handleSaveExpenseV2;
+    window.openIncomeModal = openIncomeModal;
+    window.closeIncomeModal = closeIncomeModal;
+    window.selectIncomeWallet = selectIncomeWallet;
+    window.handleSaveIncome = handleSaveIncome;
 
     // MODAL CHECKOUT DE CAJA (FINALIZAR COBRO)
     let checkoutState = {
@@ -6037,21 +6198,15 @@ Estado: Pagado & Despachado ✓
       const tipBadge = document.getElementById('checkout-tip-badge');
       if (tipBadge) tipBadge.classList.add('hidden');
 
-      const refBs = document.getElementById('checkout-input-ref-bs');
+      const refBs = document.getElementById('checkout-ref-input');
       if (refBs) refBs.value = '';
-      const refUsd = document.getElementById('checkout-input-ref-usd');
+      const refUsd = document.getElementById('checkout-ref-usd-input');
       if (refUsd) refUsd.value = '';
-
-      const cust = selectedPosCustomer || { name: 'Cliente Mostrador', ci: 'V-00000000', phone: 'N/A' };
-      const fCustName = document.getElementById('checkout-fiado-cust-name');
-      const fCustCi = document.getElementById('checkout-fiado-cust-ci');
-      if (fCustName) fCustName.textContent = cust.name;
-      if (fCustCi) fCustCi.textContent = cust.ci || 'Sin CI';
 
       setCheckoutModality('PAGADO');
       setCheckoutCurrencyMode('BS');
-      setCheckoutMethodBs('Pago Móvil');
-      setCheckoutMethodUsd('💵 Efectivo ($)');
+      setCheckoutBsMethod('Pago Móvil');
+      setCheckoutUsdMethod('Efectivo ($)');
       updateCheckoutTotals();
 
       document.getElementById('pos-checkout-modal').classList.remove('hidden');
@@ -6097,10 +6252,10 @@ Estado: Pagado & Despachado ✓
       if (dispRef) dispRef.textContent = `Ref: $${checkoutState.totalUsd.toFixed(2)}`;
       if (rateBadge) rateBadge.textContent = `Tasa ${curr}: Bs. ${rate.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-      const subBs = document.getElementById('checkout-subtotal-bs');
+      const subBs = document.getElementById('checkout-box-total-bs');
       if (subBs) subBs.textContent = `${checkoutState.totalBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} BS`;
-      const subUsd = document.getElementById('checkout-subtotal-usd');
-      if (subUsd) subUsd.textContent = `$${checkoutState.totalUsd.toFixed(2)} USD`;
+      const subUsd = document.getElementById('checkout-box-total-usd');
+      if (subUsd) subUsd.textContent = `$${checkoutState.totalUsd.toFixed(2)}`;
 
       const tipBadge = document.getElementById('checkout-tip-badge');
       if (tipBadge) {
@@ -6112,14 +6267,14 @@ Estado: Pagado & Despachado ✓
         }
       }
 
-      calculateMixtoSplit();
+      updateCheckoutMixtoSplit();
     }
 
     function setCheckoutModality(mod) {
       checkoutState.modality = mod;
 
       document.querySelectorAll('.checkout-modality-btn').forEach(b => {
-        b.classList.remove('active', 'btn-zitos-gradient', 'text-white', 'border-transparent'); b.classList.add('bg-[#FFFDF9]', 'border-[#E8DACB]', 'text-zitos-chocolateSuave');
+        b.className = 'checkout-modality-btn py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-[#FFFDF9] border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
       });
 
       const btnMap = {
@@ -6130,8 +6285,7 @@ Estado: Pagado & Despachado ✓
       };
       const activeBtn = document.getElementById(btnMap[mod]);
       if (activeBtn) {
-        activeBtn.classList.remove('bg-[#1F150F]', 'border-[#3A261B]', 'text-gray-400');
-        activeBtn.classList.add('active', 'bg-[#2E2016]', 'border-[#E5A93C]', 'text-[#E5A93C]');
+        activeBtn.className = 'checkout-modality-btn active py-2 rounded-xl text-center font-bold border transition cursor-pointer btn-zitos-gradient text-white border-transparent shadow-xs';
       }
 
       document.getElementById('checkout-pagado-section')?.classList.add('hidden');
@@ -6151,7 +6305,7 @@ Estado: Pagado & Despachado ✓
       checkoutState.currencyMode = mode;
 
       document.querySelectorAll('.checkout-curr-btn').forEach(b => {
-        b.classList.remove('active', 'btn-zitos-gradient', 'text-white', 'border-transparent'); b.classList.add('bg-[#FFFDF9]', 'border-[#E8DACB]', 'text-zitos-chocolateSuave');
+        b.className = 'checkout-curr-btn py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
       });
 
       const btnMap = {
@@ -6161,74 +6315,65 @@ Estado: Pagado & Despachado ✓
       };
       const activeBtn = document.getElementById(btnMap[mode]);
       if (activeBtn) {
-        activeBtn.classList.remove('bg-[#1F150F]', 'border-[#3A261B]', 'text-gray-400');
-        activeBtn.classList.add('active', 'bg-[#2E2016]', 'border-[#E5A93C]', 'text-[#E5A93C]');
+        activeBtn.className = 'checkout-curr-btn active py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro font-black';
       }
 
-      document.getElementById('checkout-mode-bs')?.classList.add('hidden');
-      document.getElementById('checkout-mode-usd')?.classList.add('hidden');
-      document.getElementById('checkout-mode-mixto')?.classList.add('hidden');
+      document.getElementById('checkout-bs-methods-box')?.classList.add('hidden');
+      document.getElementById('checkout-usd-methods-box')?.classList.add('hidden');
+      document.getElementById('checkout-mixto-box')?.classList.add('hidden');
 
-      if (mode === 'BS') document.getElementById('checkout-mode-bs')?.classList.remove('hidden');
-      if (mode === 'USD') document.getElementById('checkout-mode-usd')?.classList.remove('hidden');
+      if (mode === 'BS') document.getElementById('checkout-bs-methods-box')?.classList.remove('hidden');
+      if (mode === 'USD') document.getElementById('checkout-usd-methods-box')?.classList.remove('hidden');
       if (mode === 'MIXTO') {
-        document.getElementById('checkout-mode-mixto')?.classList.remove('hidden');
-        calculateMixtoSplit();
+        document.getElementById('checkout-mixto-box')?.classList.remove('hidden');
+        updateCheckoutMixtoSplit();
       }
     }
 
-    function setCheckoutMethodBs(m) {
+    function setCheckoutBsMethod(m) {
       checkoutState.methodBs = m;
       document.querySelectorAll('.checkout-method-bs-btn').forEach(b => {
-        b.classList.remove('active', 'btn-zitos-gradient', 'text-white', 'border-transparent'); b.classList.add('bg-[#FFFDF9]', 'border-[#E8DACB]', 'text-zitos-chocolateSuave');
+        b.className = 'checkout-method-bs-btn py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
       });
 
       const btnMap = {
-        'Pago Móvil': 'btn-method-pm',
-        'Efectivo (Bs)': 'btn-method-efectivo-bs',
-        'Punto de venta': 'btn-method-punto'
+        'Pago Móvil': 'method-btn-pagomovil',
+        'Efectivo (Bs)': 'method-btn-efectivo-bs',
+        'Punto de venta': 'method-btn-punto'
       };
       const btn = document.getElementById(btnMap[m]);
       if (btn) {
-        btn.classList.remove('bg-[#1F150F]', 'border-[#3A261B]', 'text-gray-400');
-        btn.classList.add('active', 'bg-[#2E2016]', 'border-[#E5A93C]', 'text-[#E5A93C]');
-      }
-
-      const refCont = document.getElementById('checkout-ref-container-bs');
-      if (refCont) {
-        if (m === 'Efectivo (Bs)') refCont.classList.add('hidden');
-        else refCont.classList.remove('hidden');
+        btn.className = 'checkout-method-bs-btn active py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro';
       }
     }
+    function setCheckoutMethodBs(m) { setCheckoutBsMethod(m); }
 
-    function setCheckoutMethodUsd(m) {
+    function setCheckoutUsdMethod(m) {
       checkoutState.methodUsd = m;
       document.querySelectorAll('.checkout-method-usd-btn').forEach(b => {
-        b.classList.remove('active', 'btn-zitos-gradient', 'text-white', 'border-transparent'); b.classList.add('bg-[#FFFDF9]', 'border-[#E8DACB]', 'text-zitos-chocolateSuave');
+        b.className = 'checkout-method-usd-btn py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
       });
 
       const btnMap = {
-        '💵 Efectivo ($)': 'btn-method-cash-usd',
-        '🏛️ Zelle': 'btn-method-zelle',
-        '📱 Zinli': 'btn-method-zinli',
-        '🪙 Binance / USDT': 'btn-method-binance'
+        'Efectivo ($)': 'method-btn-efectivo-usd',
+        '💵 Efectivo ($)': 'method-btn-efectivo-usd',
+        'Zelle': 'method-btn-zelle',
+        '🏛️ Zelle': 'method-btn-zelle',
+        'Zinli': 'method-btn-zinli',
+        '📱 Zinli': 'method-btn-zinli',
+        'Binance / USDT': 'method-btn-binance',
+        '🪙 Binance / USDT': 'method-btn-binance'
       };
       const btn = document.getElementById(btnMap[m]);
       if (btn) {
-        btn.classList.remove('bg-[#1F150F]', 'border-[#3A261B]', 'text-gray-400');
-        btn.classList.add('active', 'bg-[#2E2016]', 'border-[#E5A93C]', 'text-[#E5A93C]');
-      }
-
-      const refCont = document.getElementById('checkout-ref-container-usd');
-      if (refCont) {
-        if (m === '💵 Efectivo ($)') refCont.classList.add('hidden');
-        else refCont.classList.remove('hidden');
+        btn.className = 'checkout-method-usd-btn active py-2 rounded-xl text-center font-bold border transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro';
       }
     }
+    function setCheckoutMethodUsd(m) { setCheckoutUsdMethod(m); }
 
-    function calculateMixtoSplit() {
+    function updateCheckoutMixtoSplit() {
       const partUsdInp = document.getElementById('checkout-mixto-usd');
-      const partBsInp = document.getElementById('checkout-mixto-bs');
+      const partBsInp = document.getElementById('checkout-mixto-remain-bs');
       if (!partUsdInp || !partBsInp) return;
 
       const partUsd = parseFloat(partUsdInp.value) || 0;
@@ -6238,6 +6383,13 @@ Estado: Pagado & Despachado ✓
 
       partBsInp.value = `${remainBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs.`;
     }
+    function calculateMixtoSplit() { updateCheckoutMixtoSplit(); }
+
+    window.setCheckoutBsMethod = setCheckoutBsMethod;
+    window.setCheckoutUsdMethod = setCheckoutUsdMethod;
+    window.setCheckoutModality = setCheckoutModality;
+    window.setCheckoutCurrencyMode = setCheckoutCurrencyMode;
+    window.updateCheckoutMixtoSplit = updateCheckoutMixtoSplit;
 
     // FINALIZAR COBRO CON CONTROL DE INVENTARIO Y FINANZAS
     function finalizeCheckoutSale() {
@@ -6267,26 +6419,24 @@ Estado: Pagado & Despachado ✓
       if (checkoutState.modality === 'PAGADO') {
         if (checkoutState.currencyMode === 'BS') {
           finalMethod = checkoutState.methodBs;
-          finalRef = document.getElementById('checkout-input-ref-bs')?.value.trim() || '';
+          finalRef = document.getElementById('checkout-ref-input')?.value.trim() || '';
         } else if (checkoutState.currencyMode === 'USD') {
           finalMethod = checkoutState.methodUsd;
-          finalRef = document.getElementById('checkout-input-ref-usd')?.value.trim() || '';
+          finalRef = document.getElementById('checkout-ref-usd-input')?.value.trim() || '';
         } else if (checkoutState.currencyMode === 'MIXTO') {
           const partUsd = parseFloat(document.getElementById('checkout-mixto-usd')?.value) || 0;
-          const mUsd = document.getElementById('checkout-mixto-method-usd')?.value || 'Efectivo $';
-          const mBs = document.getElementById('checkout-mixto-method-bs')?.value || 'Pago Móvil';
-          finalMethod = `Mixto ($${partUsd.toFixed(2)} en ${mUsd} + Bs en ${mBs})`;
-          finalRef = document.getElementById('checkout-mixto-ref')?.value.trim() || '';
+          finalMethod = `Mixto ($${partUsd.toFixed(2)} USD + Bs)`;
+          finalRef = document.getElementById('checkout-ref-input')?.value.trim() || '';
         }
       } else if (checkoutState.modality === 'FIADO') {
         finalMethod = '📑 Venta a Crédito (Fiado)';
-        finalRef = document.getElementById('checkout-fiado-notes')?.value.trim() || 'Fiado';
+        finalRef = document.getElementById('checkout-fiado-note')?.value.trim() || 'Fiado';
       } else if (checkoutState.modality === 'CORTESIA') {
         finalMethod = '🎁 Cortesía de la Casa';
-        finalRef = document.getElementById('checkout-cortesia-notes')?.value.trim() || 'Degustación';
+        finalRef = document.getElementById('checkout-cortesia-note')?.value.trim() || 'Degustación';
       } else if (checkoutState.modality === 'INTERCAMBIO') {
         finalMethod = '🤝 Alianza / Canje Comercial';
-        finalRef = document.getElementById('checkout-intercambio-notes')?.value.trim() || 'Canje';
+        finalRef = document.getElementById('checkout-intercambio-note')?.value.trim() || 'Canje';
       }
 
       let totalCost = 0;
@@ -6395,7 +6545,7 @@ Estado: Pagado & Despachado ✓
         }
       }
 
-      saveState();
+      saveState(true);
       closePosCheckoutModal();
       clearPosCart();
 
@@ -6407,6 +6557,8 @@ Estado: Pagado & Despachado ✓
       renderAdminInventoryTable();
       renderCustomersTable();
       renderPosProductsGrid();
+      if (typeof renderPayrollUI === 'function') renderPayrollUI();
+      if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
 
       lastCompletedSale = saleRecord;
       showReceiptModal(saleRecord);
