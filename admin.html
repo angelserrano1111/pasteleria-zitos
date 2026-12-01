@@ -410,7 +410,7 @@
   <!-- ========================================================= -->
   <!-- VISTA 2: PANEL DE ADMINISTRACIÓN - ESTILO CLARO PASTEL    -->
   <!-- ========================================================= -->
-  <div id="admin-dashboard-view" class="hidden min-h-screen flex flex-col bg-gradient-to-b from-[#FFF9F5] via-[#FFFDFB] to-[#FBF4EC] text-zitos-chocolateTexto">
+  <div id="admin-dashboard-view" class="hidden min-h-screen flex flex-col overflow-x-hidden bg-gradient-to-b from-[#FFF9F5] via-[#FFFDFB] to-[#FBF4EC] text-zitos-chocolateTexto">
     
     <!-- TOPBAR CON IDENTIDAD DEL LOGO ZITOS (CÁLIDO, CLARO Y LEGIBLE) -->
     <header class="bg-gradient-to-r from-[#FFF8EE] via-[#FFFBF5] to-[#FFF5EB] border-b border-[#EEDBCA] sticky top-0 z-40 px-4 sm:px-6 py-3 shadow-xs">
@@ -504,56 +504,65 @@
       <!-- ========================================== -->
       <section id="admin-sec-inicio" class="space-y-6">
 
-        <!-- HERO PORTADA CENTRAL CON EL LOGO GRANDE DE ZITOS -->
-        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FFF8EE] via-white to-[#FFF0F6] border border-[#EEDBCA] shadow-sm px-6 py-8 sm:py-10 text-center">
-          <!-- Detalles decorativos cálidos de fondo -->
-          <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-zitos-rosa/10 blur-3xl"></div>
-          <div class="pointer-events-none absolute -bottom-24 -right-20 w-72 h-72 rounded-full bg-zitos-dorado/15 blur-3xl"></div>
+        <!-- FONDO FULL-BLEED DE POSTRES ROSA DEBAJO DEL BANNER PRINCIPAL -->
+        <div class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-4 sm:-mt-6 py-8 sm:py-12 px-4 sm:px-8 overflow-hidden border-b border-[#F7D3E1] shadow-inner">
+          <!-- Imagen de cupcakes, donas y chocolates detrás de todo el banner -->
+          <img src="/hero-postres-bg.jpg" alt="Fondo Pastelería Zitos"
+               class="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-105">
+          <!-- Velo muy sutil para armonizar bordes con la página sin tapar los postres -->
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FFE8F1]/20 via-transparent to-[#FFF9F5]/40"></div>
 
-          <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center space-y-5">
-            <!-- Franja superior: Saludo, fecha y tasa BCV en vivo -->
-            <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
-              <span id="home-greeting-pill" class="px-3.5 py-1.5 rounded-full bg-white/90 text-zitos-chocolateTexto border border-[#E8DACB] shadow-2xs">
-                🧁 Bienvenido a ZITOS
-              </span>
-              <span id="home-date-pill" class="px-3.5 py-1.5 rounded-full bg-[#FFF7EC] text-zitos-doradoOscuro border border-[#F0DCC0]">
-                Hoy
-              </span>
-              <span id="home-bcv-pill" class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">
-                BCV: Bs. --
-              </span>
-            </div>
+          <!-- HERO PORTADA CENTRAL FLOTANDO ENCIMA DEL FONDO DE POSTRES -->
+          <div class="relative z-10 max-w-4xl mx-auto overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#FFF8EE]/90 via-white/88 to-[#FFF0F6]/90 backdrop-blur-md border border-white/80 shadow-2xl shadow-rose-900/15 px-6 py-8 sm:py-10 text-center">
+            <!-- Detalles decorativos cálidos sutiles -->
+            <div class="pointer-events-none absolute -top-20 -left-20 w-64 h-64 rounded-full bg-zitos-rosa/10 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -right-20 w-72 h-72 rounded-full bg-zitos-dorado/15 blur-3xl"></div>
 
-            <!-- LOGO PROTAGONISTA EN GRANDE EN EL CENTRO -->
-            <div class="relative py-2">
-              <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-zitos-rosa/30 via-zitos-dorado/25 to-zitos-rosa/20 blur-2xl scale-110"></div>
-              <img src="/logo-muffin.jpg" alt="Pastelería y Dulcería Zitos"
-                   class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover shadow-2xl border-4 border-white ring-4 ring-zitos-rosa/40 mx-auto">
-            </div>
+            <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center space-y-5">
+              <!-- Franja superior: Saludo, fecha y tasa BCV en vivo -->
+              <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+                <span id="home-greeting-pill" class="px-3.5 py-1.5 rounded-full bg-white/95 text-zitos-chocolateTexto border border-[#E8DACB] shadow-2xs">
+                  🧁 Bienvenido a ZITOS
+                </span>
+                <span id="home-date-pill" class="px-3.5 py-1.5 rounded-full bg-[#FFF7EC] text-zitos-doradoOscuro border border-[#F0DCC0]">
+                  Hoy
+                </span>
+                <span id="home-bcv-pill" class="px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono">
+                  BCV: Bs. --
+                </span>
+              </div>
 
-            <!-- Título y subtítulo de portada -->
-            <div class="space-y-1.5">
-              <p class="text-[11px] font-black uppercase tracking-[0.25em] text-zitos-rosa">Panel Central de Gestión</p>
-              <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#2D180C] tracking-tight">
-                Pastelería & Dulcería ZITOS
-              </h2>
-              <p class="text-xs sm:text-sm text-[#7A5A43] max-w-xl mx-auto">
-                Controla tu vitrina, ventas en caja, pedidos de cocina, clientes y finanzas desde un solo lugar.
-              </p>
-            </div>
+              <!-- LOGO PROTAGONISTA EN GRANDE EN EL CENTRO -->
+              <div class="relative py-2">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-zitos-rosa/30 via-zitos-dorado/25 to-zitos-rosa/20 blur-2xl scale-110"></div>
+                <img src="/logo-muffin.jpg" alt="Pastelería y Dulcería Zitos"
+                     class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover shadow-2xl border-4 border-white ring-4 ring-zitos-rosa/40 mx-auto">
+              </div>
 
-            <!-- Acciones rápidas principales -->
-            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-              <button type="button" onclick="switchAdminTab('caja')" class="px-6 py-3 rounded-2xl btn-zitos-gradient text-white text-xs sm:text-sm font-black shadow-lg hover:brightness-105 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-                <span>🛒 Abrir Caja (POS)</span>
-              </button>
-              <button type="button" onclick="switchAdminTab('pedidos')" class="px-5 py-3 rounded-2xl bg-white hover:bg-[#FFF5EB] text-zitos-chocolateTexto border border-[#E0CEBE] text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-2 cursor-pointer">
-                <span>🛎️ Ver Pedidos Cocina</span>
-                <span id="home-hero-orders-badge" class="px-2 py-0.5 rounded-full bg-zitos-rosaPastel text-zitos-rosa text-[11px] font-black">0</span>
-              </button>
-              <a href="/pedir" target="_blank" class="px-5 py-3 rounded-2xl bg-[#FFFDF9] hover:bg-zitos-rosaPastel/60 text-zitos-chocolateSuave hover:text-zitos-rosa border border-[#E8DACB] text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-2">
-                <span>🌐 Ir a Tienda Pública</span>
-              </a>
+              <!-- Título y subtítulo de portada -->
+              <div class="space-y-1.5">
+                <p class="text-[11px] font-black uppercase tracking-[0.25em] text-zitos-rosa">Panel Central de Gestión</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-[#2D180C] tracking-tight">
+                  Pastelería & Dulcería ZITOS
+                </h2>
+                <p class="text-xs sm:text-sm text-[#7A5A43] max-w-xl mx-auto">
+                  Controla tu vitrina, ventas en caja, pedidos de cocina, clientes y finanzas desde un solo lugar.
+                </p>
+              </div>
+
+              <!-- Acciones rápidas principales -->
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button type="button" onclick="switchAdminTab('caja')" class="px-6 py-3 rounded-2xl btn-zitos-gradient text-white text-xs sm:text-sm font-black shadow-lg hover:brightness-105 active:scale-95 transition flex items-center gap-2 cursor-pointer">
+                  <span>🛒 Abrir Caja (POS)</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('pedidos')" class="px-5 py-3 rounded-2xl bg-white hover:bg-[#FFF5EB] text-zitos-chocolateTexto border border-[#E0CEBE] text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-2 cursor-pointer">
+                  <span>🛎️ Ver Pedidos Cocina</span>
+                  <span id="home-hero-orders-badge" class="px-2 py-0.5 rounded-full bg-zitos-rosaPastel text-zitos-rosa text-[11px] font-black">0</span>
+                </button>
+                <a href="/pedir" target="_blank" class="px-5 py-3 rounded-2xl bg-[#FFFDF9] hover:bg-zitos-rosaPastel/60 text-zitos-chocolateSuave hover:text-zitos-rosa border border-[#E8DACB] text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-2">
+                  <span>🌐 Ir a Tienda Pública</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
