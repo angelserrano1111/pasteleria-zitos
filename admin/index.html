@@ -881,14 +881,59 @@
         <!-- SUBTAB 2: NÓMINA Y PAGOS (PALETA ZITOS)       -->
         <!-- ============================================== -->
         <div id="fin-subview-nomina" class="hidden space-y-6">
+
+          <!-- MONITOR EJECUTIVO: GANANCIAS VS NÓMINA (DECISIÓN DE PERSONAL) -->
+          <div class="bg-gradient-to-br from-[#FFFDF9] via-white to-[#FFF5F8] p-5 sm:p-6 rounded-3xl border border-[#E8DACB] shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#F0E4D8]">
+              <div>
+                <h4 class="font-bold text-base text-zitos-chocolateTexto flex items-center gap-2">
+                  <span>📊</span> Salud Financiera: Ganancias vs. Nómina
+                </h4>
+                <p class="text-xs text-zitos-chocolateSuave">Cada sueldo o vale liquidado se descuenta automáticamente de la ganancia real de la pastelería</p>
+              </div>
+              <span id="payroll-health-badge" class="px-3 py-1.5 rounded-full text-xs font-black border bg-emerald-50 text-emerald-700 border-emerald-200 shrink-0">
+                🟢 Evaluando...
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div class="p-4 rounded-2xl bg-white border border-[#E8DACB] space-y-1">
+                <p class="text-[10px] font-bold text-[#7A5A43] uppercase">Ganancia Producción (Sin Nómina)</p>
+                <p id="payroll-kpi-gross-profit" class="font-mono text-xl font-black text-emerald-700">$0.00</p>
+                <p class="text-[10px] text-gray-500">Ventas menos insumos y gastos</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-[#FFD0DE] space-y-1">
+                <p class="text-[10px] font-bold text-rose-700 uppercase">Nómina Pagada (Descontada)</p>
+                <p id="payroll-kpi-paid-total" class="font-mono text-xl font-black text-rose-600">-$0.00</p>
+                <p id="payroll-kpi-paid-sub" class="text-[10px] text-gray-500">Ya restado de tu ganancia</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-[#FCE6B3] space-y-1">
+                <p class="text-[10px] font-bold text-zitos-doradoOscuro uppercase">Sueldos Asignados / Pendientes</p>
+                <p id="payroll-kpi-committed" class="font-mono text-xl font-black text-zitos-doradoOscuro">$0.00</p>
+                <p id="payroll-kpi-pending-sub" class="text-[10px] text-amber-700 font-semibold">Pendiente por liquidar: $0.00</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-gradient-to-br from-[#EBFBF3] to-white border-2 border-emerald-300 space-y-1" id="payroll-kpi-net-card">
+                <p class="text-[10px] font-bold text-emerald-800 uppercase">Ganancia Neta Libre</p>
+                <p id="payroll-kpi-net-profit" class="font-mono text-xl font-black text-emerald-700">$0.00</p>
+                <p id="payroll-kpi-net-sub" class="text-[10px] text-emerald-700 font-semibold">Disponible tras pagar sueldos</p>
+              </div>
+            </div>
+
+            <!-- Semáforo de recomendación para contratar / reducir personal -->
+            <div id="payroll-health-advice" class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 font-medium flex items-start gap-2.5">
+              <span class="text-base leading-none">💡</span>
+              <span id="payroll-health-advice-text">Asigna el sueldo a cada empleado con el lápiz ✏️ para ver si tus ganancias cubren la nómina.</span>
+            </div>
+          </div>
+
           <div class="bg-white p-5 sm:p-6 rounded-3xl border border-[#E8DACB] shadow-xs space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-[#F0E4D8]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F0E4D8]">
               <div>
                 <h4 class="font-bold text-base text-zitos-chocolateTexto">Nómina - Cuenta Corriente</h4>
-                <p class="text-xs text-zitos-chocolateSuave">Saldo acumulado por colaborador, vales, anticipos y liquidaciones de turno</p>
+                <p class="text-xs text-zitos-chocolateSuave">Usa el lápiz ✏️ en cada empleado para asignar su sueldo, luego liquida desde tus ganancias</p>
               </div>
-              <span class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold">
-                Equipo Zitos (4)
+              <span id="payroll-team-count-badge" class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold">
+                Equipo Zitos (0)
               </span>
             </div>
 
@@ -938,24 +983,24 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div class="p-4 bg-[#FFFDF9] rounded-2xl border border-[#E8DACB] space-y-1">
-                <p class="text-[10px] text-gray-500 uppercase font-bold">UTILIDAD NETA ESTIMADA</p>
-                <h4 id="rent-net-profit" class="text-2xl font-black text-emerald-600 font-mono">$8,270.00</h4>
-                <p class="text-[10px] text-gray-500">Mes en curso</p>
+                <p class="text-[10px] text-gray-500 uppercase font-bold">UTILIDAD NETA REAL</p>
+                <h4 id="rent-net-profit" class="text-2xl font-black text-emerald-600 font-mono">$0.00</h4>
+                <p class="text-[10px] text-gray-500">Después de gastos y nómina</p>
               </div>
               <div class="p-4 bg-[#FFFDF9] rounded-2xl border border-[#E8DACB] space-y-1">
                 <p class="text-[10px] text-gray-500 uppercase font-bold">RENTABILIDAD PROMEDIO</p>
-                <h4 class="text-2xl font-black text-zitos-doradoOscuro font-mono">66.4%</h4>
-                <p class="text-[10px] text-emerald-600 font-medium">Alta rentabilidad</p>
+                <h4 id="rent-avg-margin" class="text-2xl font-black text-zitos-doradoOscuro font-mono">0%</h4>
+                <p class="text-[10px] text-emerald-600 font-medium">Margen neto sobre ventas</p>
               </div>
               <div class="p-4 bg-[#FFFDF9] rounded-2xl border border-[#E8DACB] space-y-1">
-                <p class="text-[10px] text-gray-500 uppercase font-bold">PUNTO DE EQUILIBRIO</p>
-                <h4 class="text-2xl font-black text-zitos-chocolateTexto font-mono">$1,850.00</h4>
-                <p class="text-[10px] text-gray-500">Superado exitosamente</p>
+                <p class="text-[10px] text-gray-500 uppercase font-bold">NÓMINA + GASTOS</p>
+                <h4 id="rent-total-outflow" class="text-2xl font-black text-rose-600 font-mono">$0.00</h4>
+                <p id="rent-payroll-share" class="text-[10px] text-gray-500">Nómina pagada: $0.00</p>
               </div>
               <div class="p-4 bg-[#FFFDF9] rounded-2xl border border-[#E8DACB] space-y-1">
                 <p class="text-[10px] text-gray-500 uppercase font-bold">TICKET PROMEDIO</p>
-                <h4 class="text-2xl font-black text-zitos-rosa font-mono">$32.50</h4>
-                <p class="text-[10px] text-gray-500">Por compra en caja</p>
+                <h4 id="rent-avg-ticket" class="text-2xl font-black text-zitos-rosa font-mono">$0.00</h4>
+                <p class="text-[10px] text-gray-500">Por venta registrada</p>
               </div>
             </div>
 
@@ -2196,6 +2241,62 @@
     </div>
   </div>
 
+  <!-- MODAL: ASIGNAR / EDITAR SUELDO DE EMPLEADO -->
+  <div id="edit-salary-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white text-zitos-chocolateTexto rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative border border-[#E8DACB] my-auto">
+      <div class="flex items-start justify-between pb-2 border-b border-[#F0E4D8]">
+        <div>
+          <h3 class="text-base font-bold font-serif text-zitos-chocolateTexto">✏️ Sueldo de <span id="sal-emp-name" class="text-zitos-rosa">Colaborador</span></h3>
+          <p id="sal-emp-role" class="text-xs text-zitos-chocolateSuave">Asigna su sueldo base y el saldo por pagar</p>
+        </div>
+        <button type="button" onclick="closeEditSalaryModal()" class="text-gray-400 hover:text-rose-500 text-2xl font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <form onsubmit="handleSaveEmployeeSalary(event)" class="space-y-3.5 text-xs">
+        <input type="hidden" id="sal-emp-id">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-zitos-chocolateSuave uppercase text-[10px] mb-1">Sueldo Asignado ($ USD):</label>
+            <input type="number" id="sal-base-usd" step="0.5" min="0" required oninput="updateSalaryModalPreview()" placeholder="Ej: 60.00"
+                   class="w-full px-3 py-2.5 bg-[#FFFDF9] border-2 border-[#E8DACB] focus:border-zitos-rosa rounded-xl text-zitos-chocolateTexto font-mono font-black text-base outline-none">
+            <p id="sal-base-bs-preview" class="text-[10px] text-emerald-700 font-mono font-bold mt-1">≈ Bs. 0,00</p>
+          </div>
+          <div>
+            <label class="block font-bold text-zitos-chocolateSuave uppercase text-[10px] mb-1">Frecuencia de Pago:</label>
+            <select id="sal-frequency" class="w-full px-3 py-2.5 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-zitos-chocolateTexto font-bold outline-none focus:border-zitos-rosa">
+              <option value="Semanal">Semanal</option>
+              <option value="Quincenal">Quincenal</option>
+              <option value="Mensual">Mensual</option>
+              <option value="Por Turno">Por Turno</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#FFF8EE] border border-[#FCE6B3] space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-zitos-chocolateTexto text-[11px]">Saldo Acumulado a Pagar ($ USD):</label>
+            <button type="button" onclick="copyBaseSalaryToPending()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-100 text-zitos-doradoOscuro border border-amber-300 text-[10px] font-bold transition cursor-pointer">
+              = Cargar sueldo ahora
+            </button>
+          </div>
+          <input type="number" id="sal-pending-usd" step="0.5" min="0" oninput="updateSalaryModalPreview()" placeholder="0.00"
+                 class="w-full px-3 py-2 bg-white border border-[#E8DACB] focus:border-zitos-rosa rounded-xl text-zitos-chocolateTexto font-mono font-bold text-sm outline-none">
+          <p id="sal-pending-bs-preview" class="text-[10px] text-[#7A5A43] font-mono">Equivalente por liquidar: Bs. 0,00</p>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-[#F0E4D8]">
+          <button type="button" onclick="closeEditSalaryModal()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-[#FFD0DE] text-xs font-bold transition cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl btn-zitos-gradient text-white text-xs font-black transition shadow-md cursor-pointer hover:brightness-105 active:scale-95">
+            💾 Guardar Sueldo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: LIQUIDAR SALDO NÓMINA (PALETA ZITOS) -->
   <div id="liquidar-nomina-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white text-zitos-chocolateTexto rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative border border-[#E8DACB] my-auto">
@@ -2801,6 +2902,25 @@
       if (finCostEl) finCostEl.textContent = `$${todayCost.toFixed(2)}`;
       const finProfitEl = document.getElementById('fin-breakdown-profit');
       if (finProfitEl) finProfitEl.textContent = `+$${todayProfit.toFixed(2)}`;
+
+      // Actualizar Dashboard de Rentabilidad con cifras reales (descontando gastos y sueldos pagados)
+      const metrics = typeof getBakeryProfitMetrics === 'function' ? getBakeryProfitMetrics() : null;
+      if (metrics) {
+        const rentNetEl = document.getElementById('rent-net-profit');
+        const rentMarginEl = document.getElementById('rent-avg-margin');
+        const rentOutEl = document.getElementById('rent-total-outflow');
+        const rentPayShareEl = document.getElementById('rent-payroll-share');
+        const rentTicketEl = document.getElementById('rent-avg-ticket');
+
+        if (rentNetEl) {
+          rentNetEl.textContent = `${metrics.netProfitAfterPayroll < 0 ? '-' : ''}$${Math.abs(metrics.netProfitAfterPayroll).toFixed(2)}`;
+          rentNetEl.className = `text-2xl font-black font-mono ${metrics.netProfitAfterPayroll >= 0 ? 'text-emerald-600' : 'text-rose-600'}`;
+        }
+        if (rentMarginEl) rentMarginEl.textContent = `${metrics.netMarginPct.toFixed(1)}%`;
+        if (rentOutEl) rentOutEl.textContent = `$${(metrics.operatingExpensesUsd + metrics.payrollPaidUsd).toFixed(2)}`;
+        if (rentPayShareEl) rentPayShareEl.textContent = `Nómina pagada: $${metrics.payrollPaidUsd.toFixed(2)} · Gastos: $${metrics.operatingExpensesUsd.toFixed(2)}`;
+        if (rentTicketEl) rentTicketEl.textContent = `$${metrics.avgTicketUsd.toFixed(2)}`;
+      }
 
       renderChart();
       renderExpensesTable();
@@ -5194,42 +5314,219 @@ Estado: Pagado & Despachado ✓
       alert(`🎉 Saldo de ${rec.customerName} liquidado correctamente.`);
     }
 
-    // RENDERIZAR NÓMINA (EXACTO A PANDA FRAME 01:10)
+    // CÁLCULO FINANCIERO CENTRAL: GANANCIAS DE LA PASTELERÍA VS. NÓMINA
+    function getBakeryProfitMetrics() {
+      const rate = getActiveRate();
+      let totalSalesUsd = 0;
+      let totalCogsUsd = 0;
+      let salesCount = 0;
+
+      (orders || []).forEach(o => {
+        const amt = Number(o.total || 0);
+        if (amt > 0) {
+          totalSalesUsd += amt;
+          totalCogsUsd += Number(o.cost !== undefined ? o.cost : (amt * 0.38));
+          salesCount++;
+        }
+      });
+
+      let operatingExpensesUsd = 0;
+      let payrollExpensesUsd = 0;
+      (expenses || []).forEach(e => {
+        const amt = Number(e.amount || 0);
+        if (String(e.category || '').toLowerCase() === 'nómina' || String(e.category || '').toLowerCase() === 'nomina') {
+          payrollExpensesUsd += amt;
+        } else {
+          operatingExpensesUsd += amt;
+        }
+      });
+
+      // También sumar pagos históricos en payrollHistory que no estuvieran duplicados en expenses
+      const historyPaidUsd = (payrollHistory || []).reduce((sum, h) => sum + Math.abs(Number(h.amountUsd || 0)), 0);
+      const payrollPaidUsd = Math.max(payrollExpensesUsd, historyPaidUsd);
+
+      const grossProfitBeforePayroll = totalSalesUsd - totalCogsUsd - operatingExpensesUsd;
+      const netProfitAfterPayroll = grossProfitBeforePayroll - payrollPaidUsd;
+      const netMarginPct = totalSalesUsd > 0 ? ((netProfitAfterPayroll / totalSalesUsd) * 100) : 0;
+      const avgTicketUsd = salesCount > 0 ? (totalSalesUsd / salesCount) : 0;
+
+      const totalAssignedSalaryUsd = (payroll || []).reduce((sum, p) => sum + Number(p.salaryUsd || 0), 0);
+      const totalPendingPayrollUsd = (payroll || []).reduce((sum, p) => sum + Number(p.pendingUsd || 0), 0);
+
+      return {
+        rate,
+        totalSalesUsd,
+        totalCogsUsd,
+        operatingExpensesUsd,
+        payrollPaidUsd,
+        grossProfitBeforePayroll,
+        netProfitAfterPayroll,
+        netMarginPct,
+        avgTicketUsd,
+        totalAssignedSalaryUsd,
+        totalPendingPayrollUsd
+      };
+    }
+
+    function ensurePayrollSyncedWithEmployees() {
+      if (!Array.isArray(employees)) return;
+      if (!Array.isArray(payroll)) payroll = [];
+      employees.forEach(emp => {
+        const existing = payroll.find(p => String(p.id) === String(emp.id));
+        if (existing) {
+          existing.name = emp.name;
+          existing.role = emp.role;
+          existing.area = emp.area;
+          existing.shift = emp.shift;
+          existing.phone = emp.phone;
+          existing.status = emp.status || 'active';
+        } else {
+          payroll.push({
+            id: emp.id,
+            name: emp.name,
+            role: emp.role,
+            area: emp.area,
+            shift: emp.shift,
+            phone: emp.phone,
+            status: emp.status || 'active',
+            salaryUsd: 0,
+            salaryFrequency: 'Semanal',
+            pendingUsd: 0,
+            pendingBs: 0,
+            servicesCount: 0,
+            salesCount: 0
+          });
+        }
+      });
+    }
+
+    // RENDERIZAR NÓMINA Y SALUD FINANCIERA (GANANCIAS VS. SUELDOS)
     function renderPayrollUI() {
+      ensurePayrollSyncedWithEmployees();
       const container = document.getElementById('payroll-cards-container');
       const historyTbody = document.getElementById('payroll-history-tbody');
+      const rate = getActiveRate();
+
+      // 1. Actualizar Monitor Ejecutivo: Ganancias vs. Nómina
+      const m = getBakeryProfitMetrics();
+      const teamBadge = document.getElementById('payroll-team-count-badge');
+      if (teamBadge) teamBadge.textContent = `Equipo Zitos (${payroll.length})`;
+
+      const grossEl = document.getElementById('payroll-kpi-gross-profit');
+      const paidEl = document.getElementById('payroll-kpi-paid-total');
+      const commEl = document.getElementById('payroll-kpi-committed');
+      const pendSubEl = document.getElementById('payroll-kpi-pending-sub');
+      const netEl = document.getElementById('payroll-kpi-net-profit');
+      const netSubEl = document.getElementById('payroll-kpi-net-sub');
+      const netCard = document.getElementById('payroll-kpi-net-card');
+      const healthBadge = document.getElementById('payroll-health-badge');
+      const adviceBox = document.getElementById('payroll-health-advice');
+      const adviceText = document.getElementById('payroll-health-advice-text');
+
+      if (grossEl) grossEl.textContent = `${m.grossProfitBeforePayroll < 0 ? '-' : ''}$${Math.abs(m.grossProfitBeforePayroll).toFixed(2)}`;
+      if (paidEl) paidEl.textContent = `-$${m.payrollPaidUsd.toFixed(2)}`;
+      if (commEl) commEl.textContent = `$${m.totalAssignedSalaryUsd.toFixed(2)}`;
+      if (pendSubEl) pendSubEl.textContent = `Pendiente por liquidar: $${m.totalPendingPayrollUsd.toFixed(2)}`;
+
+      if (netEl) {
+        netEl.textContent = `${m.netProfitAfterPayroll < 0 ? '-' : ''}$${Math.abs(m.netProfitAfterPayroll).toFixed(2)}`;
+        netEl.className = `font-mono text-xl font-black ${m.netProfitAfterPayroll >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+      }
+      if (netCard) {
+        netCard.className = m.netProfitAfterPayroll >= 0
+          ? 'p-4 rounded-2xl bg-gradient-to-br from-[#EBFBF3] to-white border-2 border-emerald-300 space-y-1'
+          : 'p-4 rounded-2xl bg-gradient-to-br from-rose-50 to-white border-2 border-rose-300 space-y-1';
+      }
+      if (netSubEl) {
+        netSubEl.textContent = m.netProfitAfterPayroll >= 0
+          ? 'Ganancia real disponible en tu negocio'
+          : '⚠️ Déficit: la nómina supera la ganancia';
+        netSubEl.className = `text-[10px] font-bold ${m.netProfitAfterPayroll >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+      }
+
+      // Semáforo de decisión de personal
+      const totalPayrollLoad = m.payrollPaidUsd + m.totalPendingPayrollUsd;
+      const ratio = m.grossProfitBeforePayroll > 0 ? ((totalPayrollLoad / m.grossProfitBeforePayroll) * 100) : (totalPayrollLoad > 0 ? 150 : 0);
+
+      if (healthBadge && adviceBox && adviceText) {
+        if (m.totalAssignedSalaryUsd === 0 && totalPayrollLoad === 0) {
+          healthBadge.textContent = '📝 Asigna los sueldos';
+          healthBadge.className = 'px-3 py-1.5 rounded-full text-xs font-black border bg-amber-50 text-amber-800 border-amber-200 shrink-0';
+          adviceBox.className = 'p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs text-amber-900 font-medium flex items-start gap-2.5';
+          adviceText.textContent = 'Pulsa el lápiz ✏️ en cada empleado para asignarle su sueldo. Así el sistema comparará automáticamente tus ganancias contra el costo del equipo.';
+        } else if (m.netProfitAfterPayroll < 0 || ratio >= 85) {
+          const faltante = Math.max(0, totalPayrollLoad - m.grossProfitBeforePayroll);
+          healthBadge.textContent = '🔴 Alerta: Nómina muy alta';
+          healthBadge.className = 'px-3 py-1.5 rounded-full text-xs font-black border bg-rose-50 text-rose-700 border-rose-300 shrink-0';
+          adviceBox.className = 'p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-semibold flex items-start gap-2.5';
+          adviceText.textContent = `Atención: la nómina ($${totalPayrollLoad.toFixed(2)}) está superando o agotando la ganancia producida ($${m.grossProfitBeforePayroll.toFixed(2)}). ${faltante > 0 ? `Faltan $${faltante.toFixed(2)} en ganancia para cubrirla. ` : ''}No conviene contratar más personal; evalúa ajustar turnos, gastos o reducir personal.`;
+        } else if (ratio >= 55) {
+          healthBadge.textContent = '🟡 Margen ajustado';
+          healthBadge.className = 'px-3 py-1.5 rounded-full text-xs font-black border bg-amber-50 text-amber-800 border-amber-300 shrink-0';
+          adviceBox.className = 'p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 font-medium flex items-start gap-2.5';
+          adviceText.textContent = `La nómina consume el ${ratio.toFixed(0)}% de tu ganancia. El negocio cubre los sueldos actuales, pero conviene incrementar ventas antes de incorporar nuevos empleados.`;
+        } else {
+          healthBadge.textContent = '🟢 Negocio saludable';
+          healthBadge.className = 'px-3 py-1.5 rounded-full text-xs font-black border bg-emerald-50 text-emerald-700 border-emerald-300 shrink-0';
+          adviceBox.className = 'p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 font-medium flex items-start gap-2.5';
+          adviceText.textContent = `¡Excelente equilibrio! La nómina solo representa el ${ratio.toFixed(0)}% de tu ganancia y te quedan $${m.netProfitAfterPayroll.toFixed(2)} libres. Tienes margen financiero saludable para mantener o ampliar equipo.`;
+        }
+      }
+
       if (!container) return;
 
-      container.innerHTML = payroll.map(emp => `
-        <div class="bg-white border border-[#E8DACB] hover:border-zitos-dorado p-4 rounded-3xl space-y-4 shadow-xs">
-          <div class="flex items-center justify-between pb-2 border-b border-[#F0E4D8]">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-2xl bg-rose-50 text-zitos-rosa border border-[#FFD0DE] flex items-center justify-center font-bold text-sm">
-                ${emp.name.charAt(0)}
+      container.innerHTML = payroll.map(emp => {
+        const pendingUsd = Number(emp.pendingUsd || 0);
+        const pendingBs = pendingUsd * rate;
+        emp.pendingBs = pendingBs;
+        const salaryUsd = Number(emp.salaryUsd || 0);
+        const freq = emp.salaryFrequency || 'Semanal';
+        const isActive = emp.status !== 'break';
+        const initials = (emp.name || 'E').trim().split(/\s+/).slice(0, 2).map(n => n[0] || '').join('').toUpperCase();
+
+        return `
+        <div class="bg-white border border-[#E8DACB] hover:border-zitos-dorado p-4 rounded-3xl space-y-3.5 shadow-xs transition">
+          <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#F0E4D8]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-2xl bg-rose-50 text-zitos-rosa border border-[#FFD0DE] flex items-center justify-center font-bold text-xs shrink-0">
+                ${initials}
               </div>
-              <div>
-                <h5 class="font-bold text-xs text-zitos-chocolateTexto">${emp.name}</h5>
-                <p class="text-[10px] text-gray-400">${emp.role}</p>
+              <div class="min-w-0">
+                <h5 class="font-bold text-xs text-zitos-chocolateTexto truncate">${emp.name}</h5>
+                <p class="text-[10px] text-gray-500 truncate">${emp.role || 'Equipo Zitos'}</p>
               </div>
             </div>
-            <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-300">
-              ${emp.status}
-            </span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold border ${isActive ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-gray-100 text-gray-600 border-gray-200'}">
+                ${isActive ? 'En Turno' : 'Descanso'}
+              </span>
+              <button type="button" onclick="openEditSalaryModal('${emp.id}')" title="Asignar o editar sueldo" class="p-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sueldo asignado -->
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#F0E4D8] text-[11px]">
+            <span class="text-[#7A5A43] font-semibold">Sueldo (${freq}):</span>
+            <button type="button" onclick="openEditSalaryModal('${emp.id}')" class="font-mono font-black ${salaryUsd > 0 ? 'text-zitos-doradoOscuro' : 'text-zitos-rosa underline'} hover:opacity-80 cursor-pointer">
+              ${salaryUsd > 0 ? `$${salaryUsd.toFixed(2)} USD` : '✏️ Asignar sueldo'}
+            </button>
           </div>
 
           <div class="space-y-1">
             <p class="text-[10px] font-bold text-gray-400 uppercase">SALDO ACUMULADO A PAGAR</p>
-            <div class="flex items-baseline justify-between">
+            <div class="flex items-baseline justify-between gap-2">
               <h4 class="text-lg font-black text-zitos-chocolateTexto font-mono">
-                ${(emp.currentBalanceBs || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs
+                ${pendingBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs
               </h4>
-              <span class="text-xs font-bold text-zitos-doradoOscuro font-mono">Ref: $${(emp.currentBalanceUsd || 0).toFixed(2)}</span>
+              <span class="text-xs font-bold text-zitos-doradoOscuro font-mono">Ref: $${pendingUsd.toFixed(2)}</span>
             </div>
           </div>
 
           <div class="grid grid-cols-3 gap-1.5 pt-1 text-center">
-            <button type="button" onclick="openEmployeeDetailModal('${emp.id}')" class="py-1.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-[#E8DACB] text-[10px] font-bold text-zitos-chocolateSuave hover:text-zitos-rosa transition cursor-pointer">
-              Detalle
+            <button type="button" onclick="openEditSalaryModal('${emp.id}')" class="py-1.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-[10px] font-bold text-amber-800 transition cursor-pointer">
+              ✏️ Sueldo
             </button>
             <button type="button" onclick="openValeAdvanceModal('${emp.id}')" class="py-1.5 px-2 rounded-xl bg-white hover:bg-rose-50 border border-[#E8DACB] text-[10px] font-bold text-zitos-chocolateSuave hover:text-zitos-rosa transition cursor-pointer">
               Vale / Adelanto
@@ -5239,47 +5536,141 @@ Estado: Pagado & Despachado ✓
             </button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       if (historyTbody) {
-        historyTbody.innerHTML = payrollHistory.map(h => `
+        historyTbody.innerHTML = payrollHistory.map(h => {
+          const absBs = Math.abs(Number(h.amountBs || 0));
+          const absUsd = Math.abs(Number(h.amountUsd || 0));
+          return `
           <tr class="hover:bg-[#FFFDF9] text-[11px] font-sans">
             <td class="py-2.5 px-4 font-mono text-gray-500">${h.date}</td>
             <td class="py-2.5 px-4 font-bold text-zitos-chocolateTexto">${h.collaborator}</td>
             <td class="py-2.5 px-4 text-zitos-chocolateSuave">${h.desc}</td>
             <td class="py-2.5 px-4 text-gray-500 font-mono">${h.method}</td>
-            <td class="py-2.5 px-4 font-mono font-bold text-zitos-chocolateTexto">${h.amountBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs</td>
-            <td class="py-2.5 px-4 font-mono text-rose-600 font-bold">-$${h.amountUsd.toFixed(2)}</td>
+            <td class="py-2.5 px-4 font-mono font-bold text-zitos-chocolateTexto">-${absBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs</td>
+            <td class="py-2.5 px-4 font-mono text-rose-600 font-bold">-$${absUsd.toFixed(2)}</td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
       }
     }
+
+    function openEditSalaryModal(empId) {
+      ensurePayrollSyncedWithEmployees();
+      const emp = payroll.find(e => String(e.id) === String(empId));
+      if (!emp) return;
+
+      document.getElementById('sal-emp-id').value = emp.id;
+      document.getElementById('sal-emp-name').textContent = emp.name;
+      document.getElementById('sal-emp-role').textContent = `${emp.role || 'Colaborador'} · ${emp.area || 'Zitos'}`;
+      document.getElementById('sal-base-usd').value = Number(emp.salaryUsd || 0) > 0 ? Number(emp.salaryUsd).toFixed(2) : '';
+      document.getElementById('sal-frequency').value = emp.salaryFrequency || 'Semanal';
+      document.getElementById('sal-pending-usd').value = Number(emp.pendingUsd || 0).toFixed(2);
+      updateSalaryModalPreview();
+
+      document.getElementById('edit-salary-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('sal-base-usd')?.focus(), 100);
+    }
+
+    function closeEditSalaryModal() {
+      const m = document.getElementById('edit-salary-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function updateSalaryModalPreview() {
+      const rate = getActiveRate();
+      const baseUsd = parseFloat(document.getElementById('sal-base-usd')?.value) || 0;
+      const pendUsd = parseFloat(document.getElementById('sal-pending-usd')?.value) || 0;
+      const baseBsEl = document.getElementById('sal-base-bs-preview');
+      const pendBsEl = document.getElementById('sal-pending-bs-preview');
+      if (baseBsEl) baseBsEl.textContent = `≈ Bs. ${(baseUsd * rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (pendBsEl) pendBsEl.textContent = `Equivalente por liquidar: Bs. ${(pendUsd * rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function copyBaseSalaryToPending() {
+      const baseUsd = parseFloat(document.getElementById('sal-base-usd')?.value) || 0;
+      const pendInput = document.getElementById('sal-pending-usd');
+      if (pendInput) {
+        pendInput.value = baseUsd.toFixed(2);
+        updateSalaryModalPreview();
+      }
+    }
+
+    function handleSaveEmployeeSalary(e) {
+      e.preventDefault();
+      const empId = document.getElementById('sal-emp-id').value;
+      const baseUsd = parseFloat(document.getElementById('sal-base-usd').value) || 0;
+      const freq = document.getElementById('sal-frequency').value || 'Semanal';
+      let pendingUsd = parseFloat(document.getElementById('sal-pending-usd').value);
+      if (isNaN(pendingUsd) || pendingUsd < 0) pendingUsd = 0;
+
+      const emp = payroll.find(x => String(x.id) === String(empId));
+      if (!emp) return;
+
+      // Si antes no tenía sueldo ni saldo pendiente y le acaba de asignar sueldo, cargarlo automáticamente para poder liquidarlo
+      const hadZeroBefore = Number(emp.salaryUsd || 0) === 0 && Number(emp.pendingUsd || 0) === 0;
+      if (hadZeroBefore && baseUsd > 0 && pendingUsd === 0) {
+        pendingUsd = baseUsd;
+      }
+
+      const rate = getActiveRate();
+      emp.salaryUsd = baseUsd;
+      emp.salaryFrequency = freq;
+      emp.pendingUsd = pendingUsd;
+      emp.pendingBs = pendingUsd * rate;
+
+      // Guardar referencia también en el objeto empleado
+      const empRec = employees.find(x => String(x.id) === String(empId));
+      if (empRec) {
+        empRec.salaryUsd = baseUsd;
+        empRec.salaryFrequency = freq;
+      }
+
+      saveState(true);
+      closeEditSalaryModal();
+      renderPayrollUI();
+      renderAdminDashboard();
+      alert(`✅ Sueldo de ${emp.name} actualizado a $${baseUsd.toFixed(2)} USD (${freq}). Saldo por pagar: $${pendingUsd.toFixed(2)} USD.`);
+    }
+
+    window.openEditSalaryModal = openEditSalaryModal;
+    window.closeEditSalaryModal = closeEditSalaryModal;
+    window.updateSalaryModalPreview = updateSalaryModalPreview;
+    window.copyBaseSalaryToPending = copyBaseSalaryToPending;
+    window.handleSaveEmployeeSalary = handleSaveEmployeeSalary;
 
     let currentLiquidarEmpId = null;
     let currentLiquidarCurrency = 'BS';
 
     function openEmployeeDetailModal(empId) {
-      const emp = employees.find(e => String(e.id) === String(empId));
-      if (emp) {
-        openEditEmployeeModal(emp.id);
-      } else {
-        const p = payroll.find(x => String(x.id) === String(empId));
-        if (p) alert(`👤 ${p.name}\nCargo: ${p.role}\nSaldo pendiente: $${Number(p.pendingUsd || 0).toFixed(2)} USD`);
-      }
+      openEditSalaryModal(empId);
     }
 
     function openValeAdvanceModal(empId) {
       const emp = payroll.find(e => String(e.id) === String(empId));
       if (!emp) return;
-      const montoStr = prompt(`Registrar Vale / Adelanto para ${emp.name} (en $ USD):`, '10');
+      const montoStr = prompt(`Registrar Vale / Adelanto para ${emp.name} (en $ USD).\nEste monto se descontará de la ganancia de la pastelería:`, '10');
       if (montoStr === null) return;
       const usd = parseFloat(montoStr);
       if (isNaN(usd) || usd <= 0) return alert('Ingresa un monto válido mayor a 0.');
       const rate = getActiveRate();
       const bs = usd * rate;
       emp.pendingUsd = Math.max(0, Number(emp.pendingUsd || 0) - usd);
-      emp.pendingBs = Math.max(0, Number(emp.pendingBs || 0) - bs);
+      emp.pendingBs = emp.pendingUsd * rate;
       if (wallets && wallets.cash_usd) wallets.cash_usd.balance -= usd;
+
+      // Registrar en gastos de Nómina para descontar de las ganancias reales de la pastelería
+      expenses.unshift({
+        id: `exp-nom-${Date.now()}`,
+        date: new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' }),
+        desc: `Vale / Adelanto Nómina: ${emp.name}`,
+        category: 'Nómina',
+        amount: usd,
+        method: 'Efectivo ($)'
+      });
+
       payrollHistory.unshift({
         date: new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
         collaborator: emp.name,
@@ -5288,11 +5679,12 @@ Estado: Pagado & Despachado ✓
         amountBs: -bs,
         amountUsd: -usd
       });
-      saveState();
+      saveState(true);
       renderPayrollUI();
       renderWalletsUI();
+      renderAdminDashboard();
       renderHomeDashboard();
-      alert(`✅ Vale de $${usd.toFixed(2)} USD registrado para ${emp.name}.`);
+      alert(`✅ Vale de $${usd.toFixed(2)} USD registrado para ${emp.name} y descontado de la ganancia de la pastelería.`);
     }
 
     function switchLiquidarCurrency(curr) {
@@ -5301,24 +5693,31 @@ Estado: Pagado & Despachado ✓
       const btnUsd = document.getElementById('liq-curr-usd');
       const emp = payroll.find(e => String(e.id) === String(currentLiquidarEmpId));
       const amtInput = document.getElementById('liq-amount');
+      const rate = getActiveRate();
 
       if (btnBs && btnUsd) {
+        const baseUsd = emp ? (Number(emp.pendingUsd || 0) > 0 ? Number(emp.pendingUsd) : Number(emp.salaryUsd || 0)) : 0;
         if (currentLiquidarCurrency === 'BS') {
           btnBs.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro';
           btnUsd.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
-          if (amtInput && emp) amtInput.value = Number(emp.pendingBs || 0).toFixed(2);
+          if (amtInput) amtInput.value = (baseUsd * rate).toFixed(2);
         } else {
           btnUsd.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro';
           btnBs.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
-          if (amtInput && emp) amtInput.value = Number(emp.pendingUsd || 0).toFixed(2);
+          if (amtInput) amtInput.value = baseUsd.toFixed(2);
         }
       }
     }
 
     function openLiquidarNominaModal(empId) {
+      ensurePayrollSyncedWithEmployees();
       const emp = payroll.find(e => String(e.id) === String(empId));
       if (!emp) return;
       currentLiquidarEmpId = emp.id;
+
+      const rate = getActiveRate();
+      const pendingUsd = Number(emp.pendingUsd || 0) > 0 ? Number(emp.pendingUsd) : Number(emp.salaryUsd || 0);
+      const pendingBs = pendingUsd * rate;
 
       const nameEl = document.getElementById('liq-emp-name');
       const bsEl = document.getElementById('liq-balance-bs') || document.getElementById('liq-emp-amount-bs');
@@ -5326,11 +5725,11 @@ Estado: Pagado & Despachado ✓
       const refEl = document.getElementById('liq-ref');
 
       if (nameEl) nameEl.textContent = emp.name;
-      if (bsEl) bsEl.textContent = `${Number(emp.pendingBs || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
-      if (usdEl) usdEl.textContent = `$${Number(emp.pendingUsd || 0).toFixed(2)} USD`;
+      if (bsEl) bsEl.textContent = `${pendingBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
+      if (usdEl) usdEl.textContent = `$${pendingUsd.toFixed(2)} USD`;
       if (refEl) refEl.value = '';
 
-      switchLiquidarCurrency('BS');
+      switchLiquidarCurrency('USD');
       const modal = document.getElementById('liquidar-nomina-modal');
       if (modal) modal.classList.remove('hidden');
     }
@@ -5346,38 +5745,56 @@ Estado: Pagado & Despachado ✓
       if (!emp) return;
 
       const walletId = document.getElementById('liq-source-wallet')?.value || 'pagomovil';
-      const ref = document.getElementById('liq-ref')?.value.trim() || 'Pago de nómina';
+      const ref = document.getElementById('liq-ref')?.value.trim() || 'Pago de sueldo';
       const enteredAmt = parseFloat(document.getElementById('liq-amount')?.value) || 0;
       const rate = getActiveRate();
 
-      const pBs = currentLiquidarCurrency === 'BS' ? (enteredAmt || emp.pendingBs || 0) : (enteredAmt * rate);
-      const pUsd = currentLiquidarCurrency === 'USD' ? (enteredAmt || emp.pendingUsd || 0) : (pBs / rate);
+      const fallbackUsd = Number(emp.pendingUsd || 0) > 0 ? Number(emp.pendingUsd) : Number(emp.salaryUsd || 0);
+      const pBs = currentLiquidarCurrency === 'BS' ? (enteredAmt || (fallbackUsd * rate)) : ((enteredAmt || fallbackUsd) * rate);
+      const pUsd = currentLiquidarCurrency === 'USD' ? (enteredAmt || fallbackUsd) : (pBs / rate);
 
-      // Descontar de la billetera seleccionada
+      if (pUsd <= 0) {
+        alert('Ingresa un monto mayor a 0 o asigna primero el sueldo con el lápiz ✏️.');
+        return;
+      }
+
+      // 1. Descontar de la billetera seleccionada
       const w = wallets[walletId];
       if (w) {
         if (w.currency === 'USD') w.balance -= pUsd;
         else w.balance -= pBs;
       }
 
-      // Registrar en historial de nómina
+      // 2. Registrar como Gasto de Nómina para descontarlo de la ganancia real de la pastelería
+      expenses.unshift({
+        id: `exp-nom-${Date.now()}`,
+        date: new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' }),
+        desc: `Pago Sueldo (${emp.salaryFrequency || 'Nómina'}): ${emp.name} — ${ref}`,
+        category: 'Nómina',
+        amount: pUsd,
+        method: w ? w.name : 'Pago Móvil'
+      });
+
+      // 3. Registrar en historial de nómina
       payrollHistory.unshift({
         date: `Hoy, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
         collaborator: emp.name,
-        desc: `Liquidación nómina: ${emp.name} (${ref})`,
+        desc: `Pago sueldo: ${emp.name} (${ref})`,
         method: w ? w.name : 'Pago Móvil',
         amountBs: -pBs,
         amountUsd: -pUsd
       });
 
-      emp.pendingBs = Math.max(0, Number(emp.pendingBs || 0) - pBs);
       emp.pendingUsd = Math.max(0, Number(emp.pendingUsd || 0) - pUsd);
-      saveState();
+      emp.pendingBs = emp.pendingUsd * rate;
+
+      saveState(true);
       closeLiquidarNominaModal();
       renderPayrollUI();
       renderWalletsUI();
+      renderAdminDashboard();
       renderHomeDashboard();
-      alert(`✅ Pago registrado para ${emp.name} ($${pUsd.toFixed(2)} USD).`);
+      alert(`✅ Sueldo liquidado a ${emp.name} ($${pUsd.toFixed(2)} USD).\nSe descontó de tu cuenta y de la ganancia neta de la pastelería.`);
     }
 
     window.openEmployeeDetailModal = openEmployeeDetailModal;
