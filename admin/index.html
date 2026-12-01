@@ -1121,32 +1121,32 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pastel-card p-4 sm:p-5 rounded-3xl">
           <div>
             <h3 class="font-serif text-lg font-bold text-zitos-chocolateTexto">Equipo de Pastelería & Turnos de Trabajo</h3>
-            <p class="text-xs text-zitos-chocolateSuave">Gestión de personal de cocina, decoración, atención y despacho</p>
+            <p class="text-xs text-zitos-chocolateSuave">Gestión de personal de cocina, decoración, caja, puerta, ventas y despacho</p>
           </div>
-          <button onclick="openEmployeeModal()" class="btn-zitos-gradient px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-md transition">
+          <button type="button" onclick="openEmployeeModal()" class="btn-zitos-gradient text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-md hover:brightness-105 active:scale-95 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            <span>+ Agregar Empleado</span>
+            <span>Agregar Empleado</span>
           </button>
         </div>
 
-        <!-- Resumen del Equipo Pastel -->
+        <!-- Resumen del Equipo Pastel (KPIs en vivo) -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="kpi-pastel-card bg-gradient-to-br from-[#FFF0F5] to-white p-4 rounded-2xl border border-[#FFD0DE] flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-white text-zitos-rosa flex items-center justify-center text-lg font-black border border-[#FFD0DE] shadow-xs">4</div>
+            <div id="emp-kpi-total" class="w-11 h-11 rounded-xl bg-white text-zitos-rosa flex items-center justify-center text-lg font-black border border-[#FFD0DE] shadow-xs">0</div>
             <div>
               <p class="text-xs text-zitos-chocolateSuave font-semibold uppercase">Total Empleados</p>
               <p class="text-sm text-zitos-chocolateTexto font-bold">Personal Registrado</p>
             </div>
           </div>
           <div class="kpi-pastel-card bg-gradient-to-br from-[#EBFBF3] to-white p-4 rounded-2xl border border-[#B7F0D0] flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-white text-emerald-600 flex items-center justify-center text-lg font-black border border-[#B7F0D0] shadow-xs">3</div>
+            <div id="emp-kpi-active" class="w-11 h-11 rounded-xl bg-white text-emerald-600 flex items-center justify-center text-lg font-black border border-[#B7F0D0] shadow-xs">0</div>
             <div>
               <p class="text-xs text-zitos-chocolateSuave font-semibold uppercase">En Turno Ahora</p>
               <p class="text-sm text-emerald-700 font-bold">Producción & Mostrador</p>
             </div>
           </div>
           <div class="kpi-pastel-card bg-gradient-to-br from-[#FFF8E7] to-white p-4 rounded-2xl border border-[#FCE6B3] flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-white text-zitos-doradoOscuro flex items-center justify-center text-lg font-black border border-[#FCE6B3] shadow-xs">1</div>
+            <div id="emp-kpi-afternoon" class="w-11 h-11 rounded-xl bg-white text-zitos-doradoOscuro flex items-center justify-center text-lg font-black border border-[#FCE6B3] shadow-xs">0</div>
             <div>
               <p class="text-xs text-zitos-chocolateSuave font-semibold uppercase">Turno de Tarde</p>
               <p class="text-sm text-zitos-doradoOscuro font-bold">1:00 PM a 9:00 PM</p>
@@ -1677,6 +1677,84 @@
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-[#FFD0DE] font-bold cursor-pointer">Cancelar</button>
           <button type="submit" id="prod-submit-btn" class="px-5 py-2 rounded-xl btn-zitos-gradient text-white font-bold shadow-md cursor-pointer">Guardar Producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AGREGAR / EDITAR EMPLEADO Y CARGO -->
+  <div id="employee-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-zitos-chocolateTexto rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative border border-[#F0E4D8] my-auto">
+      <div class="flex justify-between items-center pb-2 border-b border-[#F0E4D8]">
+        <div>
+          <h3 id="employee-modal-title" class="font-serif text-lg font-bold text-zitos-chocolateTexto">Agregar Empleado</h3>
+          <p class="text-[11px] text-zitos-chocolateSuave">Asigna su función, área de trabajo y horario de turno</p>
+        </div>
+        <button type="button" onclick="closeEmployeeModal()" class="text-gray-400 hover:text-rose-500 text-2xl font-bold cursor-pointer">&times;</button>
+      </div>
+
+      <form id="employee-form" onsubmit="handleEmployeeSubmit(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="emp-id">
+
+        <div>
+          <label class="block font-semibold text-zitos-chocolateTexto mb-1">Nombre Completo:</label>
+          <input type="text" id="emp-name" required placeholder="Ej: Claudia Ramírez" class="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#E0D2C5] focus:border-zitos-rosa outline-none">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-zitos-chocolateTexto mb-1">Cargo / Función:</label>
+          <input type="text" id="emp-role" required placeholder="Ej: Cajera, Vendedora, Puerta, Cocinero..." class="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#E0D2C5] focus:border-zitos-rosa outline-none">
+          <div class="flex flex-wrap gap-1.5 mt-2">
+            <button type="button" onclick="applyEmployeeRolePreset('Cajero(a) & Mostrador', 'Atención Mostrador')" class="px-2.5 py-1 rounded-full bg-[#FFF0F5] hover:bg-zitos-rosa hover:text-white text-zitos-rosa border border-[#FFD0DE] text-[10px] font-bold transition cursor-pointer">💳 Cajero(a)</button>
+            <button type="button" onclick="applyEmployeeRolePreset('Vendedor(a) / Atención', 'Ventas & Vitrina')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-zitos-dorado hover:text-white text-zitos-doradoOscuro border border-amber-200 text-[10px] font-bold transition cursor-pointer">🛍️ Vendedor(a)</button>
+            <button type="button" onclick="applyEmployeeRolePreset('Recepción / Puerta', 'Puerta & Recepción')" class="px-2.5 py-1 rounded-full bg-violet-50 hover:bg-violet-600 hover:text-white text-violet-700 border border-violet-200 text-[10px] font-bold transition cursor-pointer">🚪 Puerta</button>
+            <button type="button" onclick="applyEmployeeRolePreset('Cocinero(a) / Pastelero(a)', 'Cocina & Horno')" class="px-2.5 py-1 rounded-full bg-orange-50 hover:bg-orange-600 hover:text-white text-orange-700 border border-orange-200 text-[10px] font-bold transition cursor-pointer">👨‍🍳 Cocinero(a)</button>
+            <button type="button" onclick="applyEmployeeRolePreset('Especialista en Decoración', 'Decoración')" class="px-2.5 py-1 rounded-full bg-pink-50 hover:bg-pink-600 hover:text-white text-pink-700 border border-pink-200 text-[10px] font-bold transition cursor-pointer">🎂 Decorador(a)</button>
+            <button type="button" onclick="applyEmployeeRolePreset('Despacho & Reparto', 'Delivery / Despacho')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-600 hover:text-white text-emerald-700 border border-emerald-200 text-[10px] font-bold transition cursor-pointer">🛵 Despacho</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-zitos-chocolateTexto mb-1">Área de Trabajo:</label>
+            <select id="emp-area" class="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#E0D2C5] focus:border-zitos-rosa outline-none font-semibold">
+              <option value="Atención Mostrador">Atención Mostrador</option>
+              <option value="Ventas & Vitrina">Ventas & Vitrina</option>
+              <option value="Puerta & Recepción">Puerta & Recepción</option>
+              <option value="Cocina & Horno">Cocina & Horno</option>
+              <option value="Decoración">Decoración</option>
+              <option value="Delivery / Despacho">Delivery / Despacho</option>
+              <option value="Administración">Administración</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-zitos-chocolateTexto mb-1">Estado Actual:</label>
+            <select id="emp-status" class="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#E0D2C5] focus:border-zitos-rosa outline-none font-semibold">
+              <option value="active">🟢 En Turno</option>
+              <option value="break">⚪ Descanso</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-zitos-chocolateTexto mb-1">Horario de Turno:</label>
+            <select id="emp-shift" class="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#E0D2C5] focus:border-zitos-rosa outline-none font-semibold">
+              <option value="Mañana (7:00 AM - 3:00 PM)">Mañana (7:00 AM - 3:00 PM)</option>
+              <option value="Tarde (1:00 PM - 9:00 PM)">Tarde (1:00 PM - 9:00 PM)</option>
+              <option value="Completo (8:00 AM - 6:00 PM)">Completo (8:00 AM - 6:00 PM)</option>
+              <option value="Fines de Semana">Fines de Semana</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-zitos-chocolateTexto mb-1">Teléfono / Contacto:</label>
+            <input type="tel" id="emp-phone" required placeholder="+58 412 1234567" class="w-full px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#E0D2C5] focus:border-zitos-rosa outline-none">
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-[#F0E4D8]">
+          <button type="button" onclick="closeEmployeeModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-[#FFD0DE] font-bold cursor-pointer">Cancelar</button>
+          <button type="submit" id="emp-submit-btn" class="px-5 py-2 rounded-xl btn-zitos-gradient text-white font-bold shadow-md cursor-pointer">Guardar Empleado</button>
         </div>
       </form>
     </div>
@@ -3394,90 +3472,259 @@
       renderAdminDashboard();
     }
 
-    // Renderizar Empleados
+    // Renderizar Empleados (con KPIs en vivo y edición completa de cargo/área/turno)
     function renderEmployeesTable() {
       const tbody = document.getElementById('employees-tbody');
       if (!tbody) return;
 
-      tbody.innerHTML = employees.map(emp => `
-        <tr class="hover:bg-[#FFF5F8]/50 transition">
-          <td class="py-3 px-4">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-full bg-[#FFF0F5] text-zitos-rosa font-bold flex items-center justify-center text-xs border border-[#FFD0DE] shadow-xs">
-                ${emp.name.split(' ').map(n => n[0]).join('')}
+      // Actualizar tarjetas KPI dinámicas
+      const totalEl = document.getElementById('emp-kpi-total');
+      const activeEl = document.getElementById('emp-kpi-active');
+      const afternoonEl = document.getElementById('emp-kpi-afternoon');
+      if (totalEl) totalEl.textContent = employees.length;
+      if (activeEl) activeEl.textContent = employees.filter(e => e.status === 'active').length;
+      if (afternoonEl) afternoonEl.textContent = employees.filter(e => String(e.shift || '').toLowerCase().includes('tarde')).length;
+
+      tbody.innerHTML = employees.map(emp => {
+        const initials = (emp.name || 'E').trim().split(/\s+/).slice(0, 2).map(n => n[0] || '').join('').toUpperCase();
+        return `
+          <tr class="hover:bg-[#FFF5F8]/50 transition">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-[#FFF0F5] text-zitos-rosa font-bold flex items-center justify-center text-xs border border-[#FFD0DE] shadow-xs shrink-0">
+                  ${initials}
+                </div>
+                <div>
+                  <p class="font-bold text-zitos-chocolateTexto">${emp.name}</p>
+                  <p class="text-[11px] text-[#7A5A43] font-semibold">${emp.role}</p>
+                </div>
               </div>
-              <div>
-                <p class="font-bold text-zitos-chocolateTexto">${emp.name}</p>
-                <p class="text-[10px] text-gray-500">${emp.role}</p>
-              </div>
-            </div>
-          </td>
-          <td class="py-3 px-4">
-            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF5EE] text-zitos-chocolateTexto border border-[#E0D2C5]">${emp.area}</span>
-          </td>
-          <td class="py-3 px-4 text-gray-600 font-medium">${emp.shift}</td>
-          <td class="py-3 px-4 text-center">
-            ${emp.status === 'active' ? 
-              `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> En Turno
-              </span>` : 
-              `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 border border-gray-200">
-                Descanso
-              </span>`
-            }
-          </td>
-          <td class="py-3 px-4 font-mono text-gray-600">${emp.phone}</td>
-          <td class="py-3 px-4 text-right space-x-1.5">
-            <button onclick="toggleEmployeeStatus('${emp.id}')" class="px-2.5 py-1 rounded-lg bg-[#FAF5EE] hover:bg-gray-100 text-zitos-chocolateTexto border border-[#E0D2C5] text-[10px] font-semibold transition">Cambiar Turno</button>
-            <button onclick="deleteEmployee('${emp.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[10px] font-semibold transition">Eliminar</button>
-          </td>
-        </tr>
-      `).join('');
+            </td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF5EE] text-zitos-chocolateTexto border border-[#E0D2C5]">${emp.area}</span>
+            </td>
+            <td class="py-3 px-4 text-gray-600 font-medium">${emp.shift}</td>
+            <td class="py-3 px-4 text-center">
+              <button type="button" onclick="toggleEmployeeStatus('${emp.id}')" title="Clic para cambiar entre En Turno y Descanso" class="cursor-pointer transition hover:scale-105">
+                ${emp.status === 'active' ? 
+                  `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> En Turno
+                  </span>` : 
+                  `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 border border-gray-200">
+                    Descanso
+                  </span>`
+                }
+              </button>
+            </td>
+            <td class="py-3 px-4 font-mono text-gray-600">${emp.phone || 'N/A'}</td>
+            <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+              <button type="button" onclick="openEditEmployeeModal('${emp.id}')" title="Editar cargo, área, turno y datos" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold transition inline-flex items-center gap-1 cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                <span>Editar</span>
+              </button>
+              <button type="button" onclick="cycleEmployeeShift('${emp.id}')" title="Alternar horario Mañana / Tarde" class="px-2.5 py-1.5 rounded-lg bg-[#FAF5EE] hover:bg-amber-50 text-zitos-chocolateTexto border border-[#E0D2C5] text-[11px] font-semibold transition cursor-pointer">Cambiar Turno</button>
+              <button type="button" onclick="deleteEmployee('${emp.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-semibold transition cursor-pointer">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function applyEmployeeRolePreset(roleText, areaText) {
+      const roleInput = document.getElementById('emp-role');
+      const areaSelect = document.getElementById('emp-area');
+      if (roleInput) roleInput.value = roleText;
+      if (areaSelect && areaText) {
+        const exists = Array.from(areaSelect.options).some(o => o.value === areaText);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = areaText;
+          opt.textContent = areaText;
+          areaSelect.appendChild(opt);
+        }
+        areaSelect.value = areaText;
+      }
     }
 
     function openEmployeeModal() {
-      document.getElementById('employee-modal').classList.remove('hidden');
+      const form = document.getElementById('employee-form');
+      if (form) form.reset();
+      const idEl = document.getElementById('emp-id');
+      if (idEl) idEl.value = '';
+      const titleEl = document.getElementById('employee-modal-title');
+      if (titleEl) titleEl.textContent = 'Agregar Empleado';
+      const btnEl = document.getElementById('emp-submit-btn');
+      if (btnEl) btnEl.textContent = 'Guardar Empleado';
+      const statusEl = document.getElementById('emp-status');
+      if (statusEl) statusEl.value = 'active';
+      const modal = document.getElementById('employee-modal');
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => document.getElementById('emp-name')?.focus(), 100);
     }
+
+    function openEditEmployeeModal(id) {
+      const emp = employees.find(e => String(e.id) === String(id));
+      if (!emp) return;
+
+      const form = document.getElementById('employee-form');
+      if (form) form.reset();
+
+      document.getElementById('emp-id').value = emp.id;
+      document.getElementById('emp-name').value = emp.name || '';
+      document.getElementById('emp-role').value = emp.role || '';
+      document.getElementById('emp-phone').value = emp.phone || '';
+
+      const areaSelect = document.getElementById('emp-area');
+      if (areaSelect && emp.area) {
+        if (!Array.from(areaSelect.options).some(o => o.value === emp.area)) {
+          const opt = document.createElement('option');
+          opt.value = emp.area;
+          opt.textContent = emp.area;
+          areaSelect.appendChild(opt);
+        }
+        areaSelect.value = emp.area;
+      }
+
+      const shiftSelect = document.getElementById('emp-shift');
+      if (shiftSelect && emp.shift) {
+        if (!Array.from(shiftSelect.options).some(o => o.value === emp.shift)) {
+          const opt = document.createElement('option');
+          opt.value = emp.shift;
+          opt.textContent = emp.shift;
+          shiftSelect.appendChild(opt);
+        }
+        shiftSelect.value = emp.shift;
+      }
+
+      const statusSelect = document.getElementById('emp-status');
+      if (statusSelect) statusSelect.value = emp.status === 'break' ? 'break' : 'active';
+
+      const titleEl = document.getElementById('employee-modal-title');
+      if (titleEl) titleEl.textContent = `✏️ Editar: ${emp.name}`;
+      const btnEl = document.getElementById('emp-submit-btn');
+      if (btnEl) btnEl.textContent = '💾 Guardar Cambios';
+
+      const modal = document.getElementById('employee-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
     function closeEmployeeModal() {
-      document.getElementById('employee-modal').classList.add('hidden');
-      document.getElementById('employee-form').reset();
+      const modal = document.getElementById('employee-modal');
+      if (modal) modal.classList.add('hidden');
+      const form = document.getElementById('employee-form');
+      if (form) form.reset();
     }
+
+    function syncEmployeeToPayroll(emp) {
+      if (typeof payroll === 'undefined' || !Array.isArray(payroll)) return;
+      const idx = payroll.findIndex(p => String(p.id) === String(emp.id));
+      if (idx !== -1) {
+        payroll[idx].name = emp.name;
+        payroll[idx].role = emp.role;
+        payroll[idx].area = emp.area;
+        payroll[idx].shift = emp.shift;
+        payroll[idx].phone = emp.phone;
+      } else {
+        payroll.push({
+          id: emp.id,
+          name: emp.name,
+          role: emp.role,
+          area: emp.area,
+          shift: emp.shift,
+          phone: emp.phone,
+          pendingBs: 0,
+          pendingUsd: 0,
+          servicesCount: 0,
+          salesCount: 0
+        });
+      }
+      try { renderPayrollUI(); } catch (e) {}
+    }
+
     function handleEmployeeSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('emp-name').value;
-      const role = document.getElementById('emp-role').value;
+      const editId = (document.getElementById('emp-id')?.value || '').trim();
+      const name = document.getElementById('emp-name').value.trim();
+      const role = document.getElementById('emp-role').value.trim();
       const area = document.getElementById('emp-area').value;
       const shift = document.getElementById('emp-shift').value;
-      const phone = document.getElementById('emp-phone').value;
+      const status = document.getElementById('emp-status')?.value || 'active';
+      const phone = document.getElementById('emp-phone').value.trim();
 
-      employees.push({
-        id: `emp-${Date.now()}`,
-        name,
-        role,
-        area,
-        shift,
-        status: 'active',
-        phone
-      });
+      if (editId) {
+        const idx = employees.findIndex(emp => String(emp.id) === String(editId));
+        if (idx !== -1) {
+          employees[idx] = { ...employees[idx], name, role, area, shift, status, phone };
+          syncEmployeeToPayroll(employees[idx]);
+        }
+        saveState();
+        closeEmployeeModal();
+        renderEmployeesTable();
+        alert(`✅ ¡Datos y cargo de "${name}" actualizados correctamente!`);
+      } else {
+        const newEmp = {
+          id: `emp-${Date.now()}`,
+          name,
+          role,
+          area,
+          shift,
+          status,
+          phone
+        };
+        employees.push(newEmp);
+        syncEmployeeToPayroll(newEmp);
+        saveState();
+        closeEmployeeModal();
+        renderEmployeesTable();
+        alert(`🎉 ¡"${name}" registrado(a) en el equipo como ${role}!`);
+      }
+    }
+
+    function cycleEmployeeShift(id) {
+      const emp = employees.find(e => String(e.id) === String(id));
+      if (!emp) return;
+      const shifts = [
+        'Mañana (7:00 AM - 3:00 PM)',
+        'Tarde (1:00 PM - 9:00 PM)',
+        'Completo (8:00 AM - 6:00 PM)'
+      ];
+      const curIdx = shifts.indexOf(emp.shift);
+      emp.shift = shifts[(curIdx + 1) % shifts.length];
+      syncEmployeeToPayroll(emp);
       saveState();
-      closeEmployeeModal();
       renderEmployeesTable();
     }
+
     function toggleEmployeeStatus(id) {
-      const emp = employees.find(e => e.id === id);
+      const emp = employees.find(e => String(e.id) === String(id));
       if (emp) {
         emp.status = emp.status === 'active' ? 'break' : 'active';
         saveState();
         renderEmployeesTable();
       }
     }
+
     function deleteEmployee(id) {
-      if (confirm('¿Eliminar a este empleado del registro?')) {
-        employees = employees.filter(e => e.id !== id);
+      const emp = employees.find(e => String(e.id) === String(id));
+      if (confirm(`¿Eliminar a "${emp ? emp.name : 'este empleado'}" del registro?`)) {
+        employees = employees.filter(e => String(e.id) !== String(id));
+        if (typeof payroll !== 'undefined' && Array.isArray(payroll)) {
+          payroll = payroll.filter(p => String(p.id) !== String(id));
+          try { renderPayrollUI(); } catch (e) {}
+        }
         saveState();
         renderEmployeesTable();
       }
     }
+
+    window.openEmployeeModal = openEmployeeModal;
+    window.openEditEmployeeModal = openEditEmployeeModal;
+    window.closeEmployeeModal = closeEmployeeModal;
+    window.handleEmployeeSubmit = handleEmployeeSubmit;
+    window.applyEmployeeRolePreset = applyEmployeeRolePreset;
+    window.cycleEmployeeShift = cycleEmployeeShift;
+    window.toggleEmployeeStatus = toggleEmployeeStatus;
+    window.deleteEmployee = deleteEmployee;
 
     // ==========================================
     // LÓGICA DE CAJA (PUNTO DE VENTA / POS) & TASAS
@@ -4980,16 +5227,84 @@ Estado: Pagado & Despachado ✓
       }
     }
 
-    function openLiquidarNominaModal(empId) {
-      const emp = payroll.find(e => e.id === empId);
+    let currentLiquidarEmpId = null;
+    let currentLiquidarCurrency = 'BS';
+
+    function openEmployeeDetailModal(empId) {
+      const emp = employees.find(e => String(e.id) === String(empId));
+      if (emp) {
+        openEditEmployeeModal(emp.id);
+      } else {
+        const p = payroll.find(x => String(x.id) === String(empId));
+        if (p) alert(`👤 ${p.name}\nCargo: ${p.role}\nSaldo pendiente: $${Number(p.pendingUsd || 0).toFixed(2)} USD`);
+      }
+    }
+
+    function openValeAdvanceModal(empId) {
+      const emp = payroll.find(e => String(e.id) === String(empId));
       if (!emp) return;
+      const montoStr = prompt(`Registrar Vale / Adelanto para ${emp.name} (en $ USD):`, '10');
+      if (montoStr === null) return;
+      const usd = parseFloat(montoStr);
+      if (isNaN(usd) || usd <= 0) return alert('Ingresa un monto válido mayor a 0.');
+      const rate = getActiveRate();
+      const bs = usd * rate;
+      emp.pendingUsd = Math.max(0, Number(emp.pendingUsd || 0) - usd);
+      emp.pendingBs = Math.max(0, Number(emp.pendingBs || 0) - bs);
+      if (wallets && wallets.cash_usd) wallets.cash_usd.balance -= usd;
+      payrollHistory.unshift({
+        date: new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+        collaborator: emp.name,
+        desc: `Vale / Adelanto: ${emp.name}`,
+        method: 'Efectivo ($)',
+        amountBs: -bs,
+        amountUsd: -usd
+      });
+      saveState();
+      renderPayrollUI();
+      renderWalletsUI();
+      renderHomeDashboard();
+      alert(`✅ Vale de $${usd.toFixed(2)} USD registrado para ${emp.name}.`);
+    }
 
-      document.getElementById('liq-emp-id').value = emp.id;
-      document.getElementById('liq-emp-name').textContent = emp.name;
-      document.getElementById('liq-emp-amount-bs').textContent = `${emp.pendingBs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
-      document.getElementById('liq-emp-amount-usd').textContent = `≈ $${emp.pendingUsd.toFixed(2)} USD`;
+    function switchLiquidarCurrency(curr) {
+      currentLiquidarCurrency = curr === 'USD' ? 'USD' : 'BS';
+      const btnBs = document.getElementById('liq-curr-bs');
+      const btnUsd = document.getElementById('liq-curr-usd');
+      const emp = payroll.find(e => String(e.id) === String(currentLiquidarEmpId));
+      const amtInput = document.getElementById('liq-amount');
 
-      document.getElementById('liquidar-nomina-modal').classList.remove('hidden');
+      if (btnBs && btnUsd) {
+        if (currentLiquidarCurrency === 'BS') {
+          btnBs.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro';
+          btnUsd.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
+          if (amtInput && emp) amtInput.value = Number(emp.pendingBs || 0).toFixed(2);
+        } else {
+          btnUsd.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-[#FFF8EE] border-2 border-zitos-dorado text-zitos-doradoOscuro';
+          btnBs.className = 'flex-1 py-2 rounded-xl font-bold border text-center transition cursor-pointer bg-white border-[#E8DACB] text-zitos-chocolateSuave hover:bg-rose-50';
+          if (amtInput && emp) amtInput.value = Number(emp.pendingUsd || 0).toFixed(2);
+        }
+      }
+    }
+
+    function openLiquidarNominaModal(empId) {
+      const emp = payroll.find(e => String(e.id) === String(empId));
+      if (!emp) return;
+      currentLiquidarEmpId = emp.id;
+
+      const nameEl = document.getElementById('liq-emp-name');
+      const bsEl = document.getElementById('liq-balance-bs') || document.getElementById('liq-emp-amount-bs');
+      const usdEl = document.getElementById('liq-balance-usd') || document.getElementById('liq-emp-amount-usd');
+      const refEl = document.getElementById('liq-ref');
+
+      if (nameEl) nameEl.textContent = emp.name;
+      if (bsEl) bsEl.textContent = `${Number(emp.pendingBs || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Bs`;
+      if (usdEl) usdEl.textContent = `$${Number(emp.pendingUsd || 0).toFixed(2)} USD`;
+      if (refEl) refEl.value = '';
+
+      switchLiquidarCurrency('BS');
+      const modal = document.getElementById('liquidar-nomina-modal');
+      if (modal) modal.classList.remove('hidden');
     }
 
     function closeLiquidarNominaModal() {
@@ -4998,16 +5313,17 @@ Estado: Pagado & Despachado ✓
     }
 
     function handleConfirmLiquidarNomina(e) {
-      e.preventDefault();
-      const empId = document.getElementById('liq-emp-id').value;
-      const walletId = document.getElementById('liq-emp-wallet').value;
-      const ref = document.getElementById('liq-emp-ref').value.trim() || 'Pago de nómina';
-
-      const emp = payroll.find(e => e.id === empId);
+      if (e && e.preventDefault) e.preventDefault();
+      const emp = payroll.find(x => String(x.id) === String(currentLiquidarEmpId));
       if (!emp) return;
 
-      const pBs = emp.pendingBs;
-      const pUsd = emp.pendingUsd;
+      const walletId = document.getElementById('liq-source-wallet')?.value || 'pagomovil';
+      const ref = document.getElementById('liq-ref')?.value.trim() || 'Pago de nómina';
+      const enteredAmt = parseFloat(document.getElementById('liq-amount')?.value) || 0;
+      const rate = getActiveRate();
+
+      const pBs = currentLiquidarCurrency === 'BS' ? (enteredAmt || emp.pendingBs || 0) : (enteredAmt * rate);
+      const pUsd = currentLiquidarCurrency === 'USD' ? (enteredAmt || emp.pendingUsd || 0) : (pBs / rate);
 
       // Descontar de la billetera seleccionada
       const w = wallets[walletId];
@@ -5020,21 +5336,28 @@ Estado: Pagado & Despachado ✓
       payrollHistory.unshift({
         date: `Hoy, ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`,
         collaborator: emp.name,
-        desc: `Liquidación saldo nómina: ${emp.name}`,
+        desc: `Liquidación nómina: ${emp.name} (${ref})`,
         method: w ? w.name : 'Pago Móvil',
         amountBs: -pBs,
         amountUsd: -pUsd
       });
 
-      emp.pendingBs = 0;
-      emp.pendingUsd = 0;
-
+      emp.pendingBs = Math.max(0, Number(emp.pendingBs || 0) - pBs);
+      emp.pendingUsd = Math.max(0, Number(emp.pendingUsd || 0) - pUsd);
       saveState();
       closeLiquidarNominaModal();
-      renderWalletsUI();
       renderPayrollUI();
-      alert(`🎉 Saldo de ${emp.name} liquidado correctamente.`);
+      renderWalletsUI();
+      renderHomeDashboard();
+      alert(`✅ Pago registrado para ${emp.name} ($${pUsd.toFixed(2)} USD).`);
     }
+
+    window.openEmployeeDetailModal = openEmployeeDetailModal;
+    window.openValeAdvanceModal = openValeAdvanceModal;
+    window.switchLiquidarCurrency = switchLiquidarCurrency;
+    window.openLiquidarNominaModal = openLiquidarNominaModal;
+    window.closeLiquidarNominaModal = closeLiquidarNominaModal;
+    window.handleConfirmLiquidarNomina = handleConfirmLiquidarNomina;
 
     // MODAL REGISTRAR GASTO V2
     let selectedExpenseWalletId = 'cash_usd';
