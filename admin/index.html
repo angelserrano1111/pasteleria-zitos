@@ -4087,16 +4087,17 @@
       }
 
       const matches = customers.filter(c => 
-        c.name.toLowerCase().includes(q) || 
-        c.ci.toLowerCase().includes(q) || 
-        (c.phone && c.phone.includes(q))
+        String(c.name || '').toLowerCase().includes(q) || 
+        String(c.ci || '').toLowerCase().includes(q) || 
+        String(c.phone || '').toLowerCase().includes(q)
       );
 
       if (matches.length === 0) {
+        const safeVal = String(val || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
         dropdown.innerHTML = `
           <div class="p-3 text-center text-gray-400 text-xs">
-            No se encontró ningún cliente registrado con "${val}".
-            <button onclick="openCustomerModalWithVal('${val}')" class="block w-full mt-1.5 py-1 px-2 rounded-lg bg-zitos-rosaPastel text-zitos-rosa font-bold text-[11px] hover:bg-rose-100">
+            No se encontró ningún cliente registrado con "${val.replace(/</g, '&lt;')}".
+            <button type="button" onclick="openCustomerModalWithVal('${safeVal}')" class="block w-full mt-1.5 py-1.5 px-2 rounded-lg bg-zitos-rosaPastel text-zitos-rosa font-bold text-[11px] hover:bg-rose-100 cursor-pointer">
               + Registrar como Nuevo Cliente
             </button>
           </div>
@@ -4497,6 +4498,9 @@ Estado: Pagado & Despachado ✓
     }
 
     function openCustomerModal(customerId = null) {
+      const dropdown = document.getElementById('pos-customer-dropdown');
+      if (dropdown) dropdown.classList.add('hidden');
+
       const modal = document.getElementById('customer-modal');
       const title = document.getElementById('customer-modal-title');
       const idInput = document.getElementById('cust-modal-id');
@@ -4506,13 +4510,13 @@ Estado: Pagado & Despachado ✓
       const notesInput = document.getElementById('cust-modal-notes');
 
       if (customerId) {
-        const cust = customers.find(c => c.id === customerId);
+        const cust = customers.find(c => String(c.id) === String(customerId));
         if (cust) {
           title.textContent = 'Editar Cliente Zitos';
           idInput.value = cust.id;
-          nameInput.value = cust.name;
-          ciInput.value = cust.ci;
-          phoneInput.value = cust.phone;
+          nameInput.value = cust.name || '';
+          ciInput.value = cust.ci || '';
+          phoneInput.value = cust.phone || '';
           notesInput.value = cust.notes || '';
         }
       } else {
@@ -4525,12 +4529,19 @@ Estado: Pagado & Despachado ✓
       }
 
       modal.classList.remove('hidden');
+      setTimeout(() => nameInput?.focus(), 100);
     }
 
     function openCustomerModalWithVal(initialName) {
       openCustomerModal();
       const nameInput = document.getElementById('cust-modal-name');
-      if (nameInput) nameInput.value = initialName;
+      const ciInput = document.getElementById('cust-modal-ci');
+      const trimmed = String(initialName || '').trim();
+      if (/^[vVeEjJ]-?\d|^\d{5,}/.test(trimmed)) {
+        if (ciInput) ciInput.value = trimmed;
+      } else if (nameInput) {
+        nameInput.value = trimmed;
+      }
     }
 
     function closeCustomerModal() {
@@ -4540,7 +4551,7 @@ Estado: Pagado & Despachado ✓
 
     function handleSaveCustomer(e) {
       e.preventDefault();
-      const id = document.getElementById('cust-modal-id').value;
+      const id = (document.getElementById('cust-modal-id').value || '').trim();
       const name = document.getElementById('cust-modal-name').value.trim();
       const ci = document.getElementById('cust-modal-ci').value.trim();
       const phone = document.getElementById('cust-modal-phone').value.trim();
@@ -4553,15 +4564,19 @@ Estado: Pagado & Despachado ✓
 
       if (id) {
         // Editar existente
-        const cust = customers.find(c => c.id === id);
+        const cust = customers.find(c => String(c.id) === String(id));
         if (cust) {
           cust.name = name;
           cust.ci = ci;
           cust.phone = phone;
           cust.notes = notes;
+          if (selectedPosCustomer && String(selectedPosCustomer.id) === String(id)) {
+            selectedPosCustomer = cust;
+            updateSelectedPosCustomerDisplay();
+          }
         }
       } else {
-        // Nuevo cliente
+        // Nuevo cliente: guardar en el directorio global de Clientes y asignar de una vez en Caja
         const newCust = {
           id: `c-${Date.now()}`,
           name,
@@ -4573,16 +4588,23 @@ Estado: Pagado & Despachado ✓
           lastOrder: 'Recién registrado'
         };
         customers.unshift(newCust);
-        // Si estamos en caja, seleccionarlo inmediatamente para la venta
         selectedPosCustomer = newCust;
         updateSelectedPosCustomerDisplay();
       }
 
-      saveState();
+      // Limpiar buscador y cerrar dropdown en Caja para evitar confusión
+      const posSearch = document.getElementById('pos-customer-search');
+      if (posSearch) posSearch.value = '';
+      const posDropdown = document.getElementById('pos-customer-dropdown');
+      if (posDropdown) posDropdown.classList.add('hidden');
+
+      // Guardar inmediatamente en localStorage y en el VPS (antes de mostrar el aviso)
+      saveState(true);
       closeCustomerModal();
       renderCustomersTable();
       renderAdminDashboard();
-      alert(`🎉 Cliente "${name}" guardado exitosamente.`);
+      renderHomeDashboard();
+      alert(`🎉 Cliente "${name}" registrado en Clientes y listo en Caja.`);
     }
 
     function deleteCustomer(customerId) {
@@ -5995,6 +6017,7 @@ Estado: Pagado & Despachado ✓
     let __vpsSyncTimer = null;
     let __vpsSyncInFlight = false;
     let __vpsHydrated = false;
+    let __localStateVersion = 0;
 
     function setVpsBadge(state, text) {
       const badge = document.getElementById('vps-sync-badge');
@@ -6049,11 +6072,16 @@ Estado: Pagado & Despachado ✓
     }
 
     async function syncAdminToVPS() {
+      if (__vpsSyncTimer) {
+        clearTimeout(__vpsSyncTimer);
+        __vpsSyncTimer = null;
+      }
       if (__vpsSyncInFlight) {
         scheduleVPSSync();
         return;
       }
       __vpsSyncInFlight = true;
+      const savingVersion = __localStateVersion;
       setVpsBadge('saving', 'Guardando...');
       try {
         const res = await fetch('/api/sync', {
@@ -6088,23 +6116,34 @@ Estado: Pagado & Despachado ✓
         setVpsBadge('error', 'Modo Local');
       } finally {
         __vpsSyncInFlight = false;
+        // Si hubo otro cambio local mientras guardábamos, volver a sincronizar
+        if (__localStateVersion !== savingVersion) {
+          scheduleVPSSync();
+        }
       }
     }
 
     function scheduleVPSSync() {
       if (__vpsSyncTimer) clearTimeout(__vpsSyncTimer);
       __vpsSyncTimer = setTimeout(() => {
+        __vpsSyncTimer = null;
         syncAdminToVPS();
-      }, 450);
+      }, 350);
     }
 
     async function hydrateAdminFromVPS(manualClick = false) {
+      if (!manualClick && (__vpsSyncInFlight || __vpsSyncTimer)) return;
+      const versionAtStart = __localStateVersion;
       if (manualClick) setVpsBadge('saving', 'Sincronizando...');
       try {
         const res = await fetch('/api/sync?scope=admin', { cache: 'no-store' });
         const data = await res.json();
         if (!res.ok || !data.ok) {
           setVpsBadge('error', 'Modo Local');
+          return;
+        }
+        // Si el usuario guardó cambios locales mientras venía esta consulta, NO sobrescribir sus datos nuevos
+        if (!manualClick && (versionAtStart !== __localStateVersion || __vpsSyncInFlight || __vpsSyncTimer)) {
           return;
         }
         if (data.hasData && data.state) {
@@ -6141,9 +6180,14 @@ Estado: Pagado & Despachado ✓
     window.hydrateAdminFromVPS = hydrateAdminFromVPS;
     window.syncAdminToVPS = syncAdminToVPS;
 
-    function saveState() {
+    function saveState(immediate = false) {
+      __localStateVersion++;
       persistLocalOnly();
-      scheduleVPSSync();
+      if (immediate) {
+        syncAdminToVPS();
+      } else {
+        scheduleVPSSync();
+      }
     }
 
     // Inicialización al cargar la página
