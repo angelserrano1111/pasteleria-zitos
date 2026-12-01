@@ -3780,11 +3780,13 @@
         if (updated) {
           const now = new Date();
           rates.lastUpdate = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          saveState();
+          if (typeof persistLocalOnly === 'function') persistLocalOnly();
+          if (isManual && typeof saveState === 'function') saveState(true);
           updateRatesUI();
-      renderWalletsUI();
-      renderReceivablesCards();
-      renderTransactionsTable();
+          renderHomeDashboard();
+          renderWalletsUI();
+          renderReceivablesCards();
+          renderTransactionsTable();
           renderPosProductsGrid();
           renderPosCart();
           if (isManual) {
@@ -4641,17 +4643,12 @@ Estado: Pagado & Despachado ✓
         switchAdminTab('inicio');
       }
       
-      // Auto-actualizar tasas oficiales en vivo con la API venezolana
+      // Auto-actualizar tasas oficiales en vivo con la API venezolana (solo visual/local)
       fetchLiveBcvRates(false);
       if (!window.__ratesInterval) {
         window.__ratesInterval = setInterval(() => fetchLiveBcvRates(false), 10 * 60 * 1000);
       }
     }
-
-    // Inicialización al cargar la página
-    document.addEventListener('DOMContentLoaded', () => {
-      checkAuthentication();
-    });
   
 
     // ============================================================
@@ -6179,9 +6176,10 @@ Estado: Pagado & Despachado ✓
     }
 
     async function hydrateAdminFromVPS(manualClick = false) {
-      if (!manualClick && (__vpsSyncInFlight || __vpsSyncTimer)) return;
+      const isInitial = !__vpsHydrated;
+      if (!isInitial && !manualClick && (__vpsSyncInFlight || __vpsSyncTimer)) return;
       const versionAtStart = __localStateVersion;
-      if (manualClick) setVpsBadge('saving', 'Sincronizando...');
+      if (manualClick || isInitial) setVpsBadge('saving', 'Sincronizando...');
       try {
         const res = await fetch('/api/sync?scope=admin', { cache: 'no-store' });
         const data = await res.json();
@@ -6189,8 +6187,8 @@ Estado: Pagado & Despachado ✓
           setVpsBadge('error', 'Modo Local');
           return;
         }
-        // Si el usuario guardó cambios locales mientras venía esta consulta, NO sobrescribir sus datos nuevos
-        if (!manualClick && (versionAtStart !== __localStateVersion || __vpsSyncInFlight || __vpsSyncTimer)) {
+        // En consultas periódicas (después de la carga inicial), si el usuario editó algo mientras venía la respuesta, NO sobrescribir
+        if (!isInitial && !manualClick && (versionAtStart !== __localStateVersion || __vpsSyncInFlight || __vpsSyncTimer)) {
           return;
         }
         if (data.hasData && data.state) {
