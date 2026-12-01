@@ -1638,23 +1638,45 @@
           <label class="block font-semibold text-zitos-chocolateTexto mb-1">Descripción:</label>
           <textarea id="prod-desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E0D2C5]"></textarea>
         </div>
-        <div>
-          <label class="block font-semibold text-zitos-chocolateTexto mb-1">Foto del Producto:</label>
-          <div class="flex gap-2 mb-2">
-            <label class="px-3 py-2 rounded-xl bg-rose-50 text-zitos-rosa border border-rose-200 font-bold cursor-pointer hover:bg-rose-100 flex items-center gap-1.5">
-              <span>📷 Tomar Foto</span>
-              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleProductPhotoUpload(event)">
-            </label>
-            <label class="px-3 py-2 rounded-xl bg-amber-50 text-zitos-doradoOscuro border border-amber-200 font-bold cursor-pointer hover:bg-amber-100 flex items-center gap-1.5">
-              <span>📁 Buscar en Carpeta</span>
-              <input type="file" accept="image/*" class="hidden" onchange="handleProductPhotoUpload(event)">
-            </label>
+        <div class="space-y-2">
+          <label class="block font-semibold text-zitos-chocolateTexto">Foto del Producto:</label>
+          <input type="hidden" id="prod-image">
+
+          <!-- Vista previa en vivo de la foto seleccionada -->
+          <div id="prod-image-empty-placeholder" class="rounded-2xl border-2 border-dashed border-[#E8DACB] bg-[#FFFDF9] p-4 text-center space-y-2">
+            <p class="text-[11px] text-[#7A5A43] font-medium">Selecciona una foto desde tu computadora o toma una con la cámara</p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <label class="px-3.5 py-2 rounded-xl bg-rose-50 text-zitos-rosa border border-rose-200 font-bold cursor-pointer hover:bg-rose-100 flex items-center gap-1.5 transition">
+                <span>📷 Tomar Foto</span>
+                <input id="prod-file-camera" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleProductPhotoUpload(event)">
+              </label>
+              <label class="px-3.5 py-2 rounded-xl bg-amber-50 text-zitos-doradoOscuro border border-amber-200 font-bold cursor-pointer hover:bg-amber-100 flex items-center gap-1.5 transition">
+                <span>📁 Buscar en Carpeta</span>
+                <input id="prod-file-gallery" type="file" accept="image/*" class="hidden" onchange="handleProductPhotoUpload(event)">
+              </label>
+            </div>
           </div>
-          <input type="url" id="prod-image" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-white border border-[#E0D2C5]">
+
+          <div id="prod-image-filled-preview" class="hidden rounded-2xl border border-[#E8DACB] bg-[#FFFDF9] p-3 flex items-center gap-3">
+            <img id="prod-preview-img" src="" alt="Vista previa" class="w-16 h-16 rounded-xl object-cover border border-[#E0D2C5] shrink-0 shadow-xs">
+            <div class="flex-1 min-w-0">
+              <p class="text-[11px] font-bold text-emerald-700">✅ Foto lista para guardar</p>
+              <p id="prod-preview-filename" class="text-[11px] text-[#7A5A43] truncate">foto-seleccionada.jpg</p>
+              <div class="flex flex-wrap gap-2 mt-1.5">
+                <label class="text-[11px] font-bold text-zitos-doradoOscuro hover:underline cursor-pointer">
+                  📁 Cambiar foto
+                  <input type="file" accept="image/*" class="hidden" onchange="handleProductPhotoUpload(event)">
+                </label>
+                <button type="button" onclick="clearProductImage()" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">🗑️ Quitar</button>
+              </div>
+            </div>
+          </div>
+
+          <input type="text" id="prod-image-url-input" oninput="handleImageUrlInput(this.value)" placeholder="O pega una URL de imagen (opcional: https://...)" class="w-full px-3 py-2 rounded-xl bg-white border border-[#E0D2C5] text-[11px]">
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-xl border border-gray-300">Cancelar</button>
-          <button type="submit" class="px-5 py-2 rounded-xl btn-zitos-gradient font-bold">Guardar Producto</button>
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-[#FFD0DE] font-bold cursor-pointer">Cancelar</button>
+          <button type="submit" id="prod-submit-btn" class="px-5 py-2 rounded-xl btn-zitos-gradient text-white font-bold shadow-md cursor-pointer">Guardar Producto</button>
         </div>
       </form>
     </div>
@@ -2806,11 +2828,11 @@
               }
             </td>
             <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-              <button onclick="openEditPriceModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 transition inline-flex items-center gap-1 cursor-pointer" title="Modificar precio">
+              <button type="button" onclick="openEditProductModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 transition inline-flex items-center gap-1 cursor-pointer" title="Editar producto completo">
                 <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
                 <span>Editar</span>
               </button>
-              <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold border border-rose-200 transition inline-flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold border border-rose-200 transition inline-flex items-center gap-1 cursor-pointer">
                 🗑️ Eliminar
               </button>
             </td>
@@ -3003,67 +3025,41 @@
     // ==========================================
     // MODAL EDITAR PRECIO (BOTÓN LÁPIZ)
     // ==========================================
+    // MODAL EDITAR PRECIO / EDITAR PRODUCTO (BOTÓN LÁPIZ)
+    // ==========================================
     function openEditPriceModal(id) {
-      const p = products.find(prod => prod.id === id);
-      if (!p) return;
-
-      const cost = p.cost || (p.price * 0.4);
-      document.getElementById('edit-price-id').value = p.id;
-      document.getElementById('edit-price-img').src = p.image;
-      document.getElementById('edit-price-name').textContent = p.name;
-      document.getElementById('edit-price-category').textContent = p.category;
-      document.getElementById('edit-price-cost').textContent = '$' + cost.toFixed(2);
-      document.getElementById('edit-price-input').value = p.price.toFixed(2);
-      
-      calculateModalMargin();
-      document.getElementById('edit-price-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('edit-price-input')?.focus(), 150);
+      // Abrir el modal completo de edición de producto (nombre, precio, costo, stock, foto, etc.)
+      openEditProductModal(id);
     }
 
     function closeEditPriceModal() {
-      document.getElementById('edit-price-modal').classList.add('hidden');
+      const m = document.getElementById('edit-price-modal');
+      if (m) m.classList.add('hidden');
     }
 
-    function calculateModalMargin() {
-      const id = document.getElementById('edit-price-id').value;
-      const p = products.find(prod => prod.id === id);
-      const cost = p ? (p.cost || (p.price * 0.4)) : 0;
-      const priceInput = parseFloat(document.getElementById('edit-price-input').value) || 0;
-      
-      const marginSpan = document.getElementById('edit-price-margin');
-      if (priceInput > 0) {
-        const margin = (((priceInput - cost) / priceInput) * 100).toFixed(1);
-        marginSpan.textContent = margin + '%';
-      } else {
-        marginSpan.textContent = '0%';
-      }
-    }
-
-    function adjustModalPrice(delta) {
-      const input = document.getElementById('edit-price-input');
-      let currentVal = parseFloat(input.value) || 0;
-      currentVal = Math.max(0.5, currentVal + delta);
-      input.value = currentVal.toFixed(2);
-      calculateModalMargin();
-    }
-
-    function handleSaveCustomPrice(e) {
-      e.preventDefault();
-      const id = document.getElementById('edit-price-id').value;
-      const newPrice = parseFloat(document.getElementById('edit-price-input').value);
+    function saveNewPrice() {
+      const idEl = document.getElementById('edit-price-prod-id') || document.getElementById('edit-price-id');
+      const id = idEl ? idEl.value : '';
+      const newPrice = parseFloat(document.getElementById('edit-price-input')?.value);
       if (isNaN(newPrice) || newPrice <= 0) {
         alert('Ingresa un precio válido');
         return;
       }
-
       const p = products.find(prod => prod.id === id);
       if (p) {
         p.price = newPrice;
         saveState();
         renderAdminInventoryTable();
+        renderPosProductsGrid();
+        renderHomeDashboard();
         closeEditPriceModal();
         alert(`✅ ¡Precio de "${p.name}" actualizado a $${newPrice.toFixed(2)} exitosamente!`);
       }
+    }
+
+    function handleSaveCustomPrice(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      saveNewPrice();
     }
 
     function quickUpdateStock(id, delta) {
@@ -3072,6 +3068,8 @@
         p.stock = Math.max(0, p.stock + delta);
         saveState();
         renderAdminInventoryTable();
+        renderPosProductsGrid();
+        renderHomeDashboard();
       }
     }
 
@@ -3082,33 +3080,40 @@
         saveState();
         renderAdminInventoryTable();
         renderAdminDashboard();
+        renderPosProductsGrid();
+        renderHomeDashboard();
       }
     }
 
     // ==========================================
     // MANEJADOR DE IMÁGENES (CÁMARA / CARPETA)
     // ==========================================
+    function handleProductPhotoUpload(event) {
+      const input = event && event.target ? event.target : event;
+      handleProductImageFile(input);
+    }
+
     function handleProductImageFile(input) {
-      if (!input.files || !input.files[0]) return;
+      if (!input || !input.files || !input.files[0]) return;
       const file = input.files[0];
-      
+
       const reader = new FileReader();
       reader.onload = function(e) {
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
-          const maxDim = 800;
+          const maxDim = 640;
           let width = img.width;
           let height = img.height;
 
           if (width > height) {
             if (width > maxDim) {
-              height *= maxDim / width;
+              height = Math.round(height * (maxDim / width));
               width = maxDim;
             }
           } else {
             if (height > maxDim) {
-              width *= maxDim / height;
+              width = Math.round(width * (maxDim / height));
               height = maxDim;
             }
           }
@@ -3118,9 +3123,15 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, width, height);
 
-          // Compresión optimizada para rapidez
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          // Compresión optimizada para rapidez y sincronización con VPS
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
           setProductImagePreview(compressedDataUrl, file.name);
+        };
+        img.onerror = function() {
+          // Si el navegador no pudo decodificar vía Image(), usar el DataURL directo si no es gigante
+          if (typeof e.target.result === 'string') {
+            setProductImagePreview(e.target.result, file.name);
+          }
         };
         img.src = e.target.result;
       };
@@ -3128,73 +3139,177 @@
     }
 
     function setProductImagePreview(dataUrl, name) {
-      document.getElementById('prod-image').value = dataUrl;
-      document.getElementById('prod-preview-img').src = dataUrl;
-      document.getElementById('prod-preview-filename').textContent = name || 'foto-seleccionada.jpg';
-      
-      document.getElementById('prod-image-empty-placeholder').classList.add('hidden');
-      document.getElementById('prod-image-filled-preview').classList.remove('hidden');
+      const hiddenImg = document.getElementById('prod-image');
+      const previewImg = document.getElementById('prod-preview-img');
+      const previewName = document.getElementById('prod-preview-filename');
+      const emptyBox = document.getElementById('prod-image-empty-placeholder');
+      const filledBox = document.getElementById('prod-image-filled-preview');
+
+      if (hiddenImg) hiddenImg.value = dataUrl || '';
+      if (previewImg) previewImg.src = dataUrl || '';
+      if (previewName) previewName.textContent = name || 'foto-seleccionada.jpg';
+
+      if (emptyBox) emptyBox.classList.add('hidden');
+      if (filledBox) filledBox.classList.remove('hidden');
     }
 
     function clearProductImage() {
-      document.getElementById('prod-image').value = '';
-      document.getElementById('prod-file-camera').value = '';
-      document.getElementById('prod-file-gallery').value = '';
+      const hiddenImg = document.getElementById('prod-image');
+      const cam = document.getElementById('prod-file-camera');
+      const gal = document.getElementById('prod-file-gallery');
       const urlInput = document.getElementById('prod-image-url-input');
+      const emptyBox = document.getElementById('prod-image-empty-placeholder');
+      const filledBox = document.getElementById('prod-image-filled-preview');
+
+      if (hiddenImg) hiddenImg.value = '';
+      if (cam) cam.value = '';
+      if (gal) gal.value = '';
       if (urlInput) urlInput.value = '';
-      
-      document.getElementById('prod-image-empty-placeholder').classList.remove('hidden');
-      document.getElementById('prod-image-filled-preview').classList.add('hidden');
+      if (emptyBox) emptyBox.classList.remove('hidden');
+      if (filledBox) filledBox.classList.add('hidden');
     }
 
     function handleImageUrlInput(val) {
-      if (val && val.startsWith('http')) {
-        setProductImagePreview(val, 'Imagen Web');
-      } else if (!val) {
+      const trimmed = (val || '').trim();
+      if (trimmed && (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('/') || trimmed.startsWith('data:image/'))) {
+        setProductImagePreview(trimmed, 'Imagen por enlace');
+      } else if (!trimmed) {
         clearProductImage();
       }
     }
 
-    // Modal de Productos
+    // Modal de Productos (Crear y Editar)
     function openProductModal() {
-      document.getElementById('product-modal').classList.remove('hidden');
-      document.getElementById('product-form').reset();
+      const form = document.getElementById('product-form');
+      if (form) form.reset();
+      const idInput = document.getElementById('prod-id');
+      if (idInput) idInput.value = '';
+      const titleEl = document.getElementById('product-modal-title');
+      if (titleEl) titleEl.textContent = 'Agregar Producto';
+      const btnEl = document.getElementById('prod-submit-btn');
+      if (btnEl) btnEl.textContent = 'Guardar Producto';
       clearProductImage();
+      const modal = document.getElementById('product-modal');
+      if (modal) modal.classList.remove('hidden');
     }
+
+    function openEditProductModal(id) {
+      const p = products.find(prod => String(prod.id) === String(id));
+      if (!p) return;
+
+      const form = document.getElementById('product-form');
+      if (form) form.reset();
+      clearProductImage();
+
+      const cost = (p.cost !== undefined && p.cost !== null && !isNaN(p.cost)) ? Number(p.cost) : Number((p.price * 0.4).toFixed(2));
+      document.getElementById('prod-id').value = p.id;
+      document.getElementById('prod-name').value = p.name || '';
+
+      const catSelect = document.getElementById('prod-category');
+      if (catSelect) {
+        const exists = Array.from(catSelect.options).some(o => o.value === p.category);
+        if (!exists && p.category) {
+          const opt = document.createElement('option');
+          opt.value = p.category;
+          opt.textContent = p.category;
+          catSelect.appendChild(opt);
+        }
+        catSelect.value = p.category || 'Pasteles';
+      }
+
+      document.getElementById('prod-badge').value = p.badge || '';
+      document.getElementById('prod-cost').value = cost.toFixed(2);
+      document.getElementById('prod-price').value = Number(p.price || 0).toFixed(2);
+      document.getElementById('prod-stock').value = Number(p.stock || 0);
+      document.getElementById('prod-desc').value = p.desc || '';
+
+      if (p.image) {
+        setProductImagePreview(p.image, p.image.startsWith('data:') ? 'Foto actual del producto' : 'Imagen actual');
+        const urlInput = document.getElementById('prod-image-url-input');
+        if (urlInput && !p.image.startsWith('data:')) urlInput.value = p.image;
+      }
+
+      const titleEl = document.getElementById('product-modal-title');
+      if (titleEl) titleEl.textContent = `✏️ Editar: ${p.name}`;
+      const btnEl = document.getElementById('prod-submit-btn');
+      if (btnEl) btnEl.textContent = '💾 Guardar Cambios';
+
+      const modal = document.getElementById('product-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
     function closeProductModal() {
-      document.getElementById('product-modal').classList.add('hidden');
+      const modal = document.getElementById('product-modal');
+      if (modal) modal.classList.add('hidden');
       clearProductImage();
     }
 
     function handleProductSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('prod-name').value;
+      const editId = (document.getElementById('prod-id')?.value || '').trim();
+      const name = document.getElementById('prod-name').value.trim();
       const category = document.getElementById('prod-category').value;
-      const badge = document.getElementById('prod-badge').value || 'Nuevo';
-      const cost = parseFloat(document.getElementById('prod-cost').value);
-      const price = parseFloat(document.getElementById('prod-price').value);
-      const stock = parseInt(document.getElementById('prod-stock').value);
-      const desc = document.getElementById('prod-desc').value;
-      const image = document.getElementById('prod-image').value || 'https://images.unsplash.com/photo-1557308536-ee471ef2c390?q=80&w=700&auto=format&fit=crop';
+      const badge = document.getElementById('prod-badge').value.trim() || 'Nuevo';
+      const cost = parseFloat(document.getElementById('prod-cost').value) || 0;
+      const price = parseFloat(document.getElementById('prod-price').value) || 0;
+      const stock = parseInt(document.getElementById('prod-stock').value, 10) || 0;
+      const desc = document.getElementById('prod-desc').value.trim();
+      const hiddenImgVal = (document.getElementById('prod-image')?.value || '').trim();
+      const urlInputVal = (document.getElementById('prod-image-url-input')?.value || '').trim();
+      const image = hiddenImgVal || urlInputVal || '/logo-muffin.jpg';
 
-      products.unshift({
-        id: `p-${Date.now()}`,
-        name,
-        category,
-        badge,
-        cost,
-        price,
-        stock,
-        desc,
-        image
-      });
-
-      saveState();
-      closeProductModal();
-      renderAdminInventoryTable();
-      renderAdminDashboard();
-      alert(`🎉 ¡"${name}" agregado con éxito al inventario y a la vitrina de Zitos!`);
+      if (editId) {
+        const idx = products.findIndex(prod => String(prod.id) === String(editId));
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            name,
+            category,
+            badge,
+            cost,
+            price,
+            stock,
+            desc,
+            image
+          };
+        }
+        saveState();
+        closeProductModal();
+        renderAdminInventoryTable();
+        renderAdminDashboard();
+        renderPosProductsGrid();
+        renderHomeDashboard();
+        alert(`✅ ¡"${name}" actualizado con éxito en inventario y en la vitrina!`);
+      } else {
+        products.unshift({
+          id: `p-${Date.now()}`,
+          name,
+          category,
+          badge,
+          cost,
+          price,
+          stock,
+          desc,
+          image
+        });
+        saveState();
+        closeProductModal();
+        renderAdminInventoryTable();
+        renderAdminDashboard();
+        renderPosProductsGrid();
+        renderHomeDashboard();
+        alert(`🎉 ¡"${name}" agregado con éxito al inventario y a la vitrina de Zitos!`);
+      }
     }
+
+    window.openEditProductModal = openEditProductModal;
+    window.openEditPriceModal = openEditPriceModal;
+    window.handleProductPhotoUpload = handleProductPhotoUpload;
+    window.handleProductImageFile = handleProductImageFile;
+    window.clearProductImage = clearProductImage;
+    window.openProductModal = openProductModal;
+    window.closeProductModal = closeProductModal;
+    window.handleProductSubmit = handleProductSubmit;
 
     // Renderizar Pedidos Kanban Pastel
     function renderAdminOrders() {
