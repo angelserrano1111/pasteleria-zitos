@@ -474,6 +474,11 @@
             <svg class="w-4 h-4 text-zitos-rosa" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             <span>👥 Empleados & Turnos</span>
           </button>
+
+          <button onclick="switchAdminTab('bot')" id="nav-btn-bot" class="nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-[#3B2314] hover:text-emerald-700 hover:bg-emerald-50/80">
+            <span id="nav-bot-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>💬 Bot WhatsApp</span>
+          </button>
         </nav>
 
         <!-- Acciones Rápidas (Estado VPS + Ir a Tienda + Cerrar Sesión) -->
@@ -679,6 +684,17 @@
                   <span class="text-xs text-emerald-600 font-bold">→</span>
                 </div>
                 <p class="text-xs text-[#7A5A43] mt-1 leading-relaxed">Organiza el equipo de pastelería, decoración, mostrador y reparto.</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="switchAdminTab('bot')" class="group text-left bg-gradient-to-br from-white to-[#EDFCF4] p-5 rounded-3xl border border-[#BCEFD2] hover:border-emerald-500 shadow-xs hover:shadow-lg transition flex items-start gap-4 cursor-pointer sm:col-span-2 lg:col-span-3">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-sm group-hover:scale-105 transition">💬</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-sm text-[#2D180C] group-hover:text-emerald-700 transition">Bot WhatsApp (Cobranzas, Campañas & Cotizaciones 24/7)</h4>
+                  <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold">🤖 VPS 24/7</span>
+                </div>
+                <p class="text-xs text-[#7A5A43] mt-1 leading-relaxed">Vincula tu WhatsApp por QR, envía recordatorios de cobranza o promociones por listas de difusión, y contesta automáticamente cotizaciones de tortas y cumpleaños.</p>
               </div>
             </button>
           </div>
@@ -1555,7 +1571,277 @@
         </div>
       </section>
 
+      <!-- ========================================== -->
+      <!-- SECCIÓN 7: BOT WHATSAPP (CAMPAÑAS Y AUTO)  -->
+      <!-- ========================================== -->
+      <section id="admin-sec-bot" class="hidden space-y-5">
+
+        <!-- Encabezado Bot WhatsApp + Sub-pestañas Campañas / Automatizaciones -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-[#E8DACB] shadow-xs">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-md flex items-center justify-center text-2xl shrink-0">
+              💬
+            </div>
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-zitos-chocolateTexto">Bot <span class="text-emerald-600">WhatsApp</span></h2>
+              <p class="text-xs text-zitos-chocolateSuave">Mensajes automáticos de cotización, listas de difusión, cobranza y campañas de Pastelería Zitos.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-[#FFF8F2] p-1.5 rounded-2xl border border-[#E8DACB] self-start sm:self-auto">
+            <button type="button" id="bot-tab-campanas" onclick="switchBotSubtab('campanas')" class="px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer btn-zitos-gradient text-white shadow-sm">
+              📣 Campañas
+            </button>
+            <button type="button" id="bot-tab-automatizaciones" onclick="switchBotSubtab('automatizaciones')" class="px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer text-zitos-chocolateSuave hover:text-zitos-rosa hover:bg-white">
+              🤖 Automatizaciones
+            </button>
+          </div>
+        </div>
+
+        <!-- TARJETA 1: ESTADO DEL BOT + CÓDIGO QR -->
+        <div class="bg-white rounded-3xl border border-[#E8DACB] shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <p class="text-[10px] font-black text-zitos-chocolateSuave uppercase tracking-widest">ESTADO DEL BOT</p>
+              <div class="flex items-center gap-2.5">
+                <span id="bot-status-dot" class="w-3 h-3 rounded-full bg-amber-400 animate-pulse"></span>
+                <h3 id="bot-status-title" class="text-lg sm:text-xl font-black text-zitos-chocolateTexto">Verificando conexión...</h3>
+              </div>
+              <p id="bot-status-subtitle" class="text-xs text-zitos-chocolateSuave">Conectando con tu servidor VPS Contabo (24/7)...</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="refreshBotStatus(true)" class="px-3.5 py-2 rounded-xl bg-[#FFFDF9] hover:bg-rose-50 border border-[#E8DACB] text-zitos-chocolateTexto text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                <span>🔄</span>
+                <span>Actualizar</span>
+              </button>
+              <button type="button" id="btn-bot-connect" onclick="connectBotWhatsApp()" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+                🔗 Vincular / Mostrar QR
+              </button>
+              <button type="button" id="btn-bot-disconnect" onclick="disconnectBotWhatsApp()" class="hidden px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition cursor-pointer">
+                🔌 Desconectar
+              </button>
+            </div>
+          </div>
+
+          <!-- Caja de Código QR (solo visible cuando está listo para escanear) -->
+          <div id="bot-qr-box" class="hidden pt-4 border-t border-[#F0E4D8] flex flex-col md:flex-row items-center gap-6 bg-gradient-to-br from-[#FFF9F5] to-[#FFFDFB] p-5 rounded-2xl border border-dashed border-zitos-dorado/60">
+            <div class="bg-white p-3 rounded-2xl shadow-md border border-[#E8DACB] shrink-0">
+              <img id="bot-qr-img" src="" alt="Código QR WhatsApp Zitos" class="w-56 h-56 object-contain rounded-xl">
+            </div>
+            <div class="space-y-2.5 text-xs text-zitos-chocolateTexto">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-black uppercase">
+                📱 Escanea con tu WhatsApp
+              </span>
+              <h4 class="font-serif text-lg font-bold">Vincula el WhatsApp de Pastelería Zitos en 10 segundos</h4>
+              <ol class="space-y-1.5 text-zitos-chocolateSuave list-decimal list-inside">
+                <li>Abre <strong>WhatsApp</strong> en el celular de la pastelería.</li>
+                <li>Toca el menú <strong>⋮ (Android)</strong> o <strong>Configuración (iPhone)</strong> → <strong>Dispositivos vinculados</strong>.</li>
+                <li>Toca <strong>Vincular un dispositivo</strong> y apunta la cámara a este código QR.</li>
+              </ol>
+              <p class="text-[11px] text-emerald-700 font-semibold pt-1">✓ Una vez vinculado, queda encendido 24/7 en tu servidor VPS aunque apagues tu PC o celular.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================= -->
+        <!-- SUB-VISTA 1: CAMPAÑAS Y LISTAS          -->
+        <!-- ======================================= -->
+        <div id="bot-subview-campanas" class="space-y-5">
+
+          <!-- TARJETA 2: LISTAS DE DIFUSIÓN -->
+          <div class="bg-white rounded-3xl border border-[#E8DACB] shadow-sm p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-base text-zitos-chocolateTexto">Listas de difusión</h3>
+                <p class="text-xs text-zitos-chocolateSuave">Guarda grupos de clientes (VIP, cumpleaños, revendedores, etc.) para futuras campañas.</p>
+              </div>
+              <button type="button" onclick="openBotListModal()" class="px-4 py-2 rounded-xl btn-zitos-gradient text-white text-xs font-black shadow-sm hover:brightness-105 transition cursor-pointer shrink-0">
+                + Crear lista
+              </button>
+            </div>
+
+            <div id="bot-lists-container" class="flex flex-wrap gap-2">
+              <p class="text-xs text-gray-400">Aún no hay listas guardadas.</p>
+            </div>
+          </div>
+
+          <!-- TARJETA 3: CREAR MENSAJE (CAMPAÑAS / COBRANZA) -->
+          <div class="bg-white rounded-3xl border border-[#E8DACB] shadow-sm p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-base text-zitos-chocolateTexto">Crear mensaje</h3>
+                <p class="text-xs text-zitos-chocolateSuave">Selecciona destinatarios, escribe tu mensaje o usa una plantilla de cobranza/promo y ponlo en cola.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="applyBotTemplate('cobranza')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-bold transition cursor-pointer">
+                  💰 Plantilla Cobranza
+                </button>
+                <button type="button" onclick="applyBotTemplate('promo')" class="px-2.5 py-1.5 rounded-xl bg-[#FFF0F5] hover:bg-rose-100 border border-[#FFD0DE] text-zitos-rosa text-[11px] font-bold transition cursor-pointer">
+                  🎂 Plantilla Promo
+                </button>
+                <button type="button" onclick="applyBotTemplate('cumple')" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-[11px] font-bold transition cursor-pointer">
+                  🎉 Tortas Cumpleaños
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block text-[10px] font-black text-zitos-chocolateSuave uppercase tracking-wider">DESTINATARIOS</label>
+              <select id="bot-recipient-select" onchange="updateBotRecipientSummary()" class="w-full px-3.5 py-2.5 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-xs font-bold text-zitos-chocolateTexto outline-none focus:border-zitos-rosa cursor-pointer">
+                <option value="all">Todos los clientes con WhatsApp (0)</option>
+                <option value="fiados">💰 Clientes con Fiado / Cobranza pendiente (0)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <textarea id="bot-campaign-msg" rows="4" placeholder="Hola {{nombre}}! En Pastelería & Dulcería Zitos tenemos tortas y dulces frescos hoy..."
+                        class="w-full px-4 py-3 bg-[#FFFDF9] border border-[#E8DACB] focus:border-zitos-rosa focus:ring-2 focus:ring-zitos-rosa/15 rounded-2xl text-xs text-zitos-chocolateTexto outline-none leading-relaxed"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zitos-chocolateSuave">
+                <span>Variables: <code class="px-1.5 py-0.5 rounded bg-[#FFF0F5] text-zitos-rosa font-bold">{{nombre}}</code> y <code class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 font-bold">{{deuda}}</code> · <strong id="bot-valid-recipients-label">0 destinatarios válidos.</strong></span>
+                <span class="text-[10px] text-emerald-700 font-semibold">🛡️ Envío pausado (5-8s) anti-bloqueo</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button type="button" id="btn-bot-enqueue" onclick="enqueueBotCampaign()" class="flex-1 py-3 rounded-2xl btn-zitos-gradient text-white text-xs sm:text-sm font-black shadow-md hover:brightness-105 active:scale-[0.99] transition cursor-pointer">
+                Encolar 0 mensajes
+              </button>
+              <button type="button" id="btn-bot-stop-queue" onclick="stopBotCampaign()" class="hidden px-5 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black shadow-md transition cursor-pointer">
+                ⏹️ Detener cola
+              </button>
+            </div>
+          </div>
+
+          <!-- TARJETA 4: ÚLTIMA CAMPAÑA EN TIEMPO REAL -->
+          <div class="bg-white rounded-3xl border border-[#E8DACB] shadow-sm p-5 sm:p-6 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-base text-zitos-chocolateTexto">Última campaña</h3>
+                <p id="bot-last-camp-summary" class="text-xs text-zitos-chocolateSuave">Aún no se han encolado campañas.</p>
+              </div>
+              <span id="bot-last-camp-live" class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full self-start sm:self-auto">
+                Actualización en tiempo real
+              </span>
+            </div>
+
+            <div id="bot-last-camp-progress-wrap" class="hidden w-full bg-[#F5ECE2] h-2 rounded-full overflow-hidden">
+              <div id="bot-last-camp-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-zitos-rosa transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <div id="bot-last-camp-items" class="divide-y divide-[#F5ECE2] max-h-64 overflow-y-auto text-xs">
+              <!-- Lista de envíos en vivo -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================= -->
+        <!-- SUB-VISTA 2: AUTOMATIZACIONES 24/7      -->
+        <!-- ======================================= -->
+        <div id="bot-subview-automatizaciones" class="hidden space-y-5">
+
+          <!-- Control Maestro de Respuestas Automáticas -->
+          <div class="bg-white rounded-3xl border border-[#E8DACB] shadow-sm p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-bold text-base text-zitos-chocolateTexto">Contestador Automático 24/7 (Cotizaciones y Bienvenida)</h3>
+                <p class="text-xs text-zitos-chocolateSuave">Cuando un cliente escriba por WhatsApp para cotizar una torta o pedir información, el bot responderá al instante.</p>
+              </div>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer bg-[#FFF8F2] px-4 py-2.5 rounded-2xl border border-[#E8DACB] shrink-0">
+                <input type="checkbox" id="bot-auto-master-enabled" checked class="w-4 h-4 accent-emerald-600 cursor-pointer">
+                <span class="text-xs font-black text-zitos-chocolateTexto">Respuestas Automáticas Activas</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#F0E4D8] text-xs">
+              <div>
+                <label class="block text-[10px] font-bold text-zitos-chocolateSuave uppercase mb-1">No repetir misma respuesta al cliente antes de (minutos):</label>
+                <input type="number" id="bot-auto-cooldown" min="5" value="360" class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl font-mono font-bold text-zitos-chocolateTexto outline-none focus:border-zitos-rosa">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-zitos-chocolateSuave uppercase mb-1">Pausar bot si tú respondes manualmente desde tu celular (min):</label>
+                <input type="number" id="bot-auto-human-pause" min="0" value="30" class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl font-mono font-bold text-zitos-chocolateTexto outline-none focus:border-zitos-rosa">
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de Reglas Editables -->
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-sm text-zitos-chocolateTexto">Reglas de Respuesta Predeterminadas</h3>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="addBotRule()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 border border-[#E8DACB] text-zitos-chocolateTexto text-xs font-bold transition cursor-pointer">
+                  + Agregar regla
+                </button>
+                <button type="button" onclick="saveBotAutomations()" class="px-4 py-2 rounded-xl btn-zitos-gradient text-white text-xs font-black shadow-md hover:brightness-105 transition cursor-pointer">
+                  💾 Guardar Automatizaciones
+                </button>
+              </div>
+            </div>
+
+            <div id="bot-rules-container" class="space-y-4">
+              <!-- Render dinámico de reglas -->
+            </div>
+          </div>
+
+          <!-- Prueba Rápida + Actividad Reciente del Bot -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="bg-white rounded-3xl border border-[#E8DACB] shadow-sm p-5 space-y-3">
+              <h4 class="font-bold text-sm text-zitos-chocolateTexto">🧪 Enviar mensaje de prueba rápido</h4>
+              <p class="text-[11px] text-zitos-chocolateSuave">Prueba que el bot está enviando mensajes correctamente a tu propio número o al de un cliente.</p>
+              <div class="space-y-2 text-xs">
+                <input type="text" id="bot-test-phone" placeholder="Teléfono (Ej: 04121234567 o 584121234567)" class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl font-mono text-zitos-chocolateTexto outline-none focus:border-zitos-rosa">
+                <textarea id="bot-test-msg" rows="2" placeholder="Hola! Esta es una prueba desde el Bot WhatsApp de Pastelería Zitos 🎂" class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-zitos-chocolateTexto outline-none focus:border-zitos-rosa">¡Hola! Esta es una prueba desde el Bot WhatsApp de Pastelería & Dulcería Zitos 🎂✨</textarea>
+                <button type="button" onclick="sendBotTestMessage()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition cursor-pointer">
+                  📲 Enviar mensaje de prueba
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-[#E8DACB] shadow-sm p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-sm text-zitos-chocolateTexto">📜 Actividad reciente del Bot</h4>
+                <button type="button" onclick="refreshBotStatus(true)" class="text-[11px] font-bold text-zitos-rosa hover:underline cursor-pointer">Refrescar</button>
+              </div>
+              <div id="bot-logs-container" class="divide-y divide-[#F5ECE2] max-h-52 overflow-y-auto text-xs">
+                <p class="text-xs text-gray-400 py-4 text-center">Sin actividad registrada todavía.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
     </main>
+  </div>
+
+  <!-- MODAL: CREAR LISTA DE DIFUSIÓN WHATSAPP -->
+  <div id="bot-list-modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-zitos-chocolateTexto rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl relative border border-[#E8DACB] my-auto">
+      <div class="flex items-center justify-between pb-2 border-b border-[#F0E4D8]">
+        <h3 class="font-serif text-base font-bold text-zitos-chocolateTexto">📋 Nueva Lista de Difusión</h3>
+        <button type="button" onclick="closeBotListModal()" class="text-gray-400 hover:text-rose-500 text-2xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <form onsubmit="handleSaveBotList(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[10px] font-bold text-zitos-chocolateSuave uppercase mb-1">Nombre de la lista:</label>
+          <input type="text" id="bot-list-name" required placeholder="Ej: Clientes VIP, Cumpleaños Diciembre, Cobranza..." class="w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl font-bold text-zitos-chocolateTexto outline-none focus:border-zitos-rosa">
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[10px] font-bold text-zitos-chocolateSuave uppercase">Selecciona los clientes:</label>
+            <button type="button" onclick="toggleAllBotListCheckboxes()" class="text-[10px] font-bold text-zitos-rosa hover:underline cursor-pointer">Marcar / Desmarcar todos</button>
+          </div>
+          <div id="bot-list-customers-box" class="max-h-56 overflow-y-auto border border-[#E8DACB] rounded-xl p-2 space-y-1 bg-[#FFFDF9]">
+            <!-- Checkboxes dinámicos -->
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[#F0E4D8]">
+          <button type="button" onclick="closeBotListModal()" class="py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-[#FFD0DE] text-xs font-bold transition cursor-pointer">Cancelar</button>
+          <button type="submit" class="py-2.5 rounded-xl btn-zitos-gradient text-white text-xs font-black shadow-md cursor-pointer">Guardar Lista</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- ========================================== -->
@@ -2746,6 +3032,7 @@
       const secInventario = document.getElementById('admin-sec-inventario');
       const secPedidos = document.getElementById('admin-sec-pedidos');
       const secEmpleados = document.getElementById('admin-sec-empleados');
+      const secBot = document.getElementById('admin-sec-bot');
 
       const btnInicio = document.getElementById('nav-btn-inicio');
       const btnCaja = document.getElementById('nav-btn-caja');
@@ -2754,17 +3041,22 @@
       const btnInventario = document.getElementById('nav-btn-inventario');
       const btnPedidos = document.getElementById('nav-btn-pedidos');
       const btnEmpleados = document.getElementById('nav-btn-empleados');
+      const btnBot = document.getElementById('nav-btn-bot');
 
       // Ocultar todas las secciones
-      [secInicio, secCaja, secClientes, secFinanzas, secInventario, secPedidos, secEmpleados].forEach(el => el && el.classList.add('hidden'));
+      [secInicio, secCaja, secClientes, secFinanzas, secInventario, secPedidos, secEmpleados, secBot].forEach(el => el && el.classList.add('hidden'));
 
       // Desactivar botones
-      [btnInicio, btnCaja, btnClientes, btnFinanzas, btnInventario, btnPedidos, btnEmpleados].forEach(btn => {
+      [btnInicio, btnCaja, btnClientes, btnFinanzas, btnInventario, btnPedidos, btnEmpleados, btnBot].forEach(btn => {
         if (btn) {
           btn.classList.remove('active', 'btn-zitos-gradient', 'text-white', 'shadow-md');
           btn.className = "nav-btn flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-[#3B2314] hover:text-zitos-rosa hover:bg-white/80";
         }
       });
+
+      if (typeof stopBotPolling === 'function' && tab !== 'bot') {
+        stopBotPolling();
+      }
 
       if (tab === 'inicio') {
         if (secInicio) secInicio.classList.remove('hidden');
@@ -2805,6 +3097,10 @@
         secEmpleados.classList.remove('hidden');
         btnEmpleados.className = "nav-btn active btn-zitos-gradient flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-white shadow-md";
         renderEmployeesTable();
+      } else if (tab === 'bot') {
+        if (secBot) secBot.classList.remove('hidden');
+        if (btnBot) btnBot.className = "nav-btn active btn-zitos-gradient flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all text-white shadow-md";
+        if (typeof initBotWhatsAppView === 'function') initBotWhatsAppView();
       }
     }
 
@@ -5297,11 +5593,15 @@ Estado: Pagado & Despachado ✓
                 `}
               </div>
 
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 ${isPending ? `
+                  <button type="button" onclick="sendReceivableBotReminder('${r.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs" title="Enviar recordatorio automático directo con el Bot WhatsApp">
+                    <span>🤖</span>
+                    <span>Cobrar por Bot</span>
+                  </button>
                   <a href="${waUrl}" target="_blank" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
                     <span>✉</span>
-                    <span>Enviar mensaje</span>
+                    <span>WhatsApp Web</span>
                   </a>
                   <button type="button" onclick="openCollectReceivableModal('${r.id}')" class="px-3.5 py-2 rounded-xl btn-zitos-gradient text-white text-xs font-black transition shadow-xs cursor-pointer active:scale-95">
                     Registrar pago
@@ -6806,6 +7106,619 @@ Estado: Pagado & Despachado ✓
       }
     }
 
+    // ============================================================
+    // MÓDULO BOT WHATSAPP (CAMPAÑAS, COBRANZA Y AUTOMATIZACIONES)
+    // Conectado al microservicio PM2 en Contabo VPS vía /api/bot
+    // ============================================================
+    let botData = {
+      connected: false,
+      status: 'disconnected',
+      qrDataUrl: null,
+      phone: null,
+      pushName: null,
+      queueRunning: false,
+      lastCampaign: null,
+      lists: [],
+      automations: { enabled: true, cooldownMinutes: 360, humanPauseMinutes: 30, rules: [] },
+      logs: []
+    };
+    let __botPollInterval = null;
+    let __botAutomationsDirty = false;
+    let __botAutomationsLoaded = false;
+
+    function normalizeWaPhoneClient(raw) {
+      let d = String(raw || '').replace(/\D/g, '');
+      if (d.length === 11 && d.startsWith('0')) d = '58' + d.slice(1);
+      else if (d.length === 10 && d.startsWith('4')) d = '58' + d;
+      return d.length >= 10 ? d : '';
+    }
+
+    async function botApiCall(action, payload = null) {
+      const isGet = action === 'status';
+      const url = `/api/bot?action=${encodeURIComponent(action)}`;
+      const opts = isGet
+        ? { method: 'GET', cache: 'no-store' }
+        : {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload || {})
+          };
+      const res = await fetch(url, opts);
+      const data = await res.json().catch(() => ({ ok: false, error: 'Respuesta inválida del servidor' }));
+      if (!res.ok && data.ok !== false) {
+        data.ok = false;
+        data.error = data.error || `HTTP ${res.status}`;
+      }
+      return data;
+    }
+
+    function initBotWhatsAppView() {
+      renderBotRecipientOptions();
+      refreshBotStatus(false);
+      startBotPolling();
+    }
+
+    function startBotPolling() {
+      stopBotPolling();
+      __botPollInterval = setInterval(() => {
+        const sec = document.getElementById('admin-sec-bot');
+        if (document.visibilityState === 'visible' && sec && !sec.classList.contains('hidden')) {
+          refreshBotStatus(false);
+        }
+      }, 4500);
+    }
+
+    function stopBotPolling() {
+      if (__botPollInterval) {
+        clearInterval(__botPollInterval);
+        __botPollInterval = null;
+      }
+    }
+
+    function switchBotSubtab(subtab) {
+      const vCamp = document.getElementById('bot-subview-campanas');
+      const vAuto = document.getElementById('bot-subview-automatizaciones');
+      const bCamp = document.getElementById('bot-tab-campanas');
+      const bAuto = document.getElementById('bot-tab-automatizaciones');
+
+      if (subtab === 'automatizaciones') {
+        vCamp?.classList.add('hidden');
+        vAuto?.classList.remove('hidden');
+        if (bAuto) bAuto.className = 'px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer btn-zitos-gradient text-white shadow-sm';
+        if (bCamp) bCamp.className = 'px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer text-zitos-chocolateSuave hover:text-zitos-rosa hover:bg-white';
+        renderBotAutomations(false);
+      } else {
+        vAuto?.classList.add('hidden');
+        vCamp?.classList.remove('hidden');
+        if (bCamp) bCamp.className = 'px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer btn-zitos-gradient text-white shadow-sm';
+        if (bAuto) bAuto.className = 'px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer text-zitos-chocolateSuave hover:text-zitos-rosa hover:bg-white';
+      }
+    }
+
+    async function refreshBotStatus(manual = false) {
+      try {
+        const data = await botApiCall('status');
+        if (!data || !data.ok) {
+          renderBotConnectionError(data?.error || 'No se pudo conectar con el servidor del Bot.');
+          return;
+        }
+        botData = { ...botData, ...data };
+        renderBotStatusCard();
+        renderBotListsUI();
+        renderBotRecipientOptions();
+        renderBotLastCampaign();
+        renderBotLogs();
+        if (manual || !__botAutomationsLoaded || !__botAutomationsDirty) {
+          renderBotAutomations(true);
+          __botAutomationsLoaded = true;
+          __botAutomationsDirty = false;
+        }
+      } catch (err) {
+        renderBotConnectionError(err.message || 'Sin conexión con /api/bot');
+      }
+    }
+
+    function renderBotConnectionError(msg) {
+      const dot = document.getElementById('bot-status-dot');
+      const navDot = document.getElementById('nav-bot-dot');
+      const title = document.getElementById('bot-status-title');
+      const sub = document.getElementById('bot-status-subtitle');
+      if (dot) dot.className = 'w-3 h-3 rounded-full bg-rose-500';
+      if (navDot) navDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      if (title) title.textContent = 'Sin conexión al Bot VPS';
+      if (sub) sub.textContent = msg;
+    }
+
+    function renderBotStatusCard() {
+      const dot = document.getElementById('bot-status-dot');
+      const navDot = document.getElementById('nav-bot-dot');
+      const title = document.getElementById('bot-status-title');
+      const sub = document.getElementById('bot-status-subtitle');
+      const qrBox = document.getElementById('bot-qr-box');
+      const qrImg = document.getElementById('bot-qr-img');
+      const btnConn = document.getElementById('btn-bot-connect');
+      const btnDisc = document.getElementById('btn-bot-disconnect');
+      const btnStop = document.getElementById('btn-bot-stop-queue');
+
+      if (botData.connected) {
+        if (dot) dot.className = 'w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]';
+        if (navDot) navDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        if (title) title.textContent = 'Conectado';
+        if (sub) sub.textContent = `WhatsApp vinculado (${botData.pushName || 'Zitos'}${botData.phone ? ' · +' + botData.phone : ''}) — listo para enviar mensajes y responder 24/7.`;
+        qrBox?.classList.add('hidden');
+        btnConn?.classList.add('hidden');
+        btnDisc?.classList.remove('hidden');
+      } else if (botData.status === 'qr' && botData.qrDataUrl) {
+        if (dot) dot.className = 'w-3 h-3 rounded-full bg-amber-400 animate-pulse';
+        if (navDot) navDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        if (title) title.textContent = 'Esperando escaneo QR';
+        if (sub) sub.textContent = 'Escanea el código QR de abajo con el WhatsApp de Pastelería Zitos para activar el bot.';
+        if (qrImg) qrImg.src = botData.qrDataUrl;
+        qrBox?.classList.remove('hidden');
+        btnConn?.classList.add('hidden');
+        btnDisc?.classList.add('hidden');
+      } else if (botData.status === 'connecting') {
+        if (dot) dot.className = 'w-3 h-3 rounded-full bg-amber-400 animate-pulse';
+        if (navDot) navDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        if (title) title.textContent = 'Generando conexión...';
+        if (sub) sub.textContent = 'Preparando sesión de WhatsApp en tu VPS Contabo, espera unos segundos...';
+        qrBox?.classList.add('hidden');
+        btnConn?.classList.remove('hidden');
+        btnDisc?.classList.add('hidden');
+      } else {
+        if (dot) dot.className = 'w-3 h-3 rounded-full bg-rose-500';
+        if (navDot) navDot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        if (title) title.textContent = 'Desconectado';
+        if (sub) sub.textContent = 'Haz clic en "Vincular / Mostrar QR" para conectar el WhatsApp de tu negocio.';
+        qrBox?.classList.add('hidden');
+        btnConn?.classList.remove('hidden');
+        btnDisc?.classList.add('hidden');
+      }
+
+      if (btnStop) {
+        if (botData.queueRunning) btnStop.classList.remove('hidden');
+        else btnStop.classList.add('hidden');
+      }
+    }
+
+    async function connectBotWhatsApp() {
+      const btn = document.getElementById('btn-bot-connect');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Generando QR...'; }
+      try {
+        await botApiCall('connect', {});
+        await refreshBotStatus(true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔗 Vincular / Mostrar QR'; }
+      }
+    }
+
+    async function disconnectBotWhatsApp() {
+      if (!confirm('¿Deseas desconectar el WhatsApp actual del Bot? Luego podrás vincular otro número escaneando un nuevo QR.')) return;
+      await botApiCall('disconnect', {});
+      await refreshBotStatus(true);
+    }
+
+    function getValidCustomersWithWa() {
+      const seen = new Set();
+      const out = [];
+      for (const c of (customers || [])) {
+        const clean = normalizeWaPhoneClient(c.phone);
+        if (!clean || seen.has(clean)) continue;
+        seen.add(clean);
+        out.push({ id: c.id, name: c.name || 'Cliente', phone: clean, rawPhone: c.phone || clean });
+      }
+      return out;
+    }
+
+    function getValidFiadoRecipients() {
+      const seen = new Set();
+      const out = [];
+      for (const r of (receivables || [])) {
+        if (r.status !== 'pending') continue;
+        let phone = normalizeWaPhoneClient(r.customerPhone);
+        if (!phone) {
+          const matchCust = (customers || []).find(c => (c.name || '').toLowerCase() === (r.customerName || '').toLowerCase());
+          if (matchCust) phone = normalizeWaPhoneClient(matchCust.phone);
+        }
+        if (!phone || seen.has(phone)) continue;
+        seen.add(phone);
+        out.push({
+          id: r.id,
+          name: r.customerName || 'Cliente',
+          phone,
+          debt: `$${Number(r.amountUsd || 0).toFixed(2)} USD`
+        });
+      }
+      return out;
+    }
+
+    function getSelectedBotRecipients() {
+      const sel = document.getElementById('bot-recipient-select')?.value || 'all';
+      if (sel === 'all') return getValidCustomersWithWa();
+      if (sel === 'fiados') return getValidFiadoRecipients();
+      const list = (botData.lists || []).find(l => String(l.id) === String(sel));
+      if (!list || !Array.isArray(list.members)) return [];
+      return list.members.filter(m => normalizeWaPhoneClient(m.phone));
+    }
+
+    function renderBotRecipientOptions() {
+      const select = document.getElementById('bot-recipient-select');
+      if (!select) return;
+      const prev = select.value || 'all';
+      const allValid = getValidCustomersWithWa();
+      const fiadosValid = getValidFiadoRecipients();
+
+      let opts = `<option value="all">Todos los clientes con WhatsApp (${allValid.length})</option>`;
+      opts += `<option value="fiados">💰 Clientes con Fiado / Cobranza pendiente (${fiadosValid.length})</option>`;
+      for (const l of (botData.lists || [])) {
+        const count = Array.isArray(l.members) ? l.members.length : 0;
+        opts += `<option value="${l.id}">📋 Lista: ${l.name} (${count})</option>`;
+      }
+      select.innerHTML = opts;
+      if ([...select.options].some(o => o.value === prev)) select.value = prev;
+      updateBotRecipientSummary();
+    }
+
+    function updateBotRecipientSummary() {
+      const list = getSelectedBotRecipients();
+      const lbl = document.getElementById('bot-valid-recipients-label');
+      const btn = document.getElementById('btn-bot-enqueue');
+      if (lbl) lbl.textContent = `${list.length} destinatario${list.length === 1 ? '' : 's'} válido${list.length === 1 ? '' : 's'}.`;
+      if (btn) btn.textContent = `Encolar ${list.length} mensaje${list.length === 1 ? '' : 's'}`;
+    }
+
+    function applyBotTemplate(type) {
+      const ta = document.getElementById('bot-campaign-msg');
+      const sel = document.getElementById('bot-recipient-select');
+      if (!ta) return;
+      if (type === 'cobranza') {
+        if (sel) sel.value = 'fiados';
+        updateBotRecipientSummary();
+        ta.value = '¡Hola {{nombre}}! 😊 Te saludamos con cariño de *Pastelería & Dulcería Zitos*. Te recordamos amablemente tu saldo pendiente de {{deuda}}. Puedes cancelar por Pago Móvil, efectivo o punto de venta. ¡Muchas gracias por tu preferencia! 🎂💕';
+      } else if (type === 'promo') {
+        ta.value = '¡Hola {{nombre}}! 🧁✨ Hoy en *Pastelería & Dulcería Zitos* tenemos tortas frescas, donas rellenas y milhojas recién salidos del horno. Haz tu pedido directo aquí 👉 https://pasteleria-zitos.vercel.app/pedir 💖';
+      } else if (type === 'cumple') {
+        ta.value = '¡Hola {{nombre}}! 🎂🎉 ¿Tienes un cumpleaños pronto? En *Pastelería & Dulcería Zitos* hacemos tortas personalizadas con el sabor y diseño que sueñas. Respóndenos este mensaje con la fecha y cantidad de porciones para cotizarte al instante 💕.';
+      }
+      ta.focus();
+    }
+
+    function renderBotListsUI() {
+      const box = document.getElementById('bot-lists-container');
+      if (!box) return;
+      const lists = botData.lists || [];
+      if (lists.length === 0) {
+        box.innerHTML = '<p class="text-xs text-gray-400">Aún no hay listas guardadas.</p>';
+        return;
+      }
+      box.innerHTML = lists.map(l => `
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFF8F2] border border-[#E8DACB] text-xs">
+          <span class="font-bold text-zitos-chocolateTexto">📋 ${l.name}</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-white border border-[#E8DACB] text-[10px] font-mono font-bold text-zitos-rosa">${(l.members || []).length}</span>
+          <button type="button" onclick="deleteBotList('${l.id}')" title="Eliminar lista" class="text-gray-400 hover:text-rose-600 font-bold cursor-pointer">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    function openBotListModal() {
+      const nameEl = document.getElementById('bot-list-name');
+      const box = document.getElementById('bot-list-customers-box');
+      if (nameEl) nameEl.value = '';
+      const valid = getValidCustomersWithWa();
+      if (box) {
+        if (valid.length === 0) {
+          box.innerHTML = '<p class="text-xs text-gray-400 text-center py-4">No hay clientes con número de WhatsApp registrado todavía.</p>';
+        } else {
+          box.innerHTML = valid.map(c => `
+            <label class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-white cursor-pointer">
+              <span class="flex items-center gap-2 min-w-0">
+                <input type="checkbox" class="bot-list-cb w-4 h-4 accent-zitos-rosa" value="${c.phone}" data-name="${String(c.name).replace(/"/g, '&quot;')}">
+                <span class="font-bold text-zitos-chocolateTexto truncate">${c.name}</span>
+              </span>
+              <span class="text-[10px] font-mono text-gray-500 shrink-0">${c.phone}</span>
+            </label>
+          `).join('');
+        }
+      }
+      document.getElementById('bot-list-modal')?.classList.remove('hidden');
+    }
+
+    function closeBotListModal() {
+      document.getElementById('bot-list-modal')?.classList.add('hidden');
+    }
+
+    function toggleAllBotListCheckboxes() {
+      const cbs = [...document.querySelectorAll('.bot-list-cb')];
+      const allChecked = cbs.length > 0 && cbs.every(c => c.checked);
+      cbs.forEach(c => { c.checked = !allChecked; });
+    }
+
+    async function handleSaveBotList(e) {
+      e.preventDefault();
+      const name = document.getElementById('bot-list-name')?.value.trim();
+      const members = [...document.querySelectorAll('.bot-list-cb:checked')].map(cb => ({
+        name: cb.dataset.name || 'Cliente',
+        phone: cb.value
+      }));
+      if (!name) return alert('Escribe un nombre para la lista.');
+      if (members.length === 0) return alert('Selecciona al menos un cliente.');
+
+      const newLists = [...(botData.lists || []), { id: `list-${Date.now()}`, name, members }];
+      const res = await botApiCall('lists', { lists: newLists });
+      if (!res.ok) return alert('Error guardando lista: ' + (res.error || ''));
+      botData.lists = res.lists || newLists;
+      closeBotListModal();
+      renderBotListsUI();
+      renderBotRecipientOptions();
+    }
+
+    async function deleteBotList(listId) {
+      if (!confirm('¿Eliminar esta lista de difusión?')) return;
+      const newLists = (botData.lists || []).filter(l => String(l.id) !== String(listId));
+      const res = await botApiCall('lists', { lists: newLists });
+      if (!res.ok) return alert('Error eliminando lista: ' + (res.error || ''));
+      botData.lists = res.lists || newLists;
+      renderBotListsUI();
+      renderBotRecipientOptions();
+    }
+
+    async function enqueueBotCampaign() {
+      if (!botData.connected) {
+        return alert('⚠️ Primero debes vincular tu WhatsApp escaneando el código QR arriba.');
+      }
+      const recipients = getSelectedBotRecipients();
+      const template = document.getElementById('bot-campaign-msg')?.value.trim() || '';
+      if (recipients.length === 0) return alert('No hay destinatarios válidos en esta selección.');
+      if (!template) return alert('Escribe el mensaje que deseas enviar.');
+
+      const sel = document.getElementById('bot-recipient-select');
+      const campName = sel?.options[sel.selectedIndex]?.text || 'Campaña Zitos';
+      if (!confirm(`¿Encolar ${recipients.length} mensaje(s) de WhatsApp para "${campName}"?`)) return;
+
+      const btn = document.getElementById('btn-bot-enqueue');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Encolando...'; }
+      try {
+        const res = await botApiCall('enqueue', { name: campName, template, recipients });
+        if (!res.ok) {
+          alert('❌ ' + (res.error || 'No se pudo iniciar la campaña.'));
+        } else {
+          botData.lastCampaign = res.campaign;
+          botData.queueRunning = true;
+          renderBotStatusCard();
+          renderBotLastCampaign();
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+        updateBotRecipientSummary();
+      }
+    }
+
+    async function stopBotCampaign() {
+      if (!confirm('¿Detener los mensajes pendientes de la cola actual?')) return;
+      await botApiCall('stop', {});
+      await refreshBotStatus(true);
+    }
+
+    function renderBotLastCampaign() {
+      const sumEl = document.getElementById('bot-last-camp-summary');
+      const itemsEl = document.getElementById('bot-last-camp-items');
+      const progWrap = document.getElementById('bot-last-camp-progress-wrap');
+      const progBar = document.getElementById('bot-last-camp-progress-bar');
+      const camp = botData.lastCampaign;
+
+      if (!camp) {
+        if (sumEl) sumEl.textContent = 'Aún no se han encolado campañas.';
+        if (itemsEl) itemsEl.innerHTML = '';
+        progWrap?.classList.add('hidden');
+        return;
+      }
+
+      if (sumEl) {
+        sumEl.textContent = `${camp.total} destinatarios · ${camp.sent} enviados · ${camp.queued} en cola · ${camp.failed} fallidos · ${camp.stopped} detenidos`;
+      }
+      const processed = (camp.sent || 0) + (camp.failed || 0) + (camp.stopped || 0);
+      const pct = camp.total > 0 ? Math.min(100, Math.round((processed / camp.total) * 100)) : 0;
+      if (progWrap && progBar) {
+        progWrap.classList.remove('hidden');
+        progBar.style.width = `${pct}%`;
+      }
+
+      if (itemsEl) {
+        const statusBadge = st => {
+          if (st === 'sent') return '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Enviado</span>';
+          if (st === 'queued') return '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">En cola...</span>';
+          if (st === 'stopped') return '<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 border border-gray-200 text-[10px] font-bold">Detenido</span>';
+          return '<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-bold">Fallido</span>';
+        };
+        itemsEl.innerHTML = (camp.items || []).map(it => `
+          <div class="py-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="font-bold text-zitos-chocolateTexto">${it.name}</span>
+              <span class="text-gray-400 font-mono"> · ${it.phone}</span>
+              ${it.error ? `<p class="text-[10px] text-rose-600">${it.error}</p>` : ''}
+            </div>
+            <div class="shrink-0">${statusBadge(it.status)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderBotAutomations(forceSync = false) {
+      const auto = botData.automations || { enabled: true, cooldownMinutes: 360, humanPauseMinutes: 30, rules: [] };
+      const masterCb = document.getElementById('bot-auto-master-enabled');
+      const coolInp = document.getElementById('bot-auto-cooldown');
+      const pauseInp = document.getElementById('bot-auto-human-pause');
+      const container = document.getElementById('bot-rules-container');
+
+      if (forceSync || !__botAutomationsDirty) {
+        if (masterCb) masterCb.checked = Boolean(auto.enabled);
+        if (coolInp) coolInp.value = auto.cooldownMinutes ?? 360;
+        if (pauseInp) pauseInp.value = auto.humanPauseMinutes ?? 30;
+      }
+
+      if (!container) return;
+      const rules = Array.isArray(auto.rules) ? auto.rules : [];
+      container.innerHTML = rules.map((r, idx) => `
+        <div class="bot-rule-card bg-white rounded-3xl border border-[#E8DACB] p-4 sm:p-5 shadow-xs space-y-3" data-rule-id="${r.id}" data-rule-type="${r.type || 'keywords'}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#F5ECE2]">
+            <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+              <input type="checkbox" class="bot-rule-enabled w-4 h-4 accent-emerald-600 cursor-pointer" ${r.enabled ? 'checked' : ''} onchange="__botAutomationsDirty=true">
+              <input type="text" class="bot-rule-name flex-1 font-bold text-sm text-zitos-chocolateTexto bg-transparent border-b border-transparent focus:border-zitos-rosa outline-none" value="${String(r.name || '').replace(/"/g, '&quot;')}" oninput="__botAutomationsDirty=true">
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${r.type === 'default' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-[#FFF0F5] text-zitos-rosa border border-[#FFD0DE]'}">
+                ${r.type === 'default' ? 'Mensaje Predeterminado' : 'Por Palabras Clave'}
+              </span>
+              ${r.type !== 'default' ? `<button type="button" onclick="deleteBotRule(${idx})" class="text-xs text-rose-500 hover:text-rose-700 font-bold cursor-pointer">🗑️</button>` : ''}
+            </div>
+          </div>
+
+          ${r.type !== 'default' ? `
+            <div>
+              <label class="block text-[10px] font-bold text-zitos-chocolateSuave uppercase mb-1">Palabras clave que activan esta respuesta (separadas por coma):</label>
+              <input type="text" class="bot-rule-keywords w-full px-3 py-2 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-xs text-zitos-chocolateTexto outline-none focus:border-zitos-rosa" value="${String(r.keywords || '').replace(/"/g, '&quot;')}" oninput="__botAutomationsDirty=true">
+            </div>
+          ` : ''}
+
+          <div>
+            <label class="block text-[10px] font-bold text-zitos-chocolateSuave uppercase mb-1">Mensaje automático que enviará el Bot (puedes usar {{nombre}}):</label>
+            <textarea rows="5" class="bot-rule-reply w-full px-3.5 py-2.5 bg-[#FFFDF9] border border-[#E8DACB] rounded-xl text-xs text-zitos-chocolateTexto outline-none focus:border-zitos-rosa leading-relaxed" oninput="__botAutomationsDirty=true">${r.reply || ''}</textarea>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function collectBotAutomationsFromDOM() {
+      const cards = [...document.querySelectorAll('.bot-rule-card')];
+      const rules = cards.map(card => ({
+        id: card.dataset.ruleId || `rule-${Date.now()}`,
+        type: card.dataset.ruleType || 'keywords',
+        enabled: Boolean(card.querySelector('.bot-rule-enabled')?.checked),
+        name: card.querySelector('.bot-rule-name')?.value.trim() || 'Regla automática',
+        keywords: card.querySelector('.bot-rule-keywords')?.value.trim() || '',
+        reply: card.querySelector('.bot-rule-reply')?.value.trim() || ''
+      }));
+      return {
+        enabled: Boolean(document.getElementById('bot-auto-master-enabled')?.checked),
+        cooldownMinutes: Number(document.getElementById('bot-auto-cooldown')?.value || 360),
+        humanPauseMinutes: Number(document.getElementById('bot-auto-human-pause')?.value || 30),
+        rules
+      };
+    }
+
+    function addBotRule() {
+      const current = collectBotAutomationsFromDOM();
+      current.rules.unshift({
+        id: `rule-${Date.now()}`,
+        type: 'keywords',
+        enabled: true,
+        name: '✨ Nueva Respuesta Automática',
+        keywords: 'delivery, envio, pago movil',
+        reply: '¡Hola {{nombre}}! 😊 Con gusto te ayudamos con tu consulta en *Pastelería & Dulcería Zitos*. En breve te confirmamos todos los detalles.'
+      });
+      botData.automations = current;
+      __botAutomationsDirty = true;
+      renderBotAutomations(false);
+    }
+
+    function deleteBotRule(idx) {
+      if (!confirm('¿Eliminar esta regla automática?')) return;
+      const current = collectBotAutomationsFromDOM();
+      current.rules.splice(idx, 1);
+      botData.automations = current;
+      __botAutomationsDirty = true;
+      renderBotAutomations(false);
+    }
+
+    async function saveBotAutomations() {
+      const payload = collectBotAutomationsFromDOM();
+      const res = await botApiCall('automations', { automations: payload });
+      if (!res.ok) return alert('❌ Error guardando automatizaciones: ' + (res.error || ''));
+      botData.automations = res.automations || payload;
+      __botAutomationsDirty = false;
+      alert('✅ Automatizaciones guardadas en tu VPS. El Bot responderá automáticamente 24/7.');
+    }
+
+    async function sendBotTestMessage() {
+      if (!botData.connected) return alert('⚠️ Primero vincula tu WhatsApp escaneando el QR.');
+      const phone = document.getElementById('bot-test-phone')?.value.trim();
+      const message = document.getElementById('bot-test-msg')?.value.trim();
+      if (!phone || !message) return alert('Ingresa un teléfono y un mensaje.');
+      const res = await botApiCall('send_one', { phone, name: 'Prueba Zitos', message, tag: 'Mensaje de prueba' });
+      if (!res.ok) return alert('❌ ' + (res.error || 'Error al enviar'));
+      alert(`✅ Mensaje de prueba enviado correctamente a +${res.phone}.`);
+      refreshBotStatus(false);
+    }
+
+    async function sendReceivableBotReminder(recId) {
+      const rec = receivables.find(r => String(r.id) === String(recId));
+      if (!rec) return;
+      let phone = normalizeWaPhoneClient(rec.customerPhone);
+      if (!phone) {
+        const c = (customers || []).find(x => (x.name || '').toLowerCase() === (rec.customerName || '').toLowerCase());
+        if (c) phone = normalizeWaPhoneClient(c.phone);
+      }
+      if (!phone) {
+        phone = normalizeWaPhoneClient(prompt(`Ingresa el WhatsApp de ${rec.customerName} (Ej: 04121234567):`, ''));
+      }
+      if (!phone) return alert('Número de WhatsApp inválido.');
+
+      const rate = getActiveRate();
+      const usd = Number(rec.amountUsd || 0);
+      const bs = Number(rec.amountBs || (usd * rate));
+      const msg = `¡Hola ${rec.customerName}! 😊 Le saludamos de *Pastelería & Dulcería Zitos*. Le recordamos amablemente su cuenta pendiente por *${rec.items || 'productos de pastelería'}* por un total de *$${usd.toFixed(2)} USD* (Bs. ${bs.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}). ¡Agradecemos mucho su pago y preferencia! 🎂💕`;
+
+      if (!confirm(`¿Enviar recordatorio de cobranza por el Bot WhatsApp a ${rec.customerName} (+${phone})?`)) return;
+      const res = await botApiCall('send_one', { phone, name: rec.customerName, message: msg, tag: 'Cobranza Fiado' });
+      if (!res.ok) {
+        alert('❌ ' + (res.error || 'No se pudo enviar. Verifica que el Bot WhatsApp esté conectado en la pestaña 💬 Bot WhatsApp.'));
+        return;
+      }
+      alert(`✅ Recordatorio de cobranza enviado por el Bot WhatsApp a ${rec.customerName} (+${res.phone}).`);
+    }
+
+    function renderBotLogs() {
+      const box = document.getElementById('bot-logs-container');
+      if (!box) return;
+      const logs = botData.logs || [];
+      if (logs.length === 0) {
+        box.innerHTML = '<p class="text-xs text-gray-400 py-4 text-center">Sin actividad registrada todavía.</p>';
+        return;
+      }
+      box.innerHTML = logs.slice(0, 20).map(l => {
+        const icon = l.direction === 'auto' ? '🤖' : '📤';
+        const timeStr = l.createdAt ? new Date(l.createdAt).toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' }) : '';
+        return `
+          <div class="py-2 flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-bold text-zitos-chocolateTexto truncate">${icon} ${l.contactName || l.phone} <span class="font-normal text-gray-400">(${l.ruleMatched || 'Bot'})</span></p>
+              <p class="text-[11px] text-zitos-chocolateSuave truncate">${l.message}</p>
+            </div>
+            <span class="text-[10px] font-mono text-gray-400 shrink-0">${timeStr}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.switchBotSubtab = switchBotSubtab;
+    window.refreshBotStatus = refreshBotStatus;
+    window.connectBotWhatsApp = connectBotWhatsApp;
+    window.disconnectBotWhatsApp = disconnectBotWhatsApp;
+    window.openBotListModal = openBotListModal;
+    window.closeBotListModal = closeBotListModal;
+    window.toggleAllBotListCheckboxes = toggleAllBotListCheckboxes;
+    window.handleSaveBotList = handleSaveBotList;
+    window.deleteBotList = deleteBotList;
+    window.applyBotTemplate = applyBotTemplate;
+    window.updateBotRecipientSummary = updateBotRecipientSummary;
+    window.enqueueBotCampaign = enqueueBotCampaign;
+    window.stopBotCampaign = stopBotCampaign;
+    window.addBotRule = addBotRule;
+    window.deleteBotRule = deleteBotRule;
+    window.saveBotAutomations = saveBotAutomations;
+    window.sendBotTestMessage = sendBotTestMessage;
+    window.sendReceivableBotReminder = sendReceivableBotReminder;
+
     // Inicialización al cargar la página
     document.addEventListener('DOMContentLoaded', () => {
       checkAuthentication();
@@ -6815,6 +7728,7 @@ Estado: Pagado & Despachado ✓
       renderCierreCajaUI();
       renderPayrollUI();
       hydrateAdminFromVPS(false);
+      refreshBotStatus(false);
       if (!window.__vpsPollInterval) {
         window.__vpsPollInterval = setInterval(() => {
           if (document.visibilityState === 'visible' && !__vpsSyncInFlight && !__vpsSyncTimer) {
