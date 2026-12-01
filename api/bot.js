@@ -1,8 +1,8 @@
 // Vercel Serverless API Bridge -> Contabo VPS WhatsApp Bot (PM2 :3010)
 // Evita Mixed Content (HTTPS -> HTTP) y mantiene el BOT_API_TOKEN seguro en el servidor.
 
-const BOT_API_URL = (process.env.BOT_API_URL || 'http://77.216.162.154:3010').replace(/\/+$/, '');
-const BOT_API_TOKEN = process.env.BOT_API_TOKEN || '';
+const BOT_API_URL = (process.env.BOT_API_URL || 'http://77.216.162.154:3010').replace(/^\uFEFF/, '').trim().replace(/\/+$/, '');
+const BOT_API_TOKEN = (process.env.BOT_API_TOKEN || '').replace(/^\uFEFF/, '').trim();
 
 const ALLOWED_ACTIONS = {
   status: { method: 'GET', path: '/status' },
