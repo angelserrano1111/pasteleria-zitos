@@ -2506,6 +2506,17 @@
 
     // Navegación entre pestañas principales del Admin
     function switchAdminTab(tab) {
+      // Si intenta entrar a Inventario y está bloqueado, mostrar el PIN sobre la pantalla actual
+      if (tab === 'inventario' && !isInventoryUnlocked) {
+        openInventoryPinModal();
+        return;
+      }
+
+      // Al salir de Inventario hacia cualquier otra pestaña (Caja, Inicio, Finanzas, etc.), volver a bloquear automáticamente
+      if (tab !== 'inventario') {
+        isInventoryUnlocked = false;
+      }
+
       const secInicio = document.getElementById('admin-sec-inicio');
       const secCaja = document.getElementById('admin-sec-caja');
       const secClientes = document.getElementById('admin-sec-clientes');
@@ -2846,7 +2857,6 @@
     function cancelInventoryPin() {
       const modal = document.getElementById('inventory-pin-modal');
       if (modal) modal.classList.add('hidden');
-      switchAdminTab('caja');
     }
 
     function verifyInventoryPin() {
