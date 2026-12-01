@@ -1325,7 +1325,7 @@
         </div>
       </form>
     </div>
-  </div>>
+  </div>
 
   <!-- MODAL: CAMBIAR PIN DE INVENTARIO -->
   <div id="change-pin-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -1354,7 +1354,7 @@
         </div>
       </form>
     </div>
-  </div>>
+  </div>
 
   <div id="edit-price-modal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white text-zitos-chocolateTexto rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl relative border border-[#F0E4D8]">
@@ -2492,10 +2492,7 @@
     // ==========================================
     // SISTEMA DE SEGURIDAD Y PIN DE INVENTARIO
     // ==========================================
-    let isInventoryUnlocked = false;
-
-        // --- GESTIÓN DE PIN DE INVENTARIO ---
-    let isInventoryUnlocked = false;
+    var isInventoryUnlocked = false;
 
     function getInventoryPin() {
       return localStorage.getItem('zitos_inventory_pin') || '0000';
@@ -2648,183 +2645,6 @@
     window.handleSaveNewPin = handleSaveNewPin;
     window.renderReceivablesCards = renderReceivablesCards;
     window.renderReceivablesTable = renderReceivablesCards;
-
-
-
-    function renderAdminInventoryTable() {
-      const tbody = document.getElementById('admin-inventory-tbody');
-      const searchVal = document.getElementById('admin-search-input')?.value.toLowerCase() || '';
-      const filterCat = document.getElementById('admin-filter-category')?.value || 'todos';
-
-      const filtered = products.filter(p => {
-        const matchesSearch = p.name.toLowerCase().includes(searchVal) || p.category.toLowerCase().includes(searchVal);
-        const matchesCat = filterCat === 'todos' || p.category === filterCat;
-        return matchesSearch && matchesCat;
-      });
-
-      tbody.innerHTML = filtered.map(p => {
-        const cost = p.cost || (p.price * 0.4);
-        const margin = (((p.price - cost) / p.price) * 100).toFixed(1);
-        const isOutOfStock = p.stock <= 0;
-
-        return `
-          <tr class="hover:bg-[#FFF5F8]/50 transition">
-            <td class="py-3 px-4 flex items-center gap-3">
-              <img src="${p.image}" alt="${p.name}" class="w-11 h-11 rounded-xl object-cover border border-[#EFE5DB] shadow-xs">
-              <div>
-                <p class="font-bold text-zitos-chocolateTexto">${p.name}</p>
-                <p class="text-[10px] text-gray-500 line-clamp-1">${p.desc}</p>
-              </div>
-            </td>
-            <td class="py-3 px-4">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FFF0F5] text-zitos-rosa border border-[#FFD0DE]">${p.category}</span>
-            </td>
-            <td class="py-3 px-4 font-mono font-medium text-gray-600">$${cost.toFixed(2)}</td>
-            <td class="py-3 px-4">
-              <div class="flex items-center gap-1">
-                <span class="text-zitos-doradoOscuro font-mono text-xs font-bold">$</span>
-                <input type="number" step="0.5" value="${p.price.toFixed(2)}" onchange="quickUpdatePrice('${p.id}', this.value)" 
-                       class="w-18 px-2 py-1 rounded-lg bg-[#FAF5EE] border border-[#E0D2C5] text-xs font-bold text-zitos-chocolateTexto focus:ring-1 focus:ring-zitos-rosa focus:border-zitos-rosa">
-              </div>
-            </td>
-            <td class="py-3 px-4">
-              <span class="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md text-[11px] shadow-xs">${margin}%</span>
-            </td>
-            <td class="py-3 px-4 text-center">
-              <div class="inline-flex items-center gap-1.5 bg-[#FAF5EE] p-1 rounded-xl border border-[#E0D2C5]">
-                <button onclick="quickUpdateStock('${p.id}', -1)" class="w-6 h-6 rounded-lg bg-white text-zitos-chocolateTexto font-bold text-xs hover:bg-zitos-rosa hover:text-white transition shadow-xs border border-gray-200">-</button>
-                <span class="font-bold font-mono px-2 ${isOutOfStock ? 'text-rose-600' : 'text-zitos-chocolateTexto'}">${p.stock}</span>
-                <button onclick="quickUpdateStock('${p.id}', 1)" class="w-6 h-6 rounded-lg bg-white text-zitos-chocolateTexto font-bold text-xs hover:bg-zitos-dorado hover:text-white transition shadow-xs border border-gray-200">+</button>
-              </div>
-            </td>
-            <td class="py-3 px-4 text-center">
-              ${isOutOfStock ? 
-                `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">Agotado</span>` : 
-                `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Disponible
-                </span>`
-              }
-            </td>
-            <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-              <button onclick="openEditPriceModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-semibold border border-amber-200 transition inline-flex items-center gap-1 cursor-pointer" title="Modificar precio">
-                <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                <span>Editar</span>
-              </button>
-              <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold border border-rose-200 transition inline-flex items-center gap-1 cursor-pointer">
-                🗑️ Eliminar
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      document.getElementById('badge-nav-inventory-count').textContent = products.length;
-    }
-
-    function quickUpdatePrice(id, newPrice) {
-      const val = parseFloat(newPrice);
-      if (isNaN(val) || val <= 0) return alert('Precio inválido');
-      const p = products.find(prod => prod.id === id);
-      if (p) {
-        p.price = val;
-        saveState();
-        renderAdminInventoryTable();
-      }
-    }
-
-    // ==========================================
-    // SISTEMA DE SEGURIDAD Y PIN DE INVENTARIO
-    // ==========================================
-    let isInventoryUnlocked = false;
-
-    function getInventoryPin() {
-      return localStorage.getItem('zitos_inventory_pin') || '0000';
-    }
-
-    function openInventoryPinModal() {
-      const modal = document.getElementById('inventory-pin-modal');
-      const input = document.getElementById('input-inventory-pin');
-      const err = document.getElementById('pin-error-msg');
-      if (err) err.classList.add('hidden');
-      if (input) input.value = '';
-      modal.classList.remove('hidden');
-      setTimeout(() => input?.focus(), 150);
-    }
-
-    function cancelInventoryPin() {
-      document.getElementById('inventory-pin-modal').classList.add('hidden');
-      switchAdminTab('finanzas');
-    }
-
-    function handleVerifyInventoryPin(e) {
-      e.preventDefault();
-      const input = document.getElementById('input-inventory-pin');
-      const entered = input.value.trim();
-      const actualPin = getInventoryPin();
-
-      if (entered === actualPin) {
-        isInventoryUnlocked = true;
-        document.getElementById('inventory-pin-modal').classList.add('hidden');
-        switchAdminTab('inventario');
-      } else {
-        const err = document.getElementById('pin-error-msg');
-        if (err) err.classList.remove('hidden');
-        input.value = '';
-        input.focus();
-      }
-    }
-
-    function lockInventory() {
-      isInventoryUnlocked = false;
-      switchAdminTab('finanzas');
-      alert('🔒 Inventario protegido y bloqueado. Se requerirá la clave para ingresar.');
-    }
-
-    function openChangePinModal() {
-      const modal = document.getElementById('change-pin-modal');
-      const err = document.getElementById('change-pin-error');
-      if (err) err.classList.add('hidden');
-      document.getElementById('change-current-pin').value = '';
-      document.getElementById('change-new-pin').value = '';
-      document.getElementById('change-confirm-pin').value = '';
-      modal.classList.remove('hidden');
-      setTimeout(() => document.getElementById('change-current-pin')?.focus(), 150);
-    }
-
-    function closeChangePinModal() {
-      document.getElementById('change-pin-modal').classList.add('hidden');
-    }
-
-    function handleChangePinSubmit(e) {
-      e.preventDefault();
-      const current = document.getElementById('change-current-pin').value.trim();
-      const newPin = document.getElementById('change-new-pin').value.trim();
-      const confirmPin = document.getElementById('change-confirm-pin').value.trim();
-      const err = document.getElementById('change-pin-error');
-
-      const actualPin = getInventoryPin();
-      if (current !== actualPin) {
-        err.textContent = '❌ La clave actual ingresada es incorrecta.';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      if (newPin.length < 4) {
-        err.textContent = '❌ La nueva clave debe tener al menos 4 caracteres o números.';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      if (newPin !== confirmPin) {
-        err.textContent = '❌ La confirmación no coincide con la nueva clave.';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      localStorage.setItem('zitos_inventory_pin', newPin);
-      closeChangePinModal();
-      alert('🎉 ¡Clave de inventario actualizada con éxito!');
-    }
 
     function togglePinVisibility(inputId, btn) {
       const input = document.getElementById(inputId);
