@@ -471,8 +471,13 @@
           </button>
         </nav>
 
-        <!-- Acciones Rápidas (Ir a Tienda + Cerrar Sesión) -->
+        <!-- Acciones Rápidas (Estado VPS + Ir a Tienda + Cerrar Sesión) -->
         <div class="flex items-center gap-2">
+          <button type="button" id="vps-sync-badge" onclick="hydrateAdminFromVPS(true)" title="Sincronización en vivo con Supabase VPS (esquema pasteleria). Haz clic para refrescar." class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shadow-xs hover:bg-emerald-100 transition cursor-pointer">
+            <span id="vps-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="vps-sync-label">VPS</span>
+          </button>
+
           <a href="/pedir" target="_blank" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-zitos-rosaPastel text-zitos-chocolateTexto hover:text-zitos-rosa border border-[#DDCBC0] hover:border-zitos-rosa text-xs font-bold shadow-xs transition cursor-pointer">
             <span>🛒 Ver Tienda (/pedir)</span>
             <svg class="w-3.5 h-3.5 text-zitos-doradoOscuro" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -2163,20 +2168,7 @@
     let selectedPosCustomer = null;
     let posCategoryFilter = 'all';
 
-    function saveState() {
-      localStorage.setItem('zitos_products', JSON.stringify(products));
-      localStorage.setItem('zitos_orders', JSON.stringify(orders));
-      localStorage.setItem('zitos_expenses', JSON.stringify(expenses));
-      localStorage.setItem('zitos_employees', JSON.stringify(employees));
-      localStorage.setItem('zitos_customers', JSON.stringify(customers));
-      localStorage.setItem('zitos_wallets', JSON.stringify(wallets));
-      localStorage.setItem('zitos_receivables', JSON.stringify(receivables));
-      localStorage.setItem('zitos_transactions', JSON.stringify(transactions));
-      localStorage.setItem('zitos_tasa_usd', rates.usd.toString());
-      localStorage.setItem('zitos_tasa_eur', rates.eur.toString());
-      localStorage.setItem('zitos_selected_currency', rates.selectedCurrency);
-      localStorage.setItem('zitos_tasa_last_update', rates.lastUpdate);
-    }
+    // (saveState unificado y sincronizado con VPS al final del script)
 
     // Navegación entre pestañas principales del Admin
     function switchAdminTab(tab) {
@@ -2626,6 +2618,7 @@
       }
 
       localStorage.setItem('zitos_inventory_pin', newPin);
+      if (typeof saveState === 'function') saveState();
       closeChangePinModal();
       alert('✅ ¡Clave de inventario actualizada exitosamente!');
     }
@@ -5194,7 +5187,32 @@ Estado: Pagado & Despachado ✓
       a.click();
     }
 
-    function saveState() {
+    // ============================================================
+    // SINCRONIZACIÓN EN VIVO CON VPS CONTABO (SUPABASE pasteleria)
+    // ============================================================
+    let __vpsSyncTimer = null;
+    let __vpsSyncInFlight = false;
+    let __vpsHydrated = false;
+
+    function setVpsBadge(state, text) {
+      const badge = document.getElementById('vps-sync-badge');
+      const dot = document.getElementById('vps-sync-dot');
+      const label = document.getElementById('vps-sync-label');
+      if (!badge || !dot || !label) return;
+      label.textContent = text;
+      if (state === 'ok') {
+        badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shadow-xs hover:bg-emerald-100 transition cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+      } else if (state === 'saving') {
+        badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold shadow-xs transition cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-ping';
+      } else {
+        badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold shadow-xs hover:bg-rose-100 transition cursor-pointer';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      }
+    }
+
+    function persistLocalOnly() {
       localStorage.setItem('zitos_products', JSON.stringify(products));
       localStorage.setItem('zitos_orders', JSON.stringify(orders));
       localStorage.setItem('zitos_expenses', JSON.stringify(expenses));
@@ -5210,6 +5228,121 @@ Estado: Pagado & Despachado ✓
       localStorage.setItem('zitos_tasa_last_update', rates.lastUpdate);
     }
 
+    function refreshAllAdminViews() {
+      try { renderAdminDashboard(); } catch (e) {}
+      try { renderAdminInventoryTable(); } catch (e) {}
+      try { renderAdminOrders(); } catch (e) {}
+      try { renderEmployeesTable(); } catch (e) {}
+      try { renderExpensesTable(); } catch (e) {}
+      try { updateRatesUI(); } catch (e) {}
+      try { renderWalletsUI(); } catch (e) {}
+      try { renderReceivablesCards(); } catch (e) {}
+      try { renderTransactionsTable(); } catch (e) {}
+      try { renderCierreCajaUI(); } catch (e) {}
+      try { renderPayrollUI(); } catch (e) {}
+      try { renderPosProductsGrid(); } catch (e) {}
+      try { renderPosCart(); } catch (e) {}
+      try { renderCustomersTable(); } catch (e) {}
+    }
+
+    async function syncAdminToVPS() {
+      if (__vpsSyncInFlight) {
+        scheduleVPSSync();
+        return;
+      }
+      __vpsSyncInFlight = true;
+      setVpsBadge('saving', 'Guardando...');
+      try {
+        const res = await fetch('/api/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'save_admin_state',
+            payload: {
+              products,
+              orders,
+              expenses,
+              employees,
+              customers,
+              wallets,
+              receivables,
+              payroll,
+              payrollHistory,
+              rates,
+              inventoryPin: getInventoryPin()
+            }
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          setVpsBadge('ok', 'VPS Conectado');
+        } else {
+          console.warn('[VPS Sync] Error guardando:', data);
+          setVpsBadge('error', 'Modo Local');
+        }
+      } catch (err) {
+        console.warn('[VPS Sync] Sin conexión a /api/sync:', err);
+        setVpsBadge('error', 'Modo Local');
+      } finally {
+        __vpsSyncInFlight = false;
+      }
+    }
+
+    function scheduleVPSSync() {
+      if (__vpsSyncTimer) clearTimeout(__vpsSyncTimer);
+      __vpsSyncTimer = setTimeout(() => {
+        syncAdminToVPS();
+      }, 450);
+    }
+
+    async function hydrateAdminFromVPS(manualClick = false) {
+      if (manualClick) setVpsBadge('saving', 'Sincronizando...');
+      try {
+        const res = await fetch('/api/sync?scope=admin', { cache: 'no-store' });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          setVpsBadge('error', 'Modo Local');
+          return;
+        }
+        if (data.hasData && data.state) {
+          const s = data.state;
+          if (Array.isArray(s.products) && s.products.length > 0) products = s.products;
+          if (Array.isArray(s.orders)) orders = s.orders;
+          if (Array.isArray(s.expenses)) expenses = s.expenses;
+          if (Array.isArray(s.employees)) employees = s.employees;
+          if (Array.isArray(s.customers)) customers = s.customers;
+          if (s.wallets && typeof s.wallets === 'object') wallets = s.wallets;
+          if (Array.isArray(s.receivables)) receivables = s.receivables;
+          if (Array.isArray(s.payroll)) payroll = s.payroll;
+          if (Array.isArray(s.payrollHistory)) payrollHistory = s.payrollHistory;
+          if (s.rates && typeof s.rates === 'object') {
+            rates = Object.assign({}, rates, s.rates);
+          }
+          if (typeof s.inventoryPin === 'string' && s.inventoryPin.length >= 4) {
+            localStorage.setItem('zitos_inventory_pin', s.inventoryPin);
+          }
+          persistLocalOnly();
+          refreshAllAdminViews();
+          __vpsHydrated = true;
+          setVpsBadge('ok', 'VPS Conectado');
+        } else {
+          // Primera vez: poblar el VPS con el estado actual
+          __vpsHydrated = true;
+          await syncAdminToVPS();
+        }
+      } catch (err) {
+        console.warn('[VPS Sync] Error al cargar estado inicial:', err);
+        setVpsBadge('error', 'Modo Local');
+      }
+    }
+    window.hydrateAdminFromVPS = hydrateAdminFromVPS;
+    window.syncAdminToVPS = syncAdminToVPS;
+
+    function saveState() {
+      persistLocalOnly();
+      scheduleVPSSync();
+    }
+
     // Inicialización al cargar la página
     document.addEventListener('DOMContentLoaded', () => {
       checkAuthentication();
@@ -5218,6 +5351,14 @@ Estado: Pagado & Despachado ✓
       renderTransactionsTable();
       renderCierreCajaUI();
       renderPayrollUI();
+      hydrateAdminFromVPS(false);
+      if (!window.__vpsPollInterval) {
+        window.__vpsPollInterval = setInterval(() => {
+          if (document.visibilityState === 'visible' && !__vpsSyncInFlight && !__vpsSyncTimer) {
+            hydrateAdminFromVPS(false);
+          }
+        }, 30000);
+      }
     });
   </script>
 </body>

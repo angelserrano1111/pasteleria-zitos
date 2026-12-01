@@ -702,7 +702,7 @@
       });
       text += `%0A*TOTAL ESTIMADO:* $${total.toFixed(2)}%0A`;
       if (notes) text += `*Dedicatoria / Notas:* ${encodeURIComponent(notes)}%0A`;
-      text += `%0A_Enviado desde zitos.vercel.app/pedir_`;
+      text += `%0A_Enviado desde pasteleria-zitos.vercel.app/pedir_`;
 
       window.open(`https://wa.me/59170000000?text=${text}`, '_blank');
       checkoutDirectSystem(false);
@@ -712,16 +712,17 @@
       if (cart.length === 0) return;
       const notes = document.getElementById('cart-notes').value.trim();
       const total = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const itemsSnapshot = cart.map(c => ({ id: c.id, name: c.name, qty: c.qty, price: c.price }));
       
       const orders = JSON.parse(localStorage.getItem('zitos_orders')) || [];
       const newOrder = {
         id: `ORD-${Math.floor(100 + Math.random() * 900)}`,
         customer: 'Cliente Web Zitos',
-        phone: '+591 70000000',
+        phone: '+58 414 0000000',
         items: cart.map(c => `${c.qty}x ${c.name}`),
         total: total,
         status: 'new',
-        date: 'Reciente',
+        date: new Date().toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
         notes: notes || 'Pedido realizado desde la web /pedir'
       };
 
@@ -736,6 +737,18 @@
       saveState();
       updateCartBadge();
       toggleCartDrawer(false);
+
+      // Enviar pedido en vivo al VPS (esquema pasteleria) para que aparezca en /admin
+      fetch('/api/sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'place_order',
+          order: newOrder,
+          itemsOrdered: itemsSnapshot,
+          fallbackProducts: products
+        })
+      }).catch(err => console.warn('[VPS Sync /pedir] Pedido guardado en local:', err));
 
       if (showAlert) {
         alert(`¡Pedido ${newOrder.id} confirmado con éxito! Nuestro equipo ya lo tiene registrado.`);
@@ -785,16 +798,31 @@
       msg += `• *Fecha del Evento:* ${date || 'A coordinar'}\n`;
       msg += `• *Bizcocho & Relleno:* ${flavor || 'Sugerencia de la pastelería'}\n`;
       msg += `• *Temática / Colores:* ${notes || 'Personalizado según propuesta'}\n\n`;
-      msg += `_Enviado desde tienda-pwa-publica.vercel.app/pedir_`;
+      msg += `_Enviado desde pasteleria-zitos.vercel.app/pedir_`;
 
       const whatsappPhone = "584145623930";
       window.open(`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(msg)}`, '_blank');
       closeCustomOrderModal();
     }
 
+    async function hydrateStoreFromVPS() {
+      try {
+        const res = await fetch('/api/sync?scope=public', { cache: 'no-store' });
+        const data = await res.json();
+        if (res.ok && data.ok && Array.isArray(data.products) && data.products.length > 0) {
+          products = data.products;
+          localStorage.setItem('zitos_products', JSON.stringify(products));
+          renderStoreProducts();
+        }
+      } catch (err) {
+        console.warn('[VPS Sync /pedir] Usando catálogo local:', err);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderStoreProducts();
       updateCartBadge();
+      hydrateStoreFromVPS();
     });
   </script>
 </body>
