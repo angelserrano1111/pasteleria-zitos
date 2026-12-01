@@ -3360,7 +3360,7 @@
             image
           };
         }
-        saveState();
+        saveState(true);
         closeProductModal();
         renderAdminInventoryTable();
         renderAdminDashboard();
@@ -3379,7 +3379,7 @@
           desc,
           image
         });
-        saveState();
+        saveState(true);
         closeProductModal();
         renderAdminInventoryTable();
         renderAdminDashboard();
@@ -6013,11 +6013,37 @@ Estado: Pagado & Despachado ✓
 
     // ============================================================
     // SINCRONIZACIÓN EN VIVO CON VPS CONTABO (SUPABASE pasteleria)
+    // Con diff por clave (dirty keys) y protección anti-sobrescritura
     // ============================================================
     let __vpsSyncTimer = null;
     let __vpsSyncInFlight = false;
     let __vpsHydrated = false;
     let __localStateVersion = 0;
+    let __lastSyncedSnapshot = {};
+
+    function getAllSyncableState() {
+      return {
+        products,
+        orders,
+        expenses,
+        employees,
+        customers,
+        wallets,
+        receivables,
+        payroll,
+        payrollHistory,
+        rates,
+        inventoryPin: getInventoryPin()
+      };
+    }
+
+    function captureSyncedSnapshot(stateObj) {
+      const snap = {};
+      for (const k of Object.keys(stateObj)) {
+        try { snap[k] = JSON.stringify(stateObj[k]); } catch (e) {}
+      }
+      __lastSyncedSnapshot = snap;
+    }
 
     function setVpsBadge(state, text) {
       const badge = document.getElementById('vps-sync-badge');
@@ -6038,19 +6064,29 @@ Estado: Pagado & Despachado ✓
     }
 
     function persistLocalOnly() {
-      localStorage.setItem('zitos_products', JSON.stringify(products));
-      localStorage.setItem('zitos_orders', JSON.stringify(orders));
-      localStorage.setItem('zitos_expenses', JSON.stringify(expenses));
-      localStorage.setItem('zitos_employees', JSON.stringify(employees));
-      localStorage.setItem('zitos_customers', JSON.stringify(customers));
-      localStorage.setItem('zitos_wallets', JSON.stringify(wallets));
-      localStorage.setItem('zitos_receivables', JSON.stringify(receivables));
-      localStorage.setItem('zitos_payroll', JSON.stringify(payroll));
-      localStorage.setItem('zitos_payroll_history', JSON.stringify(payrollHistory));
-      localStorage.setItem('zitos_tasa_usd', rates.usd.toString());
-      localStorage.setItem('zitos_tasa_eur', rates.eur.toString());
-      localStorage.setItem('zitos_selected_currency', rates.selectedCurrency);
-      localStorage.setItem('zitos_tasa_last_update', rates.lastUpdate);
+      const entries = [
+        ['zitos_products', JSON.stringify(products)],
+        ['zitos_orders', JSON.stringify(orders)],
+        ['zitos_expenses', JSON.stringify(expenses)],
+        ['zitos_employees', JSON.stringify(employees)],
+        ['zitos_customers', JSON.stringify(customers)],
+        ['zitos_wallets', JSON.stringify(wallets)],
+        ['zitos_receivables', JSON.stringify(receivables)],
+        ['zitos_payroll', JSON.stringify(payroll)],
+        ['zitos_payroll_history', JSON.stringify(payrollHistory)],
+        ['zitos_tasa_usd', rates.usd.toString()],
+        ['zitos_tasa_eur', rates.eur.toString()],
+        ['zitos_selected_currency', rates.selectedCurrency],
+        ['zitos_tasa_last_update', rates.lastUpdate]
+      ];
+      for (const [k, v] of entries) {
+        try {
+          localStorage.setItem(k, v);
+        } catch (err) {
+          // Si localStorage llena su cuota por muchas fotos, igual seguimos guardando en el VPS
+          console.warn('[LocalStorage Quota] No se pudo guardar en caché local:', k);
+        }
+      }
     }
 
     function refreshAllAdminViews() {
@@ -6071,15 +6107,36 @@ Estado: Pagado & Despachado ✓
       try { renderCustomersTable(); } catch (e) {}
     }
 
-    async function syncAdminToVPS() {
+    async function syncAdminToVPS(forceAll = false) {
       if (__vpsSyncTimer) {
         clearTimeout(__vpsSyncTimer);
         __vpsSyncTimer = null;
+      }
+      // Nunca enviar datos viejos antes de haber hidratado el estado real del VPS
+      if (!__vpsHydrated && !forceAll) {
+        return;
       }
       if (__vpsSyncInFlight) {
         scheduleVPSSync();
         return;
       }
+
+      const fullState = getAllSyncableState();
+      const changedPayload = {};
+      const sentJsonMap = {};
+      for (const k of Object.keys(fullState)) {
+        const serialized = JSON.stringify(fullState[k]);
+        if (forceAll || __lastSyncedSnapshot[k] !== serialized) {
+          changedPayload[k] = fullState[k];
+          sentJsonMap[k] = serialized;
+        }
+      }
+
+      // Si nada cambió realmente respecto al VPS, no sobreescribir
+      if (Object.keys(changedPayload).length === 0) {
+        return;
+      }
+
       __vpsSyncInFlight = true;
       const savingVersion = __localStateVersion;
       setVpsBadge('saving', 'Guardando...');
@@ -6089,23 +6146,12 @@ Estado: Pagado & Despachado ✓
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'save_admin_state',
-            payload: {
-              products,
-              orders,
-              expenses,
-              employees,
-              customers,
-              wallets,
-              receivables,
-              payroll,
-              payrollHistory,
-              rates,
-              inventoryPin: getInventoryPin()
-            }
+            payload: changedPayload
           })
         });
         const data = await res.json();
         if (res.ok && data.ok) {
+          Object.assign(__lastSyncedSnapshot, sentJsonMap);
           setVpsBadge('ok', 'VPS Conectado');
         } else {
           console.warn('[VPS Sync] Error guardando:', data);
@@ -6116,7 +6162,7 @@ Estado: Pagado & Despachado ✓
         setVpsBadge('error', 'Modo Local');
       } finally {
         __vpsSyncInFlight = false;
-        // Si hubo otro cambio local mientras guardábamos, volver a sincronizar
+        // Si hubo otro cambio local mientras guardábamos, volver a sincronizar solo lo modificado
         if (__localStateVersion !== savingVersion) {
           scheduleVPSSync();
         }
@@ -6124,10 +6170,11 @@ Estado: Pagado & Despachado ✓
     }
 
     function scheduleVPSSync() {
+      if (!__vpsHydrated) return;
       if (__vpsSyncTimer) clearTimeout(__vpsSyncTimer);
       __vpsSyncTimer = setTimeout(() => {
         __vpsSyncTimer = null;
-        syncAdminToVPS();
+        syncAdminToVPS(false);
       }, 350);
     }
 
@@ -6163,6 +6210,7 @@ Estado: Pagado & Despachado ✓
           if (typeof s.inventoryPin === 'string' && s.inventoryPin.length >= 4) {
             localStorage.setItem('zitos_inventory_pin', s.inventoryPin);
           }
+          captureSyncedSnapshot(getAllSyncableState());
           persistLocalOnly();
           refreshAllAdminViews();
           __vpsHydrated = true;
@@ -6170,7 +6218,7 @@ Estado: Pagado & Despachado ✓
         } else {
           // Primera vez: poblar el VPS con el estado actual
           __vpsHydrated = true;
-          await syncAdminToVPS();
+          await syncAdminToVPS(true);
         }
       } catch (err) {
         console.warn('[VPS Sync] Error al cargar estado inicial:', err);
@@ -6183,8 +6231,9 @@ Estado: Pagado & Despachado ✓
     function saveState(immediate = false) {
       __localStateVersion++;
       persistLocalOnly();
+      if (!__vpsHydrated) return;
       if (immediate) {
-        syncAdminToVPS();
+        syncAdminToVPS(false);
       } else {
         scheduleVPSSync();
       }
